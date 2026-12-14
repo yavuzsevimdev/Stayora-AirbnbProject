@@ -1,0 +1,102 @@
+﻿@model MYAcademy_AirbnbProject.Models.ReviewInvitationViewModel
+@using Microsoft.Extensions.Localization
+@using MYAcademy_AirbnbProject.Localization
+
+@inject IStringLocalizer<SharedResource> T
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = T["ReviewInvitationPageTitle"];
+}
+
+<main class="review-invitation-page">
+
+    <section class="review-invitation-card">
+
+        <span class="review-invitation-brand">STAYORA</span>
+
+        <h1>@T["ReviewInvitationHeading"]</h1>
+
+        <p>@T["ReviewInvitationDescription"]</p>
+
+        <div class="review-house">
+            <strong>@Model.HouseTitle</strong>
+        </div>
+
+        <p class="review-expiration">
+            @T["ReviewInvitationExpiry"]
+            @Model.ExpiresAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+        </p>
+
+        <form asp-controller="ReviewInvitation"
+              asp-action="Create"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input asp-for="Token" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="review-validation-summary">
+            </div>
+
+            <div class="review-rating-field">
+
+                <label>@T["ReviewInvitationRating"]</label>
+
+                <div class="review-stars">
+                    @for (var star = 5; star >= 1; star--)
+                    {
+                        <input type="radio"
+                               asp-for="Rating"
+                               value="@star"
+                               id="rating-@star" />
+
+                        <label for="rating-@star"
+                               aria-label="@star">
+                            ★
+                        </label>
+                    }
+                </div>
+
+                <span asp-validation-for="Rating"
+                      class="review-validation">
+                </span>
+
+            </div>
+
+            <div class="review-comment-field">
+
+                <label asp-for="Comment">
+                    @T["ReviewInvitationComment"]
+                </label>
+
+                <textarea asp-for="Comment"
+                          rows="6"
+                          maxlength="2000"
+                          placeholder="@T["ReviewInvitationCommentPlaceholder"]">
+                </textarea>
+
+                <span asp-validation-for="Comment"
+                      class="review-validation">
+                </span>
+
+            </div>
+
+            <button type="submit" class="review-submit-button">
+                @T["ReviewInvitationSubmit"]
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<link rel="stylesheet"
+      href="~/css/review-invitation.css"
+      asp-append-version="true" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

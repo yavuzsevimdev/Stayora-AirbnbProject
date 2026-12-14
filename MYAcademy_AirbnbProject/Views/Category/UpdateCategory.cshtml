@@ -1,0 +1,81 @@
+﻿@using MYAcademy_AirbnbProject.Dtos.CategoryDtos
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+@model UpdateCategoryDto
+
+@{
+    ViewData["Title"] = T["AdminCategoryUpdatePageTitle"];
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="page-head">
+    <div>
+        <h1>@T["AdminCategoryUpdateHeading"]</h1>
+        <p>@T["AdminCategoryUpdateDescription", Model.CategoryName]</p>
+    </div>
+
+    <a asp-action="CategoryList" class="btn btn-ghost">
+        @T["AdminCategoryUpdateBackToList"]
+    </a>
+</section>
+
+<form asp-action="UpdateCategory"
+      method="post"
+      class="card">
+
+    <input type="hidden" asp-for="CategoryId" />
+
+    <div class="card-head">
+        <h2>@T["AdminCategoryUpdateInformation"]</h2>
+    </div>
+
+    <div style="padding:22px;display:grid;gap:18px">
+
+        <div asp-validation-summary="ModelOnly"
+             style="color:var(--danger)">
+        </div>
+
+        <div>
+            <label asp-for="CategoryName">@T["AdminCategoryUpdateCategoryName"]</label>
+            <input asp-for="CategoryName" class="input" />
+            <span asp-validation-for="CategoryName"
+                  style="color:var(--danger)">
+            </span>
+        </div>
+
+        <div>
+            <label asp-for="Description">@T["AdminCategoryUpdateDescriptionLabel"]</label>
+            <textarea asp-for="Description"
+                      class="input"
+                      rows="4"></textarea>
+        </div>
+
+        <div>
+            <label asp-for="Icon">@T["AdminCategoryUpdateIconKey"]</label>
+            <input asp-for="Icon"
+                   class="input"
+                   placeholder="@T["AdminCategoryUpdateIconPlaceholder"]" />
+        </div>
+
+        <div>
+            <label>
+                <input asp-for="IsActive" />
+                @T["AdminCategoryUpdateActiveCategory"]
+            </label>
+        </div>
+
+    </div>
+
+    <div style="padding:18px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px">
+
+        <a asp-action="CategoryList" class="btn btn-ghost">
+            @T["AdminCategoryUpdateCancel"]
+        </a>
+
+        <button type="submit" class="btn btn-accent">
+            @T["AdminCategoryUpdateSaveChanges"]
+        </button>
+
+    </div>
+
+</form>

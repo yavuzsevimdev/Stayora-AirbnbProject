@@ -1,0 +1,268 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@{
+    var currentCulture = CultureInfo.CurrentUICulture.Name;
+
+    var currentLanguageCode = currentCulture.StartsWith("de", StringComparison.OrdinalIgnoreCase) ? "DE" :
+                              currentCulture.StartsWith("en", StringComparison.OrdinalIgnoreCase) ? "EN" : "TR";
+
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+
+    var languages = new[]
+    {
+        new { Culture = "tr-TR", Label = "🇹🇷 Türkçe" },
+        new { Culture = "en-US", Label = "🇬🇧 English" },
+        new { Culture = "de-DE", Label = "🇩🇪 Deutsch" }
+    };
+}
+
+<header class="nav" id="nav">
+    <div class="container nav-inner">
+
+        <a href="/Home/Index"
+           class="logo"
+           aria-label="@T["HomePageAriaLabel"]">
+
+            <svg class="logo-mark">
+                <use href="#i-logo" />
+            </svg>
+
+            Stayora
+        </a>
+
+        <nav class="nav-links" aria-label="@T["MainNavigation"]">
+
+            <a href="#konaklamalar" data-nav="konaklamalar">
+                @T["Stays"]
+            </a>
+
+            <a href="#destinasyonlar" data-nav="destinasyonlar">
+                @T["PopularRoutes"]
+            </a>
+
+            <a href="/Explore">
+                @T["ExploreNavbar"]
+            </a>
+
+            <a href="#neden-stayora" data-nav="neden-stayora">
+                @T["AboutUs"]
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <a href="/ev-sahibi-ol"
+               class="nav-host"
+               data-soon="@T["HostListingUnavailable"]">
+
+                @T["ListYourHome"]
+
+            </a>
+
+            <!-- Desktop Language Selector -->
+
+            <details class="language-switcher">
+
+                <summary class="lang-btn"
+                         aria-label="@T["LanguageSelection"]">
+
+                    <svg class="icon icon-sm">
+                        <use href="#i-globe" />
+                    </svg>
+
+                    @currentLanguageCode
+
+                </summary>
+
+                <div class="language-menu">
+
+                    @foreach (var language in languages)
+                    {
+                        <form asp-controller="Language"
+                              asp-action="SetLanguage"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="culture"
+                                   value="@language.Culture" />
+
+                            <input type="hidden"
+                                   name="returnUrl"
+                                   value="@returnUrl" />
+
+                            <button type="submit"
+                                    class="language-option"
+                                    aria-current="@(currentCulture.Equals(language.Culture, StringComparison.OrdinalIgnoreCase) ? "true" : "false")">
+
+                                @language.Label
+
+                                @(currentCulture.Equals(language.Culture, StringComparison.OrdinalIgnoreCase) ? "✓" : "")
+
+                            </button>
+
+                        </form>
+                    }
+
+                </div>
+
+            </details>
+
+            <!-- Favorites -->
+
+            <button class="icon-btn"
+                    type="button"
+                    id="favToggle"
+                    aria-pressed="false"
+                    aria-label="@T["ShowFavoritesOnly"]">
+
+                <svg class="icon">
+                    <use href="#i-heart" />
+                </svg>
+
+                <span class="fav-count" id="favCount" hidden>0</span>
+
+            </button>
+
+            <!-- Account -->
+
+            <a class="account-btn"
+               asp-area="Admin"
+               asp-controller="Dashboard"
+               asp-action="Index"
+               aria-label="@T["Account"]">
+
+                <svg class="icon icon-sm">
+                    <use href="#i-menu" />
+                </svg>
+
+                <span class="account-avatar">
+                    <svg class="icon icon-sm">
+                        <use href="#i-user" />
+                    </svg>
+                </span>
+
+            </a>
+
+            <!-- Mobile Menu Button -->
+
+            <button class="icon-btn hamburger"
+                    type="button"
+                    id="menuBtn"
+                    aria-expanded="false"
+                    aria-controls="mobileMenu"
+                    aria-label="@T["OpenMenu"]">
+
+                <svg class="icon">
+                    <use href="#i-menu" />
+                </svg>
+
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+
+    <div class="mobile-menu" id="mobileMenu">
+
+        <a href="#konaklamalar">
+            @T["Stays"]
+            <svg class="icon icon-sm"><use href="#i-right" /></svg>
+        </a>
+
+        <a href="#destinasyonlar">
+            @T["PopularRoutes"]
+            <svg class="icon icon-sm"><use href="#i-right" /></svg>
+        </a>
+
+        <a href="#koleksiyonlar">
+            @T["Explore"]
+            <svg class="icon icon-sm"><use href="#i-right" /></svg>
+        </a>
+
+        <a href="#neden-stayora">
+            @T["AboutUs"]
+            <svg class="icon icon-sm"><use href="#i-right" /></svg>
+        </a>
+
+        <a href="/ev-sahibi-ol"
+           data-soon="@T["HostListingUnavailable"]">
+
+            @T["ListYourHome"]
+
+            <svg class="icon icon-sm"><use href="#i-right" /></svg>
+
+        </a>
+
+        <div class="mm-secondary">
+
+            <!-- Mobile Language Selector -->
+
+            <details class="mobile-language-switcher">
+
+                <summary>
+
+                    <svg class="icon icon-sm">
+                        <use href="#i-globe" />
+                    </svg>
+
+                    @currentLanguageCode
+
+                </summary>
+
+                <div class="mobile-language-menu">
+
+                    @foreach (var language in languages)
+                    {
+                        <form asp-controller="Language"
+                              asp-action="SetLanguage"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="culture"
+                                   value="@language.Culture" />
+
+                            <input type="hidden"
+                                   name="returnUrl"
+                                   value="@returnUrl" />
+
+                            <button type="submit"
+                                    aria-current="@(currentCulture.Equals(language.Culture, StringComparison.OrdinalIgnoreCase) ? "true" : "false")">
+
+                                @language.Label
+
+                                @(currentCulture.Equals(language.Culture, StringComparison.OrdinalIgnoreCase) ? "✓" : "")
+
+                            </button>
+
+                        </form>
+                    }
+
+                </div>
+
+            </details>
+
+            <a asp-area="Admin"
+               asp-controller="Dashboard"
+               asp-action="Index">
+
+                <svg class="icon icon-sm">
+                    <use href="#i-user" />
+                </svg>
+
+                @T["Account"]
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>

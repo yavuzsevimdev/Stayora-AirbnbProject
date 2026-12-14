@@ -1,0 +1,142 @@
+﻿@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <a href="#top" class="logo">
+                    <svg class="logo-mark">
+                        <use href="#i-logo" />
+                    </svg>
+                    stayora
+                </a>
+
+                <p>@T["FooterDescription"]</p>
+
+                <div class="socials">
+                    <a href="#"
+                       data-soon="@T["FooterSocialNotConnected"]"
+                       aria-label="Instagram">
+                        <svg class="icon icon-sm">
+                            <use href="#s-insta" />
+                        </svg>
+                    </a>
+
+                    <a href="#"
+                       data-soon="@T["FooterSocialNotConnected"]"
+                       aria-label="X">
+                        <svg class="icon icon-sm">
+                            <use href="#s-x" />
+                        </svg>
+                    </a>
+
+                    <a href="#"
+                       data-soon="@T["FooterSocialNotConnected"]"
+                       aria-label="Facebook">
+                        <svg class="icon icon-sm">
+                            <use href="#s-fb" />
+                        </svg>
+                    </a>
+
+                    <a href="#"
+                       data-soon="@T["FooterSocialNotConnected"]"
+                       aria-label="YouTube">
+                        <svg class="icon icon-sm">
+                            <use href="#s-yt" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>@T["FooterExplore"]</h4>
+
+                <ul>
+                    <li>
+                        <a href="#konaklamalar">
+                            @T["FooterStays"]
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#destinasyonlar">
+                            @T["FooterDestinations"]
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#koleksiyonlar">
+                            @T["FooterCollections"]
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>@T["FooterSupport"]</h4>
+
+                <ul>
+                    <li>
+                        <a href="/yardim"
+                           data-soon="@T["FooterHelpCenterUnavailable"]">
+                            @T["FooterHelpCenter"]
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#sss">
+                            @T["FooterFaq"]
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/iletisim"
+                           data-soon="@T["FooterContactUnavailable"]">
+                            @T["FooterContact"]
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>@T["FooterCorporate"]</h4>
+
+                <ul>
+                    <li>
+                        <a href="#neden-stayora">
+                            @T["FooterAbout"]
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/gizlilik"
+                           data-soon="@T["FooterPrivacyUnavailable"]">
+                            @T["FooterPrivacyPolicy"]
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/kullanim-kosullari"
+                           data-soon="@T["FooterTermsUnavailable"]">
+                            @T["FooterTerms"]
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>
+                © <span id="year">@DateTime.Now.Year</span>
+                @T["FooterCopyright"]
+            </span>
+
+            <span>
+                @T["FooterPrototypeNotice"]
+            </span>
+        </div>
+    </div>
+</footer>

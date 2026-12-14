@@ -1,0 +1,66 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@{
+    Layout = null;
+    ViewData["Title"] = T["AdminAccessDeniedPageTitle"];
+}
+
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.Name">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Stayora | @ViewData["Title"]</title>
+
+    <link rel="stylesheet"
+          href="~/css/admin-auth.css"
+          asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <div class="auth-heading">
+
+                <span class="auth-eyebrow">
+                    @T["AdminAccessDeniedEyebrow"]
+                </span>
+
+                <h2>
+                    @T["AdminAccessDeniedHeading"]
+                </h2>
+
+                <p>
+                    @T["AdminAccessDeniedDescription"]
+                </p>
+
+            </div>
+
+            <a asp-controller="AdminAuth"
+               asp-action="Login"
+               class="auth-submit"
+               style="text-decoration:none">
+
+                @T["AdminAccessDeniedBackToLogin"]
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

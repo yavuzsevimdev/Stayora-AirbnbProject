@@ -1,0 +1,181 @@
+﻿@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+<section class="section" id="koleksiyonlar">
+    <div class="container">
+
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">
+                    @T["CollectionsEyebrow"]
+                </span>
+
+                <h2 class="section-title">
+                    @T["CollectionsTitle"]
+                </h2>
+
+                <p class="section-sub">
+                    @T["CollectionsDescription"]
+                </p>
+            </div>
+        </div>
+
+        <div class="coll-grid">
+
+            <!-- TARİHİ MERKEZ -->
+            <a href="/Explore?DistrictIds=6b18fe823968fee610843f31"
+               class="coll-card"
+               aria-label="@T["ExploreHistoricCenterAria"]">
+
+                <img src="https://www.sundaytour.com.tw/upfiles/chinese/attractions/tw_attractions_caty01749802042.jpg"
+                     alt="@T["HistoricCenterImageAlt"]"
+                     loading="lazy"
+                     onload="imgLoaded(this)"
+                     onerror="imgFailed(this)">
+
+                <div class="img-fallback">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-image"></use>
+                    </svg>
+                </div>
+
+                <div class="coll-info">
+
+                    <span class="count">Innere Stadt</span>
+
+                    <h3>@T["HistoricCenterCollection"]</h3>
+
+                    <p>
+                        @T["HistoricCenterDescription"]
+                    </p>
+
+                    <span class="more">
+                        @T["ExploreStays"]
+
+                        <svg class="icon icon-sm" aria-hidden="true">
+                            <use href="#i-arrow"></use>
+                        </svg>
+                    </span>
+
+                </div>
+            </a>
+
+            <!-- TUNA KANALI -->
+            <a href="/Explore?DistrictIds=6b18fe823968fee610843f32"
+               class="coll-card"
+               aria-label="@T["ExploreDanubeAria"]">
+
+                <img src="https://image-tc.galaxy.tf/wijpeg-6pyblktfja5fuocg92gkeu8dz/file.jpg"
+                     alt="@T["DanubeImageAlt"]"
+                     loading="lazy"
+                     onload="imgLoaded(this)"
+                     onerror="imgFailed(this)">
+
+                <div class="img-fallback">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-image"></use>
+                    </svg>
+                </div>
+
+                <div class="coll-info">
+
+                    <span class="count">Leopoldstadt</span>
+
+                    <h3>@T["DanubeCollection"]</h3>
+
+                    <p>
+                        @T["DanubeDescription"]
+                    </p>
+
+                    <span class="more">
+                        @T["ExploreStays"]
+
+                        <svg class="icon icon-sm" aria-hidden="true">
+                            <use href="#i-arrow"></use>
+                        </svg>
+                    </span>
+
+                </div>
+            </a>
+
+            <!-- YEREL MAHALLELER -->
+            <a href="/Explore?DistrictIds=6b18fe823968fee610843f38"
+               class="coll-card"
+               aria-label="@T["ExploreAlsergrundAria"]">
+
+                <img src="https://media04.meinbezirk.at/article/2021/11/04/1/27679111_XXL.jpg"
+                     alt="@T["AlsergrundImageAlt"]"
+                     loading="lazy"
+                     onload="imgLoaded(this)"
+                     onerror="imgFailed(this)">
+
+                <div class="img-fallback">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-image"></use>
+                    </svg>
+                </div>
+
+                <div class="coll-info">
+
+                    <span class="count">Alsergrund</span>
+
+                    <h3>@T["LocalNeighborhoodsCollection"]</h3>
+
+                    <p>
+                        @T["LocalNeighborhoodsDescription"]
+                    </p>
+
+                    <span class="more">
+                        @T["ExploreStays"]
+
+                        <svg class="icon icon-sm" aria-hidden="true">
+                            <use href="#i-arrow"></use>
+                        </svg>
+                    </span>
+
+                </div>
+            </a>
+
+            <!-- MODERN ŞEHİR YAŞAMI -->
+            <a href="/Explore"
+               class="coll-card"
+               aria-label="@T["ExploreModernStaysAria"]">
+
+                <img src="https://www.steiner-immobilien.at/media/projekt-7-gross.jpg"
+                     alt="@T["ModernCityImageAlt"]"
+                     loading="lazy"
+                     onload="imgLoaded(this)"
+                     onerror="imgFailed(this)">
+
+                <div class="img-fallback">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-image"></use>
+                    </svg>
+                </div>
+
+                <div class="coll-info">
+
+                    <span class="count">
+                        @T["ViennaAcrossTheCity"]
+                    </span>
+
+                    <h3>@T["ModernCityCollection"]</h3>
+
+                    <p>
+                        @T["ModernCityDescription"]
+                    </p>
+
+                    <span class="more">
+                        @T["ExploreStays"]
+
+                        <svg class="icon icon-sm" aria-hidden="true">
+                            <use href="#i-arrow"></use>
+                        </svg>
+                    </span>
+
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>

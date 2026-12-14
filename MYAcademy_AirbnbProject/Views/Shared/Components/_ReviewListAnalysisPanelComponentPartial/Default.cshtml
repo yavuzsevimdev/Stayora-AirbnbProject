@@ -1,0 +1,158 @@
+﻿@using System.Globalization
+@using MYAcademy_AirbnbProject.Localization
+@using Microsoft.Extensions.Localization
+@model MYAcademy_AirbnbProject.ViewComponents.ReviewViewComponents.ReviewAnalysisViewModel
+
+@inject IStringLocalizer<SharedResource> T
+
+@{
+    var culture = CultureInfo.CurrentCulture;
+    var topHouses = Model.TopHouses ?? new();
+}
+
+<section class="rl-insights" aria-label="@T["AdminReviewListRatingAnalysis"]">
+
+    <!-- Puan dağılımı -->
+    <article class="rl-panel">
+        <div class="rl-panel-head">
+            <h2>@T["AdminReviewListRatingDistribution"]</h2>
+            <span>@T["AdminReviewListRealReviews"]</span>
+        </div>
+
+        <div class="rl-score">
+            <span class="rl-score-big">@Model.AverageRating.ToString("0.0", culture)</span>
+            <div>
+                <span class="rl-stars is-lg"
+                      aria-label="@T["AdminReviewListOutOfFive", Model.AverageRating.ToString("0.0", culture)]">
+                    @for (var i = 1; i <= 5; i++)
+                    {
+                        <svg class="@(i <= Math.Round(Model.AverageRating) ? "on" : "off")"
+                             viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" />
+                        </svg>
+                    }
+                </span>
+                <small>@T["AdminReviewListBasedOnReviews", Model.TotalReviewCount]</small>
+            </div>
+        </div>
+
+        <div class="rl-dist">
+            @foreach (var item in Model.RatingDistribution)
+            {
+                <div class="rl-dist-row">
+                    <b>
+                        @item.Star
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" />
+                        </svg>
+                    </b>
+                    <span class="rl-bar">
+                        <i style="width:@item.Percentage.ToString("0.##", CultureInfo.InvariantCulture)%"></i>
+                    </span>
+                    <span class="n">@item.Count</span>
+                </div>
+            }
+        </div>
+    </article>
+
+    <!-- Yorum analizi -->
+    <article class="rl-panel">
+        <div class="rl-panel-head">
+            <h2>@T["AdminReviewListCommentAnalysis"]</h2>
+            <span>@T["AdminReviewListOverallSatisfaction"]</span>
+        </div>
+
+        <div class="rl-cats">
+
+            <div class="rl-cat">
+                <span>@T["AdminReviewListPositive"]</span>
+                <b>@Model.PositivePercentage.ToString("0.0", culture)%</b>
+                <span class="rl-bar">
+                    <i style="width:@Model.PositivePercentage.ToString("0.##", CultureInfo.InvariantCulture)%"></i>
+                </span>
+                <small>@T["AdminReviewListRatingCategoryDetail", Model.PositiveCount, "4–5"]</small>
+            </div>
+
+            <div class="rl-cat">
+                <span>@T["AdminReviewListNeutral"]</span>
+                <b>@Model.NeutralPercentage.ToString("0.0", culture)%</b>
+                <span class="rl-bar">
+                    <i style="width:@Model.NeutralPercentage.ToString("0.##", CultureInfo.InvariantCulture)%"></i>
+                </span>
+                <small>@T["AdminReviewListRatingCategoryDetail", Model.NeutralCount, "3"]</small>
+            </div>
+
+            <div class="rl-cat is-low">
+                <span>@T["AdminReviewListNegative"]</span>
+                <b>@Model.NegativePercentage.ToString("0.0", culture)%</b>
+                <span class="rl-bar">
+                    <i style="width:@Model.NegativePercentage.ToString("0.##", CultureInfo.InvariantCulture)%"></i>
+                </span>
+                <small>@T["AdminReviewListRatingCategoryDetail", Model.NegativeCount, "1–2"]</small>
+            </div>
+
+        </div>
+
+        <p class="rl-cat-foot">
+            @if (Model.TotalReviewCount > 0)
+            {
+                <span>
+                    @T["AdminReviewListPositiveSummary",
+                        Model.PositivePercentage.ToString("0", culture)]
+                </span>
+            }
+            else
+            {
+                <span>@T["AdminReviewListNoActiveReviews"]</span>
+            }
+        </p>
+    </article>
+
+    <!-- En beğenilen konaklamalar -->
+    <article class="rl-panel">
+        <div class="rl-panel-head">
+            <h2>@T["AdminReviewListTopAccommodations"]</h2>
+            <span>@T["AdminReviewListMinimumThreeReviews"]</span>
+        </div>
+
+        @if (topHouses.Any())
+        {
+            <ol class="rl-tops">
+                @{
+                    var rank = 0;
+                }
+
+                @foreach (var house in topHouses)
+                {
+                    rank++;
+
+                    <li class="rl-top">
+                        <span class="rl-rank">@rank</span>
+
+                        <div class="rl-top-name">
+                            <b title="@house.Title">@house.Title</b>
+                            <small title="@house.Address">@house.Address</small>
+                        </div>
+
+                        <div class="rl-top-score">
+                            <b>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" />
+                                </svg>
+                                @house.AverageRating.ToString("0.0", culture)
+                            </b>
+                            <small>@T["AdminReviewListReviewCount", house.ReviewCount]</small>
+                        </div>
+                    </li>
+                }
+            </ol>
+        }
+        else
+        {
+            <div class="rl-empty">
+                <p>@T["AdminReviewListNotEnoughReviewsForTopHouses"]</p>
+            </div>
+        }
+    </article>
+
+</section>

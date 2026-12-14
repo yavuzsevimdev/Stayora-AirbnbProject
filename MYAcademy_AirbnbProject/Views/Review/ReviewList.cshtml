@@ -1,0 +1,515 @@
+﻿@using System.Globalization
+@using MYAcademy_AirbnbProject.Dtos.ReviewDtos
+@using MYAcademy_AirbnbProject.Localization
+@using Microsoft.Extensions.Localization
+
+@inject IStringLocalizer<SharedResource> T
+
+@model List<ResultReviewWithAppUsersDto>
+@{
+    ViewData["Title"] = T["AdminReviewListPageTitle"];
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var reviews = (Model ?? new List<ResultReviewWithAppUsersDto>())
+                  .OrderByDescending(x => x.CreatedDate)
+                  .ToList();
+
+    var culture = CultureInfo.CurrentCulture;
+
+    var publishedCount = reviews.Count(x => TabOf(x) == "published");
+    var pendingCount = reviews.Count(x => TabOf(x) == "pending");
+    var hiddenCount = reviews.Count(x => TabOf(x) == "hidden");
+
+    string ReviewStatusText(string? status) => status switch
+    {
+        "Onaylandı" => T["ReservationStatusApproved"].Value,
+        "Beklemede" => T["ReservationStatusPending"].Value,
+        "Gizlendi" or "Reddedildi" => T["AdminReviewStatusHidden"].Value,
+        _ => string.IsNullOrWhiteSpace(status) ? "—" : status
+    };
+}
+
+@functions {
+    static string TabOf(ResultReviewWithAppUsersDto r)
+    {
+        var s = (r.Status ?? "").Trim().ToLowerInvariant();
+
+        if (!r.IsActive || s is "reddedildi" or "gizlendi" or "rejected")
+            return "hidden";
+
+        if (s is "beklemede" or "onay bekliyor" or "pending")
+            return "pending";
+
+        return "published";
+    }
+
+    static string BadgeOf(string status)
+    {
+        var s = (status ?? "").Trim().ToLowerInvariant();
+
+        return s switch
+        {
+            "onaylandı" or "onaylandi" or "yayında" or "approved" => "b-ok",
+            "beklemede" or "onay bekliyor" or "pending" => "b-wait",
+            "reddedildi" or "rejected" => "b-cancel",
+            _ => "b-done"
+        };
+    }
+
+    static string ShortId(string id) =>
+        string.IsNullOrWhiteSpace(id) ? "—" : id.Length > 10 ? "…" + id[^6..] : id;
+
+
+    static string GetSentimentResourceKey(string? sentiment)
+    {
+        return sentiment switch
+        {
+            "Positive" => "ReviewAI_Sentiment_Positive",
+            "Neutral" => "ReviewAI_Sentiment_Neutral",
+            "Negative" => "ReviewAI_Sentiment_Negative",
+            "Mixed" => "ReviewAI_Sentiment_Mixed",
+            _ => "ReviewAI_Sentiment_Unknown"
+        };
+    }
+
+    static string GetSentimentCssClass(string? sentiment)
+    {
+        return sentiment switch
+        {
+            "Positive" => "is-positive",
+            "Neutral" => "is-neutral",
+            "Negative" => "is-negative",
+            "Mixed" => "is-mixed",
+            _ => "is-unknown"
+        };
+    }
+
+    static string GetCategoryResourceKey(string? category)
+    {
+        return category switch
+        {
+            "Cleanliness" => "ReviewAI_Category_Cleanliness",
+            "Location" => "ReviewAI_Category_Location",
+            "Communication" => "ReviewAI_Category_Communication",
+            "Comfort" => "ReviewAI_Category_Comfort",
+            "Amenities" => "ReviewAI_Category_Amenities",
+            "ValueForMoney" => "ReviewAI_Category_ValueForMoney",
+            "CheckInOut" => "ReviewAI_Category_CheckInOut",
+            "ListingAccuracy" => "ReviewAI_Category_ListingAccuracy",
+            "Noise" => "ReviewAI_Category_Noise",
+            "Safety" => "ReviewAI_Category_Safety",
+            "Other" => "ReviewAI_Category_Other",
+            _ => "ReviewAI_Category_Unknown"
+        };
+    }
+
+}
+<link rel="stylesheet" href="~/css/review-ai-analysis.css" asp-append-version="true" />
+@await Component.InvokeAsync("_ReviewListStyleComponentPartial")
+
+<!-- Sayfa başlığı -->
+<section class="page-head">
+    <div>
+        <h1>@T["AdminReviewListPageTitle"]</h1>
+        <p>@T["AdminReviewListDescription"]</p>
+    </div>
+
+    <div class="page-actions">
+        @if (pendingCount > 0)
+        {
+            <button type="button" class="btn btn-ghost" data-go-tab="pending">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <path d="M12 7.5V12l3 2" />
+                </svg>
+                @T["AdminReviewListPendingReviews", pendingCount]
+            </button>
+        }
+
+        <a class="btn btn-accent" asp-action="CreateReview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14" />
+            </svg>
+            @T["AdminReviewListCreateReview"]
+        </a>
+    </div>
+</section>
+
+@await Component.InvokeAsync("_ReviewListStatisticsComponentPartial")
+
+@await Component.InvokeAsync("_ReviewListAnalysisPanelComponentPartial")
+
+<section class="card" aria-labelledby="reviewListTitle">
+    <div class="card-head">
+        <h2 id="reviewListTitle">
+            @T["AdminReviewListGuestReviews"]
+            <span class="count-chip" id="resultCount">@reviews.Count</span>
+        </h2>
+        <span class="meta" id="sortMeta">@T["AdminReviewListNewestFirst"]</span>
+    </div>
+
+    <div class="rl-tabs" role="tablist" aria-label="@T["AdminReviewListStatusFilter"]">
+        <button type="button" class="rl-tab" role="tab" data-tab="all" aria-selected="true">
+            @T["AdminReviewListAll"]
+            <span class="count-chip">@reviews.Count</span>
+        </button>
+
+        <button type="button" class="rl-tab" role="tab" data-tab="published" aria-selected="false">
+            @T["AdminReviewListPublished"]
+            <span class="count-chip">@publishedCount</span>
+        </button>
+
+        <button type="button" class="rl-tab" role="tab" data-tab="pending" aria-selected="false">
+            @T["AdminReviewListPending"]
+            <span class="count-chip @(pendingCount > 0 ? "is-alert" : "")">@pendingCount</span>
+        </button>
+
+        <button type="button" class="rl-tab" role="tab" data-tab="hidden" aria-selected="false">
+            @T["AdminReviewListHidden"]
+            <span class="count-chip">@hiddenCount</span>
+        </button>
+    </div>
+
+    @if (reviews.Any())
+    {
+        <div class="rl-tools">
+            <label class="rl-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="6.5" />
+                    <path d="M20 20l-4.2-4.2" />
+                </svg>
+
+                <input type="search"
+                       id="reviewSearch"
+                       placeholder="@T["AdminReviewListSearchPlaceholder"]"
+                       aria-label="@T["AdminReviewListSearchAriaLabel"]"
+                       autocomplete="off" />
+            </label>
+
+            <select class="rl-select" id="ratingFilter" aria-label="@T["AdminReviewListFilterByRating"]">
+                <option value="">@T["AdminReviewListAllRatings"]</option>
+                <option value="5">@T["AdminReviewListStarOption", 5]</option>
+                <option value="4">@T["AdminReviewListStarOption", 4]</option>
+                <option value="3">@T["AdminReviewListStarOption", 3]</option>
+                <option value="2">@T["AdminReviewListStarOption", 2]</option>
+                <option value="1">@T["AdminReviewListStarOption", 1]</option>
+            </select>
+
+            <select class="rl-select" id="sortSelect" aria-label="@T["AdminReviewListSorting"]">
+                <option value="newest">@T["AdminReviewListSortNewest"]</option>
+                <option value="oldest">@T["AdminReviewListSortOldest"]</option>
+                <option value="high">@T["AdminReviewListSortHighestRating"]</option>
+                <option value="low">@T["AdminReviewListSortLowestRating"]</option>
+            </select>
+
+            <span class="rl-meta" id="visibleMeta">
+                <b>@reviews.Count</b> @T["AdminReviewListReviewsDisplayed"]
+            </span>
+        </div>
+    }
+
+    @if (!reviews.Any())
+    {
+        <div class="rl-empty">
+            <b>@T["AdminReviewListNoReviews"]</b>
+            @T["AdminReviewListNoReviewsDescription"]
+            <a asp-action="CreateReview">@T["AdminReviewListAddFirstReview"]</a>.
+        </div>
+    }
+    else
+    {
+        <ul class="rl-list" id="reviewList">
+            @foreach (var item in reviews)
+            {
+                var tab = TabOf(item);
+                var rating = Math.Clamp(item.Rating, 0, 5);
+                var isLong = (item.Comment ?? "").Length > 180;
+
+                <li class="rl-item @(tab == "pending" ? "is-pending" : "") @(tab == "hidden" ? "is-hidden" : "")"
+                    data-tab="@tab"
+                    data-rating="@rating"
+                    data-date="@item.CreatedDate.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture)"
+                    data-search="@($"{item.Comment} {item.HouseId} {item.AppUserId} {item.ReviewId}")">
+
+                    <span class="rl-avatar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="3.5" />
+                            <path d="M5 20c1-3.6 3.8-5.4 7-5.4s6 1.8 7 5.4" />
+                        </svg>
+                    </span>
+
+                    <div>
+                        <div class="rl-head">
+                            <div class="rl-who">
+                                <b>
+                                    @item.FirstName @item.LastName
+                                    <code class="rl-id" title="@item.AppUserId">@ShortId(item.AppUserId)</code>
+                                </b>
+                                <small>
+                                    @T["AdminReviewListAccommodation"]
+                                    <code class="rl-id" title="@item.HouseId">@ShortId(item.HouseId)</code>
+                                </small>
+                            </div>
+
+                            <div class="rl-side">
+                                <span class="rl-time"
+                                      title="@item.CreatedDate.ToString("dd.MM.yyyy HH:mm", culture)">
+                                    @item.CreatedDate.ToString("d MMM yyyy", culture)
+                                </span>
+
+                                <span class="badge @BadgeOf(item.Status)">
+                                    @ReviewStatusText(item.Status)
+                                </span>
+
+                                @if (item.IsActive)
+                                {
+                                    <span class="rl-chip is-on">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+                                            <circle cx="12" cy="12" r="2.8" />
+                                        </svg>
+                                        @T["AdminReviewListPublished"]
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="rl-chip is-off">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M3 3l18 18M10.6 5.6A9.6 9.6 0 0112 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 01-2.6 3.4M6.5 7.5C3.9 9.3 2.5 12 2.5 12S6 18.5 12 18.5c1.7 0 3.2-.5 4.5-1.2" />
+                                        </svg>
+                                        @T["AdminReviewListHidden"]
+                                    </span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="rl-main">
+                            <div class="rl-rating">
+                                <span class="rl-stars" aria-label="@T["AdminReviewListRatingOutOfFive", rating]">
+                                    @for (var i = 1; i <= 5; i++)
+                                    {
+                                        <svg class="@(i <= rating ? "on" : "off")"
+                                             viewBox="0 0 24 24"
+                                             fill="currentColor"
+                                             aria-hidden="true">
+                                            <path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" />
+                                        </svg>
+                                    }
+                                </span>
+                                <span class="num @(rating <= 2 ? "is-low" : "")">@rating.ToString("0.0", culture)</span>
+                            </div>
+
+                            <p class="rl-text @(isLong ? "is-clamped" : "")">
+                                @(string.IsNullOrWhiteSpace(item.Comment) ? "—" : item.Comment)
+                            </p>
+
+                            @if (isLong)
+                            {
+                                <button type="button" class="rl-more" data-more aria-expanded="false">
+                                    @T["AdminReviewListReadMore"]
+                                </button>
+                            }
+                        </div>
+                        @if (item.AIAnalysis == null)
+                        {
+                            <section class="rl-ai-analysis is-unavailable">
+                                <div class="rl-ai-analysis-head">
+                                    <div>
+                                        <span class="rl-ai-eyebrow">
+                                            @T["ReviewAI_Title"]
+                                        </span>
+
+                                        <h3>@T["ReviewAI_NotAnalyzed"]</h3>
+                                    </div>
+                                </div>
+                            </section>
+                        }
+                        else if (item.AIAnalysis.AnalysisStatus == "Completed")
+                        {
+                            <details class="rl-ai-analysis rl-ai-collapsible">
+
+                                <summary class="rl-ai-toggle">
+
+                                    <span class="rl-ai-toggle-content">
+
+                                        <span class="rl-ai-toggle-top">
+                                            <span class="rl-ai-eyebrow">
+                                                @T["ReviewAI_Title"]
+                                            </span>
+
+                                            <span class="rl-ai-sentiment @GetSentimentCssClass(item.AIAnalysis.OverallSentiment)">
+                                                @T[GetSentimentResourceKey(item.AIAnalysis.OverallSentiment)]
+                                            </span>
+                                        </span>
+
+                                        <span class="rl-ai-preview">
+                                            @item.AIAnalysis.Summary
+                                        </span>
+
+                                    </span>
+
+                                    <span class="rl-ai-toggle-action">
+                                        <span class="rl-ai-show">
+                                            @T["ReviewAI_ShowDetails"]
+                                        </span>
+
+                                        <span class="rl-ai-hide">
+                                            @T["ReviewAI_HideDetails"]
+                                        </span>
+
+                                        <span class="rl-ai-chevron">⌄</span>
+                                    </span>
+
+                                </summary>
+
+                                <div class="rl-ai-details">
+
+                                    <div class="rl-ai-summary">
+
+                                        <strong>@T["ReviewAI_Summary"]</strong>
+
+                                        <p>@item.AIAnalysis.Summary</p>
+
+                                    </div>
+
+                                    @if (item.AIAnalysis.Categories?.Any() == true)
+                                    {
+                                        <div class="rl-ai-category-section">
+
+                                            <strong class="rl-ai-section-title">
+                                                @T["ReviewAI_Categories"]
+                                            </strong>
+
+                                            <div class="rl-ai-categories">
+
+                                                @foreach (var category in item.AIAnalysis.Categories)
+                                                {
+                                                    <article class="rl-ai-category">
+
+                                                        <div class="rl-ai-category-head">
+
+                                                            <strong>
+                                                                @T[GetCategoryResourceKey(category.Category)]
+                                                            </strong>
+
+                                                            <span class="rl-ai-sentiment @GetSentimentCssClass(category.Sentiment)">
+                                                                @T[GetSentimentResourceKey(category.Sentiment)]
+                                                            </span>
+
+                                                        </div>
+
+                                                        <p>@category.Explanation</p>
+
+                                                    </article>
+                                                }
+
+                                            </div>
+
+                                        </div>
+                                    }
+
+                                    <div class="rl-ai-footer">
+                                        <span>@T["ReviewAI_AnalysisCompleted"]</span>
+                                        <span>@item.AIAnalysis.Model</span>
+                                    </div>
+
+                                </div>
+
+                            </details>
+                        }
+                        else if (item.AIAnalysis.AnalysisStatus == "Pending")
+                        {
+                            <section class="rl-ai-analysis is-pending">
+
+                                <span class="rl-ai-eyebrow">
+                                    @T["ReviewAI_Title"]
+                                </span>
+
+                                <p>@T["ReviewAI_Pending"]</p>
+
+                            </section>
+                        }
+                        else if (item.AIAnalysis.AnalysisStatus == "Failed")
+                        {
+                            <section class="rl-ai-analysis is-failed">
+
+                                <span class="rl-ai-eyebrow">
+                                    @T["ReviewAI_Title"]
+                                </span>
+
+                                <p>@T["ReviewAI_Failed"]</p>
+
+                            </section>
+                        }
+                        <div class="rl-actions">
+
+                            @if (item.Status != "Onaylandı")
+                            {
+                                <form asp-action="UpdateReviewStatus" method="post" class="rl-status-form">
+                                    <input type="hidden" name="ReviewId" value="@item.ReviewId" />
+                                    <input type="hidden" name="Status" value="Onaylandı" />
+
+                                    <button type="submit" class="rl-btn is-success">
+                                        @T["AdminReviewListApprove"]
+                                    </button>
+                                </form>
+                            }
+
+                            @if (item.Status != "Beklemede")
+                            {
+                                <form asp-action="UpdateReviewStatus" method="post" class="rl-status-form">
+                                    <input type="hidden" name="ReviewId" value="@item.ReviewId" />
+                                    <input type="hidden" name="Status" value="Beklemede" />
+
+                                    <button type="submit" class="rl-btn">
+                                        @T["AdminReviewListMoveToPending"]
+                                    </button>
+                                </form>
+                            }
+
+                            @if (item.Status != "Gizlendi")
+                            {
+                                <form asp-action="UpdateReviewStatus" method="post" class="rl-status-form">
+                                    <input type="hidden" name="ReviewId" value="@item.ReviewId" />
+                                    <input type="hidden" name="Status" value="Gizlendi" />
+
+                                    <button type="submit" class="rl-btn is-danger">
+                                        @T["AdminReviewListHide"]
+                                    </button>
+                                </form>
+                            }
+                            <form asp-controller="Review"
+                                  asp-action="DeleteReview"
+                                  method="post"
+                                  data-confirm>
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden" name="id" value="@item.ReviewId" />
+
+                                <button type="submit" class="action-btn rl-btn is-danger">
+                                    <!-- Mevcut çöp kutusu SVG ikonun -->
+                                    @T["AdminReviewListDelete"]
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+                </li>
+            }
+        </ul>
+
+        <div class="rl-empty" id="noMatch" hidden>
+            <b>@T["AdminReviewListNoMatchingReviews"]</b>
+            @T["AdminReviewListNoMatchingReviewsDescription"]
+        </div>
+    }
+
+    <div class="rl-foot">
+        @T["AdminReviewListTotalReviewsLabel"]
+        <b>@reviews.Count</b>
+        @T["AdminReviewListReviewCountSuffix"]
+    </div>
+</section>
+
+@await Component.InvokeAsync("_ReviewListScriptComponentPartial")

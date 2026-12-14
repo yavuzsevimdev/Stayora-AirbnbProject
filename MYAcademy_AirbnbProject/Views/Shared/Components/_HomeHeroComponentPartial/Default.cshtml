@@ -1,0 +1,37 @@
+﻿@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+<div class="container">
+    <div class="hero-media">
+
+        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=80"
+             alt="@T["HeroImageAlt"]"
+             fetchpriority="high"
+             onload="imgLoaded(this)"
+             onerror="imgFailed(this)">
+
+        <div class="img-fallback">
+            <svg class="icon">
+                <use href="#i-image" />
+            </svg>
+        </div>
+
+        <div class="hero-content">
+
+            <span class="hero-kicker">
+                <span class="dot"></span>
+                @T["HeroKicker"]
+            </span>
+
+            <h1>
+                @T["HeroTitleStart"]
+                <em>@T["HeroTitleEmphasis"]</em>
+            </h1>
+
+            <p class="lead">
+                @T["HeroDescription"]
+            </p>
+
+        </div>
+    </div>
+</div>

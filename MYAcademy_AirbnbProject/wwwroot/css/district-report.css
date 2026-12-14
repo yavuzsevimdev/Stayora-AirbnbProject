@@ -1,0 +1,37 @@
+﻿.district-stats {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
+
+    .district-stats .stat {
+        min-width: 0;
+    }
+
+    .district-stats .stat-value {
+        font-size: 25px;
+    }
+
+.district-report-card {
+    margin-bottom: 24px;
+}
+
+    .district-report-card tfoot {
+        background: var(--surface, #F8F9FA);
+    }
+
+        .district-report-card tfoot th {
+            padding: 16px;
+            font-size: 12px;
+        }
+
+@media(max-width: 1100px) {
+    .district-stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .district-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

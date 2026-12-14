@@ -1,0 +1,25 @@
+﻿@using Microsoft.Extensions.Localization
+@using MYAcademy_AirbnbProject.Localization
+
+@inject IStringLocalizer<SharedResource> T
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = T["ReviewInvitationInvalidTitle"];
+}
+
+<main class="review-invitation-page">
+    <section class="review-invitation-card">
+        <span class="review-invitation-brand">STAYORA</span>
+
+        <h1>@T["ReviewInvitationInvalidTitle"]</h1>
+
+        <p>@T["ReviewInvitationInvalidMessage"]</p>
+
+        <a asp-controller="Home" asp-action="Index"
+           class="review-submit-button"
+           style="display:block;text-align:center;text-decoration:none;">
+            @T["Home"]
+        </a>
+    </section>
+</main>

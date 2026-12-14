@@ -1,0 +1,86 @@
+﻿@model MYAcademy_AirbnbProject.Dtos.AppUserDtos.CreateAppUserDto
+
+@using Microsoft.Extensions.Localization
+@using System.Globalization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">@T["AdminCreateAppUserTitle"]</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-controller="AppUser" asp-action="CreateAppUser" method="post">
+
+                <div class="mb-3">
+                    <label asp-for="FirstName" class="form-label">
+                        @T["AdminCreateAppUserFirstName"]
+                    </label>
+                    <input asp-for="FirstName"
+                           class="form-control"
+                           placeholder="@T["AdminCreateAppUserFirstNamePlaceholder"]" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="LastName" class="form-label">
+                        @T["AdminCreateAppUserLastName"]
+                    </label>
+                    <input asp-for="LastName"
+                           class="form-control"
+                           placeholder="@T["AdminCreateAppUserLastNamePlaceholder"]" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">
+                        @T["AdminCreateAppUserEmail"]
+                    </label>
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-control"
+                           placeholder="@T["AdminCreateAppUserEmailPlaceholder"]" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PasswordHash" class="form-label">
+                        @T["AdminCreateAppUserPassword"]
+                    </label>
+                    <input asp-for="PasswordHash"
+                           type="password"
+                           class="form-control"
+                           placeholder="@T["AdminCreateAppUserPasswordPlaceholder"]" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label">
+                        @T["AdminCreateAppUserPhoneNumber"]
+                    </label>
+                    <input asp-for="PhoneNumber"
+                           type="tel"
+                           class="form-control"
+                           placeholder="@T["AdminCreateAppUserPhoneNumberPlaceholder"]" />
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-controller="AppUser"
+                       asp-action="AppUserList"
+                       class="btn btn-secondary">
+                        @T["AdminCreateAppUserBack"]
+                    </a>
+
+                    <button type="submit" class="btn btn-success">
+                        @T["AdminCreateAppUserSave"]
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

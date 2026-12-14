@@ -1,0 +1,1353 @@
+﻿@using MYAcademy_AirbnbProject.Models
+@using Microsoft.Extensions.Localization
+
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@model CreateHouseDto
+
+@{
+    ViewData["Title"] = T["AdminCreateHousePageTitle"];
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="create-house-page"
+     id="createHouseRoot"
+     data-preview-empty="@T["AdminCreateHousePreviewEmpty"]"
+     data-preview-loading="@T["AdminCreateHousePreviewLoading"]"
+     data-preview-error="@T["AdminCreateHousePreviewError"]"
+     data-preview-ready="@T["AdminCreateHousePreviewReady"]">
+
+    <!-- A. Sayfa Başlığı -->
+    <section class="ch-head">
+        <div class="ch-head-info">
+            <h1>@T["AdminCreateHouseHeading"]</h1>
+            <p>@T["AdminCreateHouseDescription"]</p>
+        </div>
+
+        <div class="ch-head-actions">
+            <a asp-action="HouseList" class="btn btn-ghost ch-back-btn">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12.5 4.5L7 10l5.5 5.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>@T["AdminCreateHouseBackToList"]</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Form Başlangıcı -->
+    <form asp-action="CreateHouse" method="post" class="ch-form" novalidate>
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly" class="ch-validation-summary" role="alert"></div>
+
+        <!-- 1. Temel Bilgiler (Çok Dilli Başlık ve Açıklama) -->
+        <section class="ch-card" aria-labelledby="chSecBasicTitle">
+            <div class="ch-card-head">
+                <div class="ch-card-title-wrap">
+                    <span class="ch-sec-num">01</span>
+                    <div>
+                        <h2 id="chSecBasicTitle">@T["AdminCreateHouseSectionBasic"]</h2>
+                        <p class="ch-card-sub">@T["AdminCreateHouseSectionBasicDesc"]</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ch-card-body">
+                <!-- Başlık Çevirileri -->
+                <div class="ch-lang-group">
+                    <div class="ch-lang-group-head">
+                        <h3 class="ch-group-label">@T["AdminCreateHouseTitleTranslations"]</h3>
+                        <span class="ch-group-hint">@T["AdminCreateHouseMultiLangHint"]</span>
+                    </div>
+
+                    <div class="ch-grid-3">
+                        <div class="ch-field">
+                            <div class="ch-label-row">
+                                <label asp-for="Title">@T["AdminCreateHouseTitleTr"]</label>
+                                <span class="ch-lang-tag">TR</span>
+                            </div>
+                            <input asp-for="Title"
+                                   class="input"
+                                   placeholder="@T["AdminCreateHouseTitleTrPlaceholder"]" />
+                            <span asp-validation-for="Title" class="ch-field-error"></span>
+                        </div>
+
+                        <div class="ch-field">
+                            <div class="ch-label-row">
+                                <label asp-for="TitleEn">@T["AdminCreateHouseTitleEn"]</label>
+                                <span class="ch-lang-tag">EN</span>
+                            </div>
+                            <input asp-for="TitleEn"
+                                   class="input"
+                                   placeholder="@T["AdminCreateHouseTitleEnPlaceholder"]" />
+                            <span asp-validation-for="TitleEn" class="ch-field-error"></span>
+                        </div>
+
+                        <div class="ch-field">
+                            <div class="ch-label-row">
+                                <label asp-for="TitleDe">@T["AdminCreateHouseTitleDe"]</label>
+                                <span class="ch-lang-tag">DE</span>
+                            </div>
+                            <input asp-for="TitleDe"
+                                   class="input"
+                                   placeholder="@T["AdminCreateHouseTitleDePlaceholder"]" />
+                            <span asp-validation-for="TitleDe" class="ch-field-error"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ch-divider"></div>
+
+                <!-- Açıklama Çevirileri -->
+                <div class="ch-lang-group">
+                    <div class="ch-lang-group-head">
+                        <h3 class="ch-group-label">@T["AdminCreateHouseDescriptionTranslations"]</h3>
+                        <span class="ch-group-hint">@T["AdminCreateHouseDescriptionHint"]</span>
+                    </div>
+
+                    <div class="ch-grid-3">
+                        <div class="ch-field">
+                            <div class="ch-label-row">
+                                <label asp-for="Description">@T["AdminCreateHouseDescriptionTr"]</label>
+                                <span class="ch-lang-tag">TR</span>
+                            </div>
+                            <textarea asp-for="Description"
+                                      class="textarea"
+                                      rows="4"
+                                      placeholder="@T["AdminCreateHouseDescriptionTrPlaceholder"]"></textarea>
+                            <span asp-validation-for="Description" class="ch-field-error"></span>
+                        </div>
+
+                        <div class="ch-field">
+                            <div class="ch-label-row">
+                                <label asp-for="DescriptionEn">@T["AdminCreateHouseDescriptionEn"]</label>
+                                <span class="ch-lang-tag">EN</span>
+                            </div>
+                            <textarea asp-for="DescriptionEn"
+                                      class="textarea"
+                                      rows="4"
+                                      placeholder="@T["AdminCreateHouseDescriptionEnPlaceholder"]"></textarea>
+                            <span asp-validation-for="DescriptionEn" class="ch-field-error"></span>
+                        </div>
+
+                        <div class="ch-field">
+                            <div class="ch-label-row">
+                                <label asp-for="DescriptionDe">@T["AdminCreateHouseDescriptionDe"]</label>
+                                <span class="ch-lang-tag">DE</span>
+                            </div>
+                            <textarea asp-for="DescriptionDe"
+                                      class="textarea"
+                                      rows="4"
+                                      placeholder="@T["AdminCreateHouseDescriptionDePlaceholder"]"></textarea>
+                            <span asp-validation-for="DescriptionDe" class="ch-field-error"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Konum ve Kategori -->
+        <section class="ch-card" aria-labelledby="chSecLocationTitle">
+            <div class="ch-card-head">
+                <div class="ch-card-title-wrap">
+                    <span class="ch-sec-num">02</span>
+                    <div>
+                        <h2 id="chSecLocationTitle">@T["AdminCreateHouseSectionLocation"]</h2>
+                        <p class="ch-card-sub">@T["AdminCreateHouseSectionLocationDesc"]</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ch-card-body">
+                <div class="ch-grid-3">
+                    <div class="ch-field">
+                        <label asp-for="CityId">@T["AdminCreateHouseCity"]</label>
+                        <select asp-for="CityId" asp-items="ViewBag.Cities" class="select">
+                            <option value="">@T["AdminCreateHouseSelectCity"]</option>
+                        </select>
+                        <span asp-validation-for="CityId" class="ch-field-error"></span>
+                    </div>
+
+                    <div class="ch-field">
+                        <label asp-for="DistrictId">@T["AdminCreateHouseDistrict"]</label>
+                        <select asp-for="DistrictId" asp-items="ViewBag.Districts" class="select">
+                            <option value="">@T["AdminCreateHouseSelectDistrict"]</option>
+                        </select>
+                        <span asp-validation-for="DistrictId" class="ch-field-error"></span>
+                    </div>
+
+                    <div class="ch-field">
+                        <label asp-for="CategoryId">@T["AdminCreateHouseCategory"]</label>
+                        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="select">
+                            <option value="">@T["AdminCreateHouseSelectCategory"]</option>
+                        </select>
+                        <span asp-validation-for="CategoryId" class="ch-field-error"></span>
+                    </div>
+                </div>
+
+                <div class="ch-grid-1 ch-mt-16">
+                    <div class="ch-field">
+                        <label asp-for="Address">@T["AdminCreateHouseAddress"]</label>
+                        <input asp-for="Address"
+                               class="input"
+                               placeholder="@T["AdminCreateHouseAddressPlaceholder"]" />
+                        <span asp-validation-for="Address" class="ch-field-error"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Konaklama Özellikleri -->
+        <section class="ch-card" aria-labelledby="chSecSpecsTitle">
+            <div class="ch-card-head">
+                <div class="ch-card-title-wrap">
+                    <span class="ch-sec-num">03</span>
+                    <div>
+                        <h2 id="chSecSpecsTitle">@T["AdminCreateHouseSectionSpecs"]</h2>
+                        <p class="ch-card-sub">@T["AdminCreateHouseSectionSpecsDesc"]</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ch-card-body">
+                <div class="ch-grid-3">
+                    <!-- Gecelik Fiyat -->
+                    <div class="ch-field">
+                        <label asp-for="PricePerNight">@T["AdminCreateHousePricePerNight"]</label>
+                        <div class="ch-input-affix">
+                            <span class="ch-affix-icon" aria-hidden="true">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                                    <path d="M12.5 5.5a4.5 4.5 0 1 0 0 9M6.5 9h5.5M6.5 11.5h5.5" stroke-linecap="round" />
+                                </svg>
+                            </span>
+                            <input asp-for="PricePerNight"
+                                   type="number"
+                                   step="0.01"
+                                   min="0"
+                                   class="input has-left-icon"
+                                   placeholder="0.00" />
+                        </div>
+                        <span asp-validation-for="PricePerNight" class="ch-field-error"></span>
+                    </div>
+
+                    <!-- Misafir Kapasitesi -->
+                    <div class="ch-field">
+                        <label asp-for="GuestCapacity">@T["AdminCreateHouseGuestCapacity"]</label>
+                        <div class="ch-input-affix">
+                            <span class="ch-affix-icon" aria-hidden="true">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                                    <circle cx="8" cy="6.5" r="2.75" />
+                                    <path d="M3 16c0-2.5 2.2-4.25 5-4.25s5 1.75 5 4.25" stroke-linecap="round" />
+                                    <circle cx="14" cy="7.5" r="2" />
+                                    <path d="M14 11.75c1.9 0 3.25 1.25 3.25 3.25" stroke-linecap="round" />
+                                </svg>
+                            </span>
+                            <input asp-for="GuestCapacity"
+                                   type="number"
+                                   min="1"
+                                   class="input has-left-icon"
+                                   placeholder="0" />
+                        </div>
+                        <span asp-validation-for="GuestCapacity" class="ch-field-error"></span>
+                    </div>
+
+                    <!-- Yatak Odası Sayısı -->
+                    <div class="ch-field">
+                        <label asp-for="BedroomCount">@T["AdminCreateHouseBedroomCount"]</label>
+                        <div class="ch-input-affix">
+                            <span class="ch-affix-icon" aria-hidden="true">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                                    <path d="M3 10.5L10 4l7 6.5V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5.5z" stroke-linejoin="round" />
+                                    <path d="M8 17v-4.5h4V17" />
+                                </svg>
+                            </span>
+                            <input asp-for="BedroomCount"
+                                   type="number"
+                                   min="0"
+                                   class="input has-left-icon"
+                                   placeholder="0" />
+                        </div>
+                        <span asp-validation-for="BedroomCount" class="ch-field-error"></span>
+                    </div>
+
+                    <!-- Yatak Sayısı -->
+                    <div class="ch-field">
+                        <label asp-for="BedCount">@T["AdminCreateHouseBedCount"]</label>
+                        <div class="ch-input-affix">
+                            <span class="ch-affix-icon" aria-hidden="true">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                                    <path d="M3 12.5V8.5a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 17 8.5v4M2.5 12.5h15M3 12.5V16M17 12.5V16" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                            <input asp-for="BedCount"
+                                   type="number"
+                                   min="0"
+                                   class="input has-left-icon"
+                                   placeholder="0" />
+                        </div>
+                        <span asp-validation-for="BedCount" class="ch-field-error"></span>
+                    </div>
+
+                    <!-- Banyo Sayısı -->
+                    <div class="ch-field">
+                        <label asp-for="BathroomCount">@T["AdminCreateHouseBathroomCount"]</label>
+                        <div class="ch-input-affix">
+                            <span class="ch-affix-icon" aria-hidden="true">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                                    <path d="M3 11h14v2.5a3.5 3.5 0 0 1-3.5 3.5h-7A3.5 3.5 0 0 1 3 13.5V11zM5 11V6.5A2.5 2.5 0 0 1 7.5 4H8" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                            <input asp-for="BathroomCount"
+                                   type="number"
+                                   min="0"
+                                   class="input has-left-icon"
+                                   placeholder="0" />
+                        </div>
+                        <span asp-validation-for="BathroomCount" class="ch-field-error"></span>
+                    </div>
+
+                    <!-- Metrekare -->
+                    <div class="ch-field">
+                        <label asp-for="SquareMeters">@T["AdminCreateHouseAreaSquareMeters"]</label>
+                        <div class="ch-input-affix">
+                            <span class="ch-affix-icon" aria-hidden="true">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                                    <rect x="3.5" y="3.5" width="13" height="13" rx="1.5" />
+                                    <path d="M7 13l6-6M10 7h3v3" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                            <input asp-for="SquareMeters"
+                                   type="number"
+                                   step="0.01"
+                                   min="0"
+                                   class="input has-left-icon"
+                                   placeholder="0" />
+                        </div>
+                        <span asp-validation-for="SquareMeters" class="ch-field-error"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Görseller ve Canlı Önizleme -->
+        <section class="ch-card" aria-labelledby="chSecMediaTitle">
+            <div class="ch-card-head">
+                <div class="ch-card-title-wrap">
+                    <span class="ch-sec-num">04</span>
+                    <div>
+                        <h2 id="chSecMediaTitle">@T["AdminCreateHouseSectionMedia"]</h2>
+                        <p class="ch-card-sub">@T["AdminCreateHouseSectionMediaDesc"]</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ch-card-body">
+                <!-- Kapak Görseli -->
+                <div class="ch-media-item ch-media-item--cover">
+                    <div class="ch-media-input-col">
+                        <div class="ch-field">
+                            <div class="ch-label-row">
+                                <label asp-for="ImageUrl">@T["AdminCreateHouseCoverImageUrl"]</label>
+                                <span class="ch-badge-accent">@T["AdminCreateHouseCoverBadge"]</span>
+                            </div>
+                            <input asp-for="ImageUrl"
+                                   type="url"
+                                   class="input ch-preview-input"
+                                   data-preview-target="previewCover"
+                                   placeholder="@T["AdminCreateHouseImageUrlPlaceholder"]" />
+                            <span asp-validation-for="ImageUrl" class="ch-field-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="ch-media-preview-col">
+                        <div class="ch-preview-box ch-preview-box--cover" id="previewCover">
+                            <img class="ch-preview-img" alt="@T["AdminCreateHouseCoverImageUrl"]" hidden />
+                            <div class="ch-preview-state" data-role="placeholder">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                                    <circle cx="8.5" cy="10" r="1.5" />
+                                    <path d="M21 16l-5-5-4 4-2.5-2.5L3 19" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <span class="ch-preview-text">@T["AdminCreateHousePreviewEmpty"]</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ch-divider"></div>
+
+                <!-- Üç Adet Diğer Görsel URL Alanı -->
+                <div class="ch-lang-group">
+                    <div class="ch-lang-group-head">
+                        <h3 class="ch-group-label">@T["AdminCreateHouseAdditionalImages"]</h3>
+                        <span class="ch-group-hint">@T["AdminCreateHouseAdditionalImagesHint"]</span>
+                    </div>
+
+                    <div class="ch-grid-3">
+                        <!-- Diğer Görsel 1 -->
+                        <div class="ch-gallery-card">
+                            <div class="ch-field">
+                                <label for="HouseImage_0">@T["AdminCreateHouseGalleryImage1"]</label>
+                                <input id="HouseImage_0"
+                                       name="Images[0]"
+                                       type="url"
+                                       value="@(Model?.Images != null && Model.Images.Count > 0 ? Model.Images[0] : string.Empty)"
+                                       class="input ch-preview-input"
+                                       data-preview-target="previewGallery0"
+                                       placeholder="@T["AdminCreateHouseImageUrlPlaceholder"]" />
+                            </div>
+                            <div class="ch-preview-box" id="previewGallery0">
+                                <img class="ch-preview-img" alt="@T["AdminCreateHouseGalleryImage1"]" hidden />
+                                <div class="ch-preview-state" data-role="placeholder">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                                        <circle cx="8.5" cy="10" r="1.5" />
+                                        <path d="M21 16l-5-5-4 4-2.5-2.5L3 19" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <span class="ch-preview-text">@T["AdminCreateHousePreviewEmpty"]</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Diğer Görsel 2 -->
+                        <div class="ch-gallery-card">
+                            <div class="ch-field">
+                                <label for="HouseImage_1">@T["AdminCreateHouseGalleryImage2"]</label>
+                                <input id="HouseImage_1"
+                                       name="Images[1]"
+                                       type="url"
+                                       value="@(Model?.Images != null && Model.Images.Count > 1 ? Model.Images[1] : string.Empty)"
+                                       class="input ch-preview-input"
+                                       data-preview-target="previewGallery1"
+                                       placeholder="@T["AdminCreateHouseImageUrlPlaceholder"]" />
+                            </div>
+                            <div class="ch-preview-box" id="previewGallery1">
+                                <img class="ch-preview-img" alt="@T["AdminCreateHouseGalleryImage2"]" hidden />
+                                <div class="ch-preview-state" data-role="placeholder">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                                        <circle cx="8.5" cy="10" r="1.5" />
+                                        <path d="M21 16l-5-5-4 4-2.5-2.5L3 19" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <span class="ch-preview-text">@T["AdminCreateHousePreviewEmpty"]</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Diğer Görsel 3 -->
+                        <div class="ch-gallery-card">
+                            <div class="ch-field">
+                                <label for="HouseImage_2">@T["AdminCreateHouseGalleryImage3"]</label>
+                                <input id="HouseImage_2"
+                                       name="Images[2]"
+                                       type="url"
+                                       value="@(Model?.Images != null && Model.Images.Count > 2 ? Model.Images[2] : string.Empty)"
+                                       class="input ch-preview-input"
+                                       data-preview-target="previewGallery2"
+                                       placeholder="@T["AdminCreateHouseImageUrlPlaceholder"]" />
+                            </div>
+                            <div class="ch-preview-box" id="previewGallery2">
+                                <img class="ch-preview-img" alt="@T["AdminCreateHouseGalleryImage3"]" hidden />
+                                <div class="ch-preview-state" data-role="placeholder">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                                        <circle cx="8.5" cy="10" r="1.5" />
+                                        <path d="M21 16l-5-5-4 4-2.5-2.5L3 19" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <span class="ch-preview-text">@T["AdminCreateHousePreviewEmpty"]</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Olanaklar -->
+        <section class="ch-card" aria-labelledby="chSecAmenitiesTitle">
+            <div class="ch-card-head">
+                <div class="ch-card-title-wrap">
+                    <span class="ch-sec-num">05</span>
+                    <div>
+                        <h2 id="chSecAmenitiesTitle">@T["AdminCreateHouseSectionAmenities"]</h2>
+                        <p class="ch-card-sub">@T["AdminCreateHouseSectionAmenitiesDesc"]</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ch-card-body">
+                <div class="ch-field">
+                    <div class="ch-label-row">
+                        <label asp-for="AmenityIds">@T["AdminCreateHouseAmenities"]</label>
+                        <span class="ch-selected-pill" id="chSelectedAmenitiesCount">0 @T["AdminCreateHouseAmenitiesSelected"]</span>
+                    </div>
+
+                    <select asp-for="AmenityIds"
+                            asp-items="ViewBag.Amenities"
+                            multiple="multiple"
+                            class="select ch-multi-select"
+                            size="6"></select>
+
+                    <div class="ch-helper-row">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                            <circle cx="10" cy="10" r="7.5" />
+                            <path d="M10 9v4.5M10 6.75h.01" stroke-linecap="round" />
+                        </svg>
+                        <span>@T["AdminCreateHouseAmenitiesHelpText"]</span>
+                    </div>
+                    <span asp-validation-for="AmenityIds" class="ch-field-error"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Yayın ve Durum Ayarları -->
+        <section class="ch-card" aria-labelledby="chSecStatusTitle">
+            <div class="ch-card-head">
+                <div class="ch-card-title-wrap">
+                    <span class="ch-sec-num">06</span>
+                    <div>
+                        <h2 id="chSecStatusTitle">@T["AdminCreateHouseSectionStatus"]</h2>
+                        <p class="ch-card-sub">@T["AdminCreateHouseSectionStatusDesc"]</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ch-card-body">
+                <div class="ch-toggles-grid">
+                    <!-- Aktif -->
+                    <div class="ch-toggle-card">
+                        <div class="ch-toggle-copy">
+                            <label asp-for="IsActive" class="ch-toggle-title">@T["AdminCreateHouseIsActive"]</label>
+                            <p class="ch-toggle-desc">@T["AdminCreateHouseIsActiveDesc"]</p>
+                        </div>
+                        <label class="ch-switch" aria-label="@T["AdminCreateHouseIsActive"]">
+                            <input asp-for="IsActive" type="checkbox" class="ch-switch-input" />
+                            <span class="ch-switch-track" aria-hidden="true">
+                                <span class="ch-switch-thumb"></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Yayında -->
+                    <div class="ch-toggle-card">
+                        <div class="ch-toggle-copy">
+                            <label asp-for="IsPublished" class="ch-toggle-title">@T["AdminCreateHouseIsPublished"]</label>
+                            <p class="ch-toggle-desc">@T["AdminCreateHouseIsPublishedDesc"]</p>
+                        </div>
+                        <label class="ch-switch" aria-label="@T["AdminCreateHouseIsPublished"]">
+                            <input asp-for="IsPublished" type="checkbox" class="ch-switch-input" />
+                            <span class="ch-switch-track" aria-hidden="true">
+                                <span class="ch-switch-thumb"></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Öne Çıkarılan -->
+                    <div class="ch-toggle-card">
+                        <div class="ch-toggle-copy">
+                            <label asp-for="IsFeatured" class="ch-toggle-title">@T["AdminCreateHouseIsFeatured"]</label>
+                            <p class="ch-toggle-desc">@T["AdminCreateHouseIsFeaturedDesc"]</p>
+                        </div>
+                        <label class="ch-switch" aria-label="@T["AdminCreateHouseIsFeatured"]">
+                            <input asp-for="IsFeatured" type="checkbox" class="ch-switch-input" />
+                            <span class="ch-switch-track" aria-hidden="true">
+                                <span class="ch-switch-thumb"></span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- C. Form Alt İşlem Alanı -->
+        <section class="ch-footer-bar">
+            <div class="ch-footer-note">
+                <span>@T["AdminCreateHouseFooterHint"]</span>
+            </div>
+
+            <div class="ch-footer-actions">
+                <a asp-action="HouseList" class="btn btn-ghost">
+                    @T["AdminCreateHouseCancel"]
+                </a>
+
+                <button type="submit" class="btn btn-accent ch-submit-btn">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M4.5 10.5l3.8 3.8 7.2-7.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>@T["AdminCreateHouseSubmit"]</span>
+                </button>
+            </div>
+        </section>
+    </form>
+</div>
+
+<style>
+    /* =====================================================================
+       Stayora Admin — Create House (Yeni Konaklama Oluştur)
+       Tüm stiller .create-house-page altında kapsamlandırılmıştır.
+       ===================================================================== */
+
+    .create-house-page {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    /* Sayfa Başlığı */
+    .create-house-page .ch-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .create-house-page .ch-head-info h1 {
+        font-family: var(--font-head);
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--text);
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+    }
+
+    .create-house-page .ch-head-info p {
+        margin-top: 6px;
+        font-size: 14.5px;
+        color: var(--muted);
+        max-width: 660px;
+    }
+
+    .create-house-page .ch-head-actions {
+        flex: none;
+    }
+
+    .create-house-page .ch-back-btn {
+        height: 40px;
+        padding: 0 15px;
+    }
+
+    /* Form Kapsayıcısı */
+    .create-house-page .ch-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Validasyon Özeti */
+    .create-house-page .ch-validation-summary:empty {
+        display: none;
+    }
+
+    .create-house-page .ch-validation-summary {
+        padding: 14px 18px;
+        border-radius: var(--radius);
+        background: var(--danger-bg);
+        border: 1px solid rgba(217, 83, 79, 0.3);
+        color: var(--danger-tx);
+        font-size: 13.5px;
+        font-weight: 500;
+    }
+
+    .create-house-page .ch-validation-summary ul {
+        margin: 0;
+        padding-left: 18px;
+    }
+
+    /* Bölüm Kartları */
+    .create-house-page .ch-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+    }
+
+    .create-house-page .ch-card-head {
+        padding: 18px 24px;
+        background: #FAFBFC;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .create-house-page .ch-card-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .create-house-page .ch-sec-num {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        border: 1px solid rgba(198, 138, 45, 0.25);
+        font-family: var(--font-head);
+        font-size: 13px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+        flex: none;
+    }
+
+    .create-house-page .ch-card-title-wrap h2 {
+        font-family: var(--font-head);
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.25;
+    }
+
+    .create-house-page .ch-card-sub {
+        margin-top: 2px;
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    .create-house-page .ch-card-body {
+        padding: 22px 24px;
+    }
+
+    /* Dil Grupları ve Ayırıcı */
+    .create-house-page .ch-lang-group-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+    }
+
+    .create-house-page .ch-group-label {
+        font-family: var(--font-head);
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--navy);
+    }
+
+    .create-house-page .ch-group-hint {
+        font-size: 12.5px;
+        color: var(--muted);
+    }
+
+    .create-house-page .ch-divider {
+        height: 1px;
+        background: var(--line-soft);
+        margin: 22px 0;
+    }
+
+    .create-house-page .ch-mt-16 {
+        margin-top: 16px;
+    }
+
+    /* Grid Düzenleri */
+    .create-house-page .ch-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .create-house-page .ch-grid-1 {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    /* Alanlar & Etiketler */
+    .create-house-page .ch-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+    }
+
+    .create-house-page .ch-label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .create-house-page .ch-field label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+    }
+
+    .create-house-page .ch-lang-tag {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 20px;
+        padding: 0 7px;
+        border-radius: 5px;
+        background: var(--neutral-bg);
+        color: var(--neutral-tx);
+        font-family: var(--font-head);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+    }
+
+    .create-house-page .ch-badge-accent {
+        display: inline-flex;
+        align-items: center;
+        height: 20px;
+        padding: 0 8px;
+        border-radius: 5px;
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .create-house-page .input,
+    .create-house-page .select,
+    .create-house-page .textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-s);
+        background: #fff;
+        font-family: var(--font-body);
+        font-size: 14px;
+        color: var(--text);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .create-house-page .input,
+    .create-house-page .select {
+        height: 42px;
+        padding: 0 12px;
+    }
+
+    .create-house-page .select {
+        appearance: none;
+        -webkit-appearance: none;
+        padding-right: 36px;
+        background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%236B7280' stroke-width='1.8'%3E%3Cpath d='M2.5 4.5l3.5 3.5 3.5-3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+    }
+
+    .create-house-page .textarea {
+        min-height: 108px;
+        padding: 10px 12px;
+        resize: vertical;
+        line-height: 1.5;
+    }
+
+    .create-house-page .input:hover,
+    .create-house-page .select:hover,
+    .create-house-page .textarea:hover {
+        border-color: #CBD1D9;
+    }
+
+    .create-house-page .input:focus,
+    .create-house-page .select:focus,
+    .create-house-page .textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(198, 138, 45, 0.14);
+    }
+
+    /* İkonlu Sayısal Girişler */
+    .create-house-page .ch-input-affix {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .create-house-page .ch-affix-icon {
+        position: absolute;
+        left: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #9CA3AF;
+        pointer-events: none;
+    }
+
+    .create-house-page .ch-affix-icon svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .create-house-page .input.has-left-icon {
+        padding-left: 38px;
+    }
+
+    /* Alan Hata Mesajları */
+    .create-house-page .ch-field-error {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--danger-tx);
+        min-height: 0;
+    }
+
+    .create-house-page .ch-field-error:empty {
+        display: none;
+    }
+
+    /* Görseller & Canlı Önizleme */
+    .create-house-page .ch-media-item--cover {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+        gap: 20px;
+        align-items: start;
+    }
+
+    .create-house-page .ch-gallery-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px;
+        border: 1px solid var(--line-soft);
+        border-radius: var(--radius);
+        background: #FAFBFC;
+    }
+
+    .create-house-page .ch-preview-box {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        border-radius: var(--radius-s);
+        border: 1px dashed #CBD2DC;
+        background: #F4F6F8;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .create-house-page .ch-preview-box--cover {
+        aspect-ratio: 16 / 9;
+    }
+
+    .create-house-page .ch-preview-box.is-loaded {
+        border-style: solid;
+        border-color: var(--line);
+        background: #EEF1F5;
+    }
+
+    .create-house-page .ch-preview-box.is-error {
+        border-style: solid;
+        border-color: rgba(217, 83, 79, 0.35);
+        background: var(--danger-bg);
+    }
+
+    .create-house-page .ch-preview-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .create-house-page .ch-preview-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 14px;
+        text-align: center;
+        color: var(--muted);
+    }
+
+    .create-house-page .ch-preview-box.is-error .ch-preview-state {
+        color: var(--danger-tx);
+    }
+
+    .create-house-page .ch-preview-state svg {
+        width: 24px;
+        height: 24px;
+        opacity: 0.8;
+    }
+
+    .create-house-page .ch-preview-text {
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.35;
+    }
+
+    /* Olanaklar Çoklu Seçim */
+    .create-house-page .ch-multi-select {
+        height: auto;
+        min-height: 168px;
+        padding: 8px;
+        background-image: none;
+    }
+
+    .create-house-page .ch-multi-select option {
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 13.5px;
+        color: var(--text);
+        margin-bottom: 2px;
+    }
+
+    .create-house-page .ch-multi-select option:checked {
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        font-weight: 600;
+    }
+
+    .create-house-page .ch-selected-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: #F1F3F5;
+        color: var(--navy);
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .create-house-page .ch-helper-row {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 2px;
+        font-size: 12.5px;
+        color: var(--muted);
+    }
+
+    .create-house-page .ch-helper-row svg {
+        width: 15px;
+        height: 15px;
+        color: var(--accent);
+        flex: none;
+    }
+
+    /* Yayın ve Durum Switch Kartları */
+    .create-house-page .ch-toggles-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .create-house-page .ch-toggle-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #FAFBFC;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .create-house-page .ch-toggle-card:hover {
+        border-color: #CBD1D9;
+        background: #fff;
+    }
+
+    .create-house-page .ch-toggle-copy {
+        min-width: 0;
+    }
+
+    .create-house-page .ch-toggle-title {
+        display: block;
+        font-family: var(--font-head);
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--text);
+        cursor: pointer;
+    }
+
+    .create-house-page .ch-toggle-desc {
+        margin-top: 3px;
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.4;
+    }
+
+    .create-house-page .ch-switch {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+        flex: none;
+    }
+
+    .create-house-page .ch-switch-input {
+        position: absolute;
+        opacity: 0;
+        width: 46px;
+        height: 26px;
+        margin: 0;
+        cursor: pointer;
+    }
+
+    .create-house-page .ch-switch-track {
+        width: 46px;
+        height: 26px;
+        border-radius: 999px;
+        background: #CBD2DC;
+        padding: 3px;
+        display: inline-flex;
+        align-items: center;
+        transition: background-color 0.18s ease;
+    }
+
+    .create-house-page .ch-switch-thumb {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(17, 24, 39, 0.22);
+        transform: translateX(0);
+        transition: transform 0.18s ease;
+    }
+
+    .create-house-page .ch-switch-input:checked + .ch-switch-track {
+        background: var(--success);
+    }
+
+    .create-house-page .ch-switch-input:checked + .ch-switch-track .ch-switch-thumb {
+        transform: translateX(20px);
+    }
+
+    .create-house-page .ch-switch-input:focus-visible + .ch-switch-track {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    /* Form Alt İşlem Alanı (Sabit Değil) */
+    .create-house-page .ch-footer-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 24px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .create-house-page .ch-footer-note {
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    .create-house-page .ch-footer-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: none;
+    }
+
+    .create-house-page .ch-submit-btn {
+        height: 42px;
+        padding: 0 20px;
+        box-shadow: 0 2px 6px rgba(198, 138, 45, 0.25);
+    }
+
+    /* Responsive Kurallar */
+    @@media (max-width: 1080px) {
+        .create-house-page .ch-grid-3,
+        .create-house-page .ch-toggles-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .create-house-page .ch-media-item--cover {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    @@media (max-width: 720px) {
+        .create-house-page .ch-head {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .create-house-page .ch-back-btn {
+            width: 100%;
+        }
+
+        .create-house-page .ch-card-head,
+        .create-house-page .ch-card-body,
+        .create-house-page .ch-footer-bar {
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        .create-house-page .ch-grid-3,
+        .create-house-page .ch-toggles-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .create-house-page .ch-footer-bar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .create-house-page .ch-footer-actions {
+            flex-direction: column-reverse;
+            width: 100%;
+        }
+
+        .create-house-page .ch-footer-actions .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        "use strict";
+
+        document.addEventListener("DOMContentLoaded", function () {
+            var root = document.getElementById("createHouseRoot");
+            if (!root) {
+                return;
+            }
+
+            var messages = {
+                empty: root.dataset.previewEmpty || "",
+                loading: root.dataset.previewLoading || "",
+                error: root.dataset.previewError || "",
+                ready: root.dataset.previewReady || ""
+            };
+
+            function isValidHttpUrl(rawValue) {
+                var trimmed = (rawValue || "").trim();
+                if (!trimmed) {
+                    return false;
+                }
+
+                try {
+                    var parsed = new URL(trimmed, window.location.origin);
+                    return parsed.protocol === "http:" || parsed.protocol === "https:";
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function setPreviewState(box, state, text) {
+                if (!box) {
+                    return;
+                }
+
+                var img = box.querySelector(".ch-preview-img");
+                var placeholder = box.querySelector("[data-role='placeholder']");
+                var label = box.querySelector(".ch-preview-text");
+
+                box.classList.remove("is-loaded", "is-error", "is-loading");
+
+                if (label && typeof text === "string") {
+                    label.textContent = text;
+                }
+
+                if (state === "loaded") {
+                    box.classList.add("is-loaded");
+                    if (img) {
+                        img.hidden = false;
+                    }
+                    if (placeholder) {
+                        placeholder.hidden = true;
+                    }
+                } else {
+                    if (img) {
+                        img.hidden = true;
+                        img.removeAttribute("src");
+                    }
+                    if (placeholder) {
+                        placeholder.hidden = false;
+                    }
+                    if (state === "error") {
+                        box.classList.add("is-error");
+                    } else if (state === "loading") {
+                        box.classList.add("is-loading");
+                    }
+                }
+            }
+
+            function bindImagePreview(input) {
+                var targetId = input.getAttribute("data-preview-target");
+                var box = targetId ? document.getElementById(targetId) : null;
+                if (!box) {
+                    return;
+                }
+
+                var img = box.querySelector(".ch-preview-img");
+                var requestToken = 0;
+
+                function updatePreview() {
+                    var rawUrl = (input.value || "").trim();
+                    requestToken += 1;
+                    var currentToken = requestToken;
+
+                    if (!rawUrl) {
+                        setPreviewState(box, "empty", messages.empty);
+                        return;
+                    }
+
+                    if (!isValidHttpUrl(rawUrl)) {
+                        setPreviewState(box, "error", messages.error);
+                        return;
+                    }
+
+                    setPreviewState(box, "loading", messages.loading);
+
+                    var probe = new Image();
+                    probe.onload = function () {
+                        if (currentToken !== requestToken) {
+                            return;
+                        }
+                        if (img) {
+                            img.src = rawUrl;
+                        }
+                        setPreviewState(box, "loaded", messages.ready);
+                    };
+                    probe.onerror = function () {
+                        if (currentToken !== requestToken) {
+                            return;
+                        }
+                        setPreviewState(box, "error", messages.error);
+                    };
+                    probe.src = rawUrl;
+                }
+
+                input.addEventListener("input", updatePreview);
+                input.addEventListener("change", updatePreview);
+
+                if ((input.value || "").trim().length > 0) {
+                    updatePreview();
+                } else {
+                    setPreviewState(box, "empty", messages.empty);
+                }
+            }
+
+            var previewInputs = root.querySelectorAll(".ch-preview-input");
+            Array.prototype.forEach.call(previewInputs, bindImagePreview);
+
+            // Olanaklar çoklu seçim sayacı
+            var amenitySelect = root.querySelector("select[name='AmenityIds']");
+            var amenityCountEl = document.getElementById("chSelectedAmenitiesCount");
+
+            function updateAmenityCount() {
+                if (!amenitySelect || !amenityCountEl) {
+                    return;
+                }
+                var selectedCount = 0;
+                Array.prototype.forEach.call(amenitySelect.options, function (opt) {
+                    if (opt.selected) {
+                        selectedCount += 1;
+                    }
+                });
+                var baseText = amenityCountEl.textContent || "";
+                var parts = baseText.split(" ");
+                if (parts.length > 1) {
+                    parts[0] = String(selectedCount);
+                    amenityCountEl.textContent = parts.join(" ");
+                } else {
+                    amenityCountEl.textContent = String(selectedCount);
+                }
+            }
+
+            if (amenitySelect) {
+                amenitySelect.addEventListener("change", updateAmenityCount);
+                updateAmenityCount();
+            }
+        });
+    })();
+</script>

@@ -1,0 +1,295 @@
+﻿@using MYAcademy_AirbnbProject.Models
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@model List<HouseListItemViewModel>
+
+@{
+    ViewData["Title"] = T["AdminShowcasePageTitle"];
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var publishedCount = Model.Count(
+        x => x.House.IsActive && x.House.IsPublished);
+
+    var featuredCount = Model.Count(
+        x => x.House.IsActive &&
+             x.House.IsPublished &&
+             x.House.IsFeatured);
+
+    var draftCount = Model.Count(
+        x => !x.House.IsPublished);
+
+    var inactiveCount = Model.Count(
+        x => !x.House.IsActive);
+}
+
+<link rel="stylesheet"
+      href="~/css/showcase.css"
+      asp-append-version="true" />
+
+<section class="page-head">
+    <div>
+        <h1>@T["AdminShowcaseHeading"]</h1>
+        <p>@T["AdminShowcaseDescription"]</p>
+    </div>
+
+    <a asp-action="HouseList"
+       class="btn btn-ghost">
+        @T["AdminShowcaseHouseManagement"]
+    </a>
+</section>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="card showcase-alert success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="card showcase-alert error">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<!-- ÖZET KARTLARI -->
+
+<section class="stats showcase-stats">
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-label">@T["AdminShowcaseTotalAccommodations"]</span>
+        </div>
+        <div class="stat-value">@Model.Count</div>
+        <div class="stat-note">@T["AdminShowcaseAllListingsInSystem"]</div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-label">@T["AdminShowcasePublished"]</span>
+        </div>
+        <div class="stat-value">@publishedCount</div>
+        <div class="stat-note">@T["AdminShowcaseListingsVisibleToVisitors"]</div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-label">@T["AdminShowcaseFeatured"]</span>
+        </div>
+        <div class="stat-value">@featuredCount</div>
+        <div class="stat-note">@T["AdminShowcaseListingsDisplayedOnShowcase"]</div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-label">@T["AdminShowcaseDraft"]</span>
+        </div>
+        <div class="stat-value">@draftCount</div>
+        <div class="stat-note">@T["AdminShowcaseNotYetPublished"]</div>
+    </article>
+
+</section>
+
+<!-- VİTRİN LİSTESİ -->
+
+<section class="card showcase-container">
+
+    <div class="card-head">
+        <div>
+            <h2>@T["AdminShowcaseAccommodationListings"]</h2>
+            <span class="meta">
+                @T["AdminShowcaseManageShowcaseAndPublicationStatus"]
+            </span>
+        </div>
+
+        <span class="meta">
+            @featuredCount / @publishedCount @T["AdminShowcaseOnShowcase"]
+        </span>
+    </div>
+
+    <div class="showcase-grid">
+
+        @foreach (var item in Model)
+        {
+            var house = item.House;
+
+            <article class="showcase-card">
+
+                <div class="showcase-image">
+
+                    <img src="@house.ImageUrl"
+                         alt="@house.Title" />
+
+                    @if (house.IsFeatured &&
+                         house.IsActive &&
+                         house.IsPublished)
+                    {
+                        <span class="featured-label">
+                            <i class="fa-solid fa-star"></i>
+                            @T["AdminShowcaseOnShowcase"]
+                        </span>
+                    }
+
+                </div>
+
+                <div class="showcase-content">
+
+                    <div class="showcase-heading">
+                        <h3>@house.Title</h3>
+                        <strong>
+                            @house.PricePerNight.ToString("N2") €
+                            <small>/ @T["AdminShowcaseNight"]</small>
+                        </strong>
+                    </div>
+
+                    <div class="showcase-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        @item.DistrictName, Vienna
+                    </div>
+
+                    <div class="showcase-meta">
+                        <span>@item.CategoryName</span>
+                        <span>@house.GuestCapacity @T["AdminShowcaseGuests"]</span>
+                    </div>
+
+                    <div class="showcase-statuses">
+
+                        @if (house.IsActive)
+                        {
+                            <span class="showcase-badge active">
+                                @T["AdminShowcaseActive"]
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="showcase-badge passive">
+                                @T["AdminShowcasePassive"]
+                            </span>
+                        }
+
+                        @if (house.IsPublished)
+                        {
+                            <span class="showcase-badge published">
+                                @T["AdminShowcasePublished"]
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="showcase-badge draft">
+                                @T["AdminShowcaseDraft"]
+                            </span>
+                        }
+
+                        @if (!house.IsActive)
+                        {
+                            <small style="color:var(--danger)">
+                                @T["AdminShowcaseActivateAccommodationFirst"]
+                            </small>
+                        }
+                        else if (!house.IsPublished)
+                        {
+                            <small style="color:var(--muted)">
+                                @T["AdminShowcasePublishAccommodationFirst"]
+                            </small>
+                        }
+
+                    </div>
+
+                    <div class="showcase-actions">
+
+                        @if (house.IsFeatured)
+                        {
+                            <form asp-action="UpdateFeaturedStatus" method="post">
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@house.HouseId" />
+
+                                <button type="submit"
+                                        name="isFeatured"
+                                        value="false"
+                                        class="btn btn-ghost">
+
+                                    <i class="fa-solid fa-star"></i>
+                                    <span>@T["AdminShowcaseRemoveFromShowcase"]</span>
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-action="UpdateFeaturedStatus" method="post">
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@house.HouseId" />
+
+                                <button type="submit"
+                                        name="isFeatured"
+                                        value="true"
+                                        class="btn btn-accent"
+                                        disabled="@(!house.IsActive || !house.IsPublished)">
+
+                                    <i class="fa-regular fa-star"></i>
+                                    <span>@T["AdminShowcaseAddToShowcase"]</span>
+                                </button>
+                            </form>
+                        }
+
+                        @if (house.IsPublished)
+                        {
+                            <form asp-action="UpdatePublishStatus" method="post">
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@house.HouseId" />
+
+                                <button type="submit"
+                                        name="isPublished"
+                                        value="false"
+                                        class="btn btn-ghost">
+
+                                    @T["AdminShowcaseUnpublish"]
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-action="UpdatePublishStatus" method="post">
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@house.HouseId" />
+
+                                <button type="submit"
+                                        name="isPublished"
+                                        value="true"
+                                        class="btn btn-accent"
+                                        disabled="@(!house.IsActive)">
+
+                                    @T["AdminShowcasePublish"]
+                                </button>
+                            </form>
+                        }
+
+                    </div>
+
+                </div>
+
+            </article>
+        }
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="showcase-empty">
+            @T["AdminShowcaseNoAccommodationListingsYet"]
+        </div>
+    }
+
+</section>

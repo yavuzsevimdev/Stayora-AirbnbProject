@@ -1,0 +1,25 @@
+﻿@using System.Globalization
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.Name">
+@await Component.InvokeAsync("_LayoutHeadComponentPartial")
+
+<body>
+    @await Component.InvokeAsync("_LayoutSVGIconSetComponentPartial")
+
+    @await Component.InvokeAsync("_LayoutNavbarComponentPartial")
+
+    <main id="top">
+
+        @RenderBody()
+    </main>
+    @await Component.InvokeAsync("_TravelAssistantComponentPartial")
+
+    @await Component.InvokeAsync("_LayoutFooterComponentPartial")
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

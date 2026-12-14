@@ -1,0 +1,1027 @@
+﻿<script> 
+    
+(() => {
+    "use strict";
+
+    /* =========================================================
+       STAYORA - Ana sayfa etkileşimleri
+       Arama: Explore/Index GET
+       Konaklama kartları: Razor
+       Quick View: Home/QuickView AJAX partial
+       ========================================================= */
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+    const FAV_KEY = "stayora:favorites";
+
+    const qDistrict = $("#qDistrict");
+    const searchForm = $("#searchForm");
+    const qIn = $("#qIn");
+    const qOut = $("#qOut");
+    const searchError = $("#searchError");
+
+    const guestTrigger = $("#guestTrigger");
+    const guestBox = $("#guestBox");
+    const guestCountInput = $("#guestCountInput");
+    const adultsOut = $("#adultsOut");
+    const childrenOut = $("#childrenOut");
+
+    const drawer = $("#drawer");
+    const drawerContent = $("#drawerContent");
+    const drawerFoot = $("#drawerFoot");
+    const drawerClose = $("#drawerClose");
+    const drawerBackdrop = $("#drawerBackdrop");
+
+    function loadFavorites() {
+        try {
+            const parsed = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+            return new Set(Array.isArray(parsed) ? parsed : []);
+        } catch {
+            return new Set();
+        }
+    }
+
+    const state = {
+        category: "all",
+        favoritesOnly: false,
+        sort: "recommended",
+        adults: 1,
+        children: 0,
+        checkIn: qIn?.value || "",
+        checkOut: qOut?.value || "",
+        favorites: loadFavorites()
+    };
+
+    const euroFmt = new Intl.NumberFormat("tr-TR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+    const formatPrice = value => `${euroFmt.format(value)} €`;
+
+    function toISO(date) {
+        const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+        return localDate.toISOString().slice(0, 10);
+    }
+
+    function nightsBetween(checkIn, checkOut) {
+        if (!checkIn || !checkOut) return 0;
+        const start = new Date(`${checkIn}T00:00:00`);
+        const end = new Date(`${checkOut}T00:00:00`);
+        return Math.round((end - start) / 86400000);
+    }
+
+    function iconMarkup(id, className = "icon") {
+        return `<svg class="${className}" aria-hidden="true"><use href="#${id}"></use></svg>`;
+    }
+
+    function showToast(message) {
+        const toast = $("#toast");
+        if (!toast) return;
+
+        toast.textContent = message;
+        toast.classList.add("is-show");
+
+        window.clearTimeout(showToast.timer);
+        showToast.timer = window.setTimeout(() => {
+            toast.classList.remove("is-show");
+        }, 2800);
+    }
+
+    /* --------------------- Arama tarihleri --------------------- */
+
+    function setSearchError(message) {
+        if (searchError) searchError.textContent = message || "";
+    }
+
+    function syncDateLimits() {
+        if (!qIn || !qOut) return;
+
+        const today = toISO(new Date());
+        qIn.min = today;
+
+        const earliestCheckout = new Date(
+            `${qIn.value || today}T00:00:00`
+        );
+        earliestCheckout.setDate(earliestCheckout.getDate() + 1);
+        qOut.min = toISO(earliestCheckout);
+    }
+
+        function validateSearchDates() {
+            if (!qIn || !qOut) return true;
+
+            const checkIn = qIn.value;
+            const checkOut = qOut.value;
+            const today = toISO(new Date());
+
+            if (Boolean(checkIn) !== Boolean(checkOut)) {
+                setSearchError(searchForm.dataset.searchDatesRequired);
+                return false;
+            }
+
+            if (checkIn && checkIn < today) {
+                setSearchError(searchForm.dataset.searchCheckinPast);
+                return false;
+            }
+
+            if (checkIn && checkOut && checkOut <= checkIn) {
+                setSearchError(searchForm.dataset.searchCheckoutInvalid);
+                return false;
+            }
+
+            if (checkIn && checkOut && nightsBetween(checkIn, checkOut) > 90) {
+                setSearchError(searchForm.dataset.searchMaxNights);
+                return false;
+            }
+
+            setSearchError("");
+            return true;
+        }
+
+    function updateMainCardTotals() {
+        const nights = nightsBetween(state.checkIn, state.checkOut);
+        const grid = $("#stayGrid");
+        if (!grid) return;
+
+        $$(".stay-card", grid).forEach(card => {
+            const totalElement = $("[data-total-price]", card);
+            if (!totalElement) return;
+
+            if (nights > 0) {
+                const nightlyPrice = Number(card.dataset.price);
+                if (Number.isFinite(nightlyPrice)) {
+                    totalElement.textContent =
+                        `${nights} gece · toplam ${formatPrice(nightlyPrice * nights)}`;
+                    totalElement.hidden = false;
+                }
+            } else {
+                totalElement.hidden = true;
+            }
+        });
+    }
+
+    function syncMainSearchDates() {
+        if (qIn) {
+            qIn.value = state.checkIn || "";
+            qIn.classList.toggle("is-empty", !qIn.value);
+        }
+
+        if (qOut) {
+            qOut.value = state.checkOut || "";
+            qOut.classList.toggle("is-empty", !qOut.value);
+        }
+
+        syncDateLimits();
+        updateMainCardTotals();
+    }
+
+    [qIn, qOut].filter(Boolean).forEach(input => {
+        input.addEventListener("change", () => {
+            if (input === qIn) {
+                state.checkIn = qIn.value;
+
+                if (state.checkOut && state.checkOut <= state.checkIn) {
+                    state.checkOut = "";
+                    qOut.value = "";
+                    qOut.classList.add("is-empty");
+                }
+            } else {
+                state.checkOut = qOut.value;
+            }
+
+            input.classList.toggle("is-empty", !input.value);
+            setSearchError("");
+            syncDateLimits();
+            updateMainCardTotals();
+            updateDrawerTotal();
+        });
+    });
+
+    /* --------------------- Misafir seçimi --------------------- */
+
+    const guestLimits = {
+        adults: { min: 1, max: 16 },
+        children: { min: 0, max: 10 }
+    };
+
+        function updateGuestUI() {
+            if (adultsOut) adultsOut.textContent = state.adults;
+            if (childrenOut) childrenOut.textContent = state.children;
+
+            $$("[data-step]").forEach(button => {
+                const key = button.dataset.step;
+                const limits = guestLimits[key];
+
+                if (!limits) return;
+
+                const value = state[key];
+
+                button.disabled = button.dataset.dir === "-1"
+                    ? value <= limits.min
+                    : value >= limits.max;
+            });
+
+            const total = state.adults + state.children;
+
+            if (guestCountInput) {
+                guestCountInput.value = String(total);
+            }
+
+            if (guestTrigger) {
+
+                const formatGuestPart = (count, singular, plural) => {
+                    const template = count === 1 ? singular : plural;
+
+                    return template.replace("{0}", String(count));
+                };
+
+                let guestLabel = "";
+
+                if (total === 1 && state.adults === 1 && state.children === 0) {
+
+                    guestLabel = guestTrigger.dataset.guestOne;
+
+                } else {
+
+                    const parts = [];
+
+                    if (state.adults > 0) {
+                        parts.push(
+                            formatGuestPart(
+                                state.adults,
+                                guestTrigger.dataset.guestAdultSingular,
+                                guestTrigger.dataset.guestAdultPlural
+                            )
+                        );
+                    }
+
+                    if (state.children > 0) {
+                        parts.push(
+                            formatGuestPart(
+                                state.children,
+                                guestTrigger.dataset.guestChildSingular,
+                                guestTrigger.dataset.guestChildPlural
+                            )
+                        );
+                    }
+
+                    guestLabel = parts.join(", ");
+                }
+
+                guestTrigger.textContent =
+                    guestLabel || guestTrigger.dataset.guestAdd;
+
+                guestTrigger.classList.toggle("has-value", total > 0);
+
+                guestTrigger.setAttribute(
+                    "aria-expanded",
+                    String(guestBox?.classList.contains("is-open") || false)
+                );
+            }
+        }
+
+    function closeGuestPopover() {
+        guestBox?.classList.remove("is-open");
+        guestTrigger?.setAttribute("aria-expanded", "false");
+    }
+
+    if (guestTrigger && guestBox) {
+        guestTrigger.addEventListener("click", () => {
+            const open = !guestBox.classList.contains("is-open");
+            guestBox.classList.toggle("is-open", open);
+            guestTrigger.setAttribute("aria-expanded", String(open));
+        });
+
+        guestBox.addEventListener("click", event => {
+            const button = event.target.closest("[data-step]");
+            if (!button) return;
+
+            const key = button.dataset.step;
+            const limits = guestLimits[key];
+            if (!limits) return;
+
+            const direction = Number(button.dataset.dir);
+            state[key] = Math.max(
+                limits.min,
+                Math.min(limits.max, state[key] + direction)
+            );
+
+            // Çocuk seçiliyken yetişkin sayısı sıfıra düşemez.
+            if (state.children > 0 && state.adults < 1) state.adults = 1;
+
+            updateGuestUI();
+        });
+
+        document.addEventListener("click", event => {
+            if (!event.target.closest(".field-guests")) closeGuestPopover();
+        });
+    }
+
+    /* --------------------- Arama formu --------------------- */
+
+    if (searchForm) {
+        searchForm.addEventListener("submit", event => {
+            if (!validateSearchDates()) {
+                event.preventDefault();
+                return;
+            }
+
+            const totalGuests = state.adults + state.children;
+            if (guestCountInput) guestCountInput.value = String(totalGuests);
+
+            state.checkIn = qIn?.value || "";
+            state.checkOut = qOut?.value || "";
+
+            closeGuestPopover();
+
+            // Geçerli formun varsayılan GET submit işlemi devam eder.
+            // Form action Explore/Index olmalı; DistrictIds, CityId,
+            // CheckInDate, CheckOutDate ve GuestCount alanları gönderilir.
+        });
+    }
+
+    /* --------------------- Favoriler --------------------- */
+
+    function saveFavorites() {
+        try {
+            localStorage.setItem(FAV_KEY, JSON.stringify([...state.favorites]));
+        } catch {
+            // Tarayıcı depolaması kapalıysa sayfa çalışmaya devam eder.
+        }
+    }
+
+    function updateFavUI() {
+        const count = $("#favCount");
+        if (count) {
+            count.textContent = String(state.favorites.size);
+            count.hidden = state.favorites.size === 0;
+        }
+
+        const toggle = $("#favToggle");
+        if (toggle) {
+            toggle.classList.toggle("is-on", state.favoritesOnly);
+            toggle.setAttribute("aria-pressed", String(state.favoritesOnly));
+        }
+    }
+
+function syncFavoriteButtons() {
+    $$("[data-fav]").forEach(button => {
+        const isFavorite = state.favorites.has(button.dataset.fav);
+
+        button.classList.toggle("is-fav", isFavorite);
+        button.setAttribute("aria-pressed", String(isFavorite));
+
+        const addLabel = button.dataset.favAdd;
+        const removeLabel = button.dataset.favRemove;
+        const activeLabel = button.dataset.favActive;
+
+        button.setAttribute(
+            "aria-label",
+            isFavorite ? removeLabel : addLabel
+        );
+
+        const label = $("[data-fav-label]", button);
+
+        if (label) {
+            label.textContent = isFavorite ? activeLabel : addLabel;
+        }
+    });
+}
+
+    function toggleFavorite(id) {
+        if (!id) return;
+
+        if (state.favorites.has(id)) state.favorites.delete(id);
+        else state.favorites.add(id);
+
+        saveFavorites();
+        syncFavoriteButtons();
+        updateFavUI();
+
+        if (state.favoritesOnly) applyStayFilters();
+    }
+
+    /* --------------------- Ana konaklama kartları --------------------- */
+
+    function updateCategoryUI() {
+        $$("#catList [data-cat]").forEach(button => {
+            const selected = button.dataset.cat === state.category;
+            button.classList.toggle("is-active", selected);
+            button.setAttribute("aria-selected", String(selected));
+        });
+    }
+
+    function applyStayFilters() {
+        const grid = $("#stayGrid");
+        if (!grid) {
+            updateCategoryUI();
+            updateDrawerTotal();
+            return;
+        }
+
+        const cards = $$(".stay-card", grid);
+
+        cards.forEach(card => {
+            const categoryMatch =
+                state.category === "all" ||
+                card.dataset.category === state.category;
+
+            const favoriteMatch =
+                !state.favoritesOnly ||
+                state.favorites.has(card.dataset.stay);
+
+            card.hidden = !(categoryMatch && favoriteMatch);
+        });
+
+        const sorters = {
+            recommended: (a, b) =>
+                Number(b.dataset.featured === "true") -
+                    Number(a.dataset.featured === "true") ||
+                Number(b.dataset.rating || 0) - Number(a.dataset.rating || 0) ||
+                Number(b.dataset.reviewCount || 0) - Number(a.dataset.reviewCount || 0),
+
+            "price-asc": (a, b) =>
+                Number(a.dataset.price || 0) - Number(b.dataset.price || 0),
+
+            "price-desc": (a, b) =>
+                Number(b.dataset.price || 0) - Number(a.dataset.price || 0),
+
+            rating: (a, b) =>
+                Number(b.dataset.rating || 0) - Number(a.dataset.rating || 0) ||
+                Number(b.dataset.reviewCount || 0) - Number(a.dataset.reviewCount || 0)
+        };
+
+        cards
+            .sort(sorters[state.sort] || sorters.recommended)
+            .forEach(card => grid.appendChild(card));
+
+        const visibleCount = cards.filter(card => !card.hidden).length;
+
+    const resultsCount = $("#resultsCount");
+
+    if (resultsCount) {
+        const countFormat = resultsCount.dataset.countFormat;
+
+        resultsCount.textContent = countFormat
+            ? countFormat.replace("{0}", String(visibleCount))
+            : String(visibleCount);
+    }
+
+        const resultsStatus = $("#resultsStatus");
+        if (resultsStatus) {
+            resultsStatus.textContent =
+                state.favoritesOnly || state.category !== "all"
+                    ? "· filtrelendi"
+                    : "· Vienna";
+        }
+
+        const emptyState = $("#stayEmptyState");
+        if (emptyState) emptyState.hidden = visibleCount > 0;
+
+        updateCategoryUI();
+        updateMainCardTotals();
+        updateDrawerTotal();
+    }
+
+    function scrollToListings() {
+        $("#konaklamalar")?.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+    /* --------------------- Fotoğraf galerileri --------------------- */
+
+    function goToSlide(card, requestedIndex) {
+        if (!card) return;
+
+        const slides = $$(".media-slide", card);
+        const track = $(".media-track", card);
+        if (!slides.length || !track) return;
+
+        const index = Math.max(0, Math.min(slides.length - 1, requestedIndex));
+        card.dataset.index = String(index);
+        track.style.transform = `translateX(-${index * 100}%)`;
+
+        $$(".g-dots i", card).forEach((dot, dotIndex) => {
+            dot.classList.toggle("is-active", dotIndex === index);
+        });
+
+        const previous = $(".g-prev", card);
+        const next = $(".g-next", card);
+
+        if (previous) previous.disabled = index === 0;
+        if (next) next.disabled = index === slides.length - 1;
+    }
+
+    /* --------------------- Quick View --------------------- */
+
+    let drawerStayId = null;
+    let lastFocus = null;
+    let drawerRequestVersion = 0;
+
+    function showDrawerDateError(message) {
+        const error = $("#drawerDateError");
+        if (!error) return;
+
+        error.textContent = message;
+        error.hidden = false;
+    }
+
+    function clearDrawerDateError() {
+        const error = $("#drawerDateError");
+        if (!error) return;
+
+        error.textContent = "";
+        error.hidden = true;
+    }
+
+    function updateDrawerDateLimits() {
+        const checkIn = $("#drawerCheckIn");
+        const checkOut = $("#drawerCheckOut");
+        if (!checkIn || !checkOut) return;
+
+        const today = toISO(new Date());
+        checkIn.min = today;
+
+        const baseDate = checkIn.value || today;
+        const earliestCheckout = new Date(`${baseDate}T00:00:00`);
+        earliestCheckout.setDate(earliestCheckout.getDate() + 1);
+
+        checkOut.min = toISO(earliestCheckout);
+    }
+
+    function initializeDrawerDatePicker() {
+        const checkIn = $("#drawerCheckIn");
+        const checkOut = $("#drawerCheckOut");
+        if (!checkIn || !checkOut) return;
+
+        checkIn.value = state.checkIn || "";
+        checkOut.value = state.checkOut || "";
+
+        updateDrawerDateLimits();
+        clearDrawerDateError();
+    }
+
+        function updateDrawerTotal() {
+            const priceElement = $("#drawerFoot [data-price-per-night]");
+            const totalElement = $("#drawerFoot [data-drawer-total]");
+            const bookingButton = $("#drawerFoot [data-drawer-booking]");
+
+            const nights = nightsBetween(state.checkIn, state.checkOut);
+            const today = toISO(new Date());
+
+            const hasValidDates =
+                Boolean(state.checkIn) &&
+                Boolean(state.checkOut) &&
+                state.checkIn >= today &&
+                nights > 0 &&
+                nights <= 90;
+
+            if (priceElement && totalElement) {
+                const nightlyPrice = Number(priceElement.dataset.pricePerNight);
+                const emptyText = totalElement.dataset.emptyText;
+                const totalFormat = totalElement.dataset.totalFormat;
+
+                if (nights > 0 && Number.isFinite(nightlyPrice)) {
+                    totalElement.textContent = totalFormat
+                        .replace("{0}", String(nights))
+                        .replace("{1}", formatPrice(nightlyPrice * nights));
+                } else {
+                    totalElement.textContent = emptyText;
+                }
+            }
+
+            if (bookingButton) {
+                bookingButton.disabled = !hasValidDates;
+            }
+        }
+
+    async function openDrawer(id) {
+        if (!drawer || !drawerContent || !drawerFoot || !id) return;
+
+        const quickViewUrl = drawer.dataset.quickViewUrl;
+        if (!quickViewUrl) {
+            showToast("Quick View adresi bulunamadı.");
+            return;
+        }
+
+        const requestVersion = ++drawerRequestVersion;
+
+        drawerStayId = id;
+        lastFocus = document.activeElement;
+
+        drawerContent.textContent = "Konaklama bilgileri yükleniyor...";
+        drawerFoot.replaceChildren();
+
+        document.body.classList.add("drawer-open");
+        drawer.setAttribute("aria-hidden", "false");
+
+        try {
+            const separator = quickViewUrl.includes("?") ? "&" : "?";
+            const response = await fetch(
+                `${quickViewUrl}${separator}id=${encodeURIComponent(id)}`,
+                {
+                    method: "GET",
+                    headers: { "X-Requested-With": "XMLHttpRequest" }
+                }
+            );
+
+            if (!response.ok) throw new Error("Konaklama bilgileri alınamadı.");
+
+            const html = await response.text();
+
+            // Eski bir istek, daha sonra açılan kartın içeriğini ezmesin.
+            if (requestVersion !== drawerRequestVersion) return;
+
+            const template = document.createElement("template");
+            template.innerHTML = html;
+
+            const content = template.content.querySelector("[data-quick-view-content]");
+            const foot = template.content.querySelector("[data-quick-view-foot]");
+
+            if (!content || !foot) {
+                throw new Error("Quick View HTML yapısı bulunamadı.");
+            }
+
+            drawerContent.replaceChildren(...Array.from(content.childNodes));
+            drawerFoot.replaceChildren(...Array.from(foot.childNodes));
+
+            initializeDrawerDatePicker();
+            updateDrawerTotal();
+            syncFavoriteButtons();
+
+            drawerContent.scrollTop = 0;
+            drawerClose?.focus();
+
+        } catch (error) {
+            console.error("Quick View hatası:", error);
+
+            if (requestVersion !== drawerRequestVersion) return;
+
+            showToast("Konaklama bilgileri yüklenemedi.");
+            closeDrawer();
+        }
+    }
+
+    function closeDrawer() {
+        if (!drawer || !document.body.classList.contains("drawer-open")) return;
+
+        drawerRequestVersion++;
+        document.body.classList.remove("drawer-open");
+        drawer.setAttribute("aria-hidden", "true");
+        drawerStayId = null;
+
+        if (lastFocus && document.contains(lastFocus)) {
+            lastFocus.focus({ preventScroll: true });
+        }
+    }
+
+    drawerClose?.addEventListener("click", closeDrawer);
+    drawerBackdrop?.addEventListener("click", closeDrawer);
+
+    // Quick View tarih alanları dinamik HTML olduğu için event delegation.
+    drawerContent?.addEventListener("change", event => {
+        if (event.target.id !== "drawerCheckIn" &&
+            event.target.id !== "drawerCheckOut") return;
+
+        const checkIn = $("#drawerCheckIn");
+        const checkOut = $("#drawerCheckOut");
+        if (!checkIn || !checkOut) return;
+
+        clearDrawerDateError();
+
+        if (event.target.id === "drawerCheckIn") {
+            const today = toISO(new Date());
+
+            if (checkIn.value && checkIn.value < today) {
+                checkIn.value = state.checkIn || "";
+                showDrawerDateError("Giriş tarihi bugünden önce olamaz.");
+                return;
+            }
+
+            state.checkIn = checkIn.value;
+
+            if (!state.checkIn || (state.checkOut && state.checkOut <= state.checkIn)) {
+                state.checkOut = "";
+                checkOut.value = "";
+            }
+        } else {
+            if (!state.checkIn && checkOut.value) {
+                checkOut.value = "";
+                state.checkOut = "";
+                showDrawerDateError("Önce giriş tarihini seçmelisiniz.");
+                return;
+            }
+
+            if (checkOut.value && checkOut.value <= state.checkIn) {
+                checkOut.value = "";
+                state.checkOut = "";
+                showDrawerDateError("Çıkış tarihi giriş tarihinden sonra olmalıdır.");
+                return;
+            }
+
+            if (checkOut.value && nightsBetween(state.checkIn, checkOut.value) > 90) {
+                checkOut.value = "";
+                state.checkOut = "";
+                showDrawerDateError("Tek seferde en fazla 90 gece seçebilirsiniz.");
+                return;
+            }
+
+            state.checkOut = checkOut.value;
+        }
+
+        syncMainSearchDates();
+        updateDrawerDateLimits();
+        updateDrawerTotal();
+    });
+
+    // Quick View alt alanı AJAX ile değişir; kapsayıcı üzerindeki dinleyici kalıcıdır.
+    drawerFoot?.addEventListener("click", event => {
+        const button = event.target.closest("[data-drawer-booking]");
+        if (!button || button.disabled) return;
+
+        const nights = nightsBetween(state.checkIn, state.checkOut);
+        const today = toISO(new Date());
+
+        if (!state.checkIn || !state.checkOut ||
+            state.checkIn < today || nights <= 0 || nights > 90) {
+            showDrawerDateError(
+                "Rezervasyona devam etmek için geçerli giriş ve çıkış tarihlerini seçmelisiniz."
+            );
+            updateDrawerTotal();
+            return;
+        }
+
+        if (!drawerStayId || !button.dataset.detailsUrl) {
+            showToast("Rezervasyon sayfası açılamadı.");
+            return;
+        }
+
+        const targetUrl = new URL(button.dataset.detailsUrl, window.location.origin);
+        targetUrl.searchParams.set("id", drawerStayId);
+        targetUrl.searchParams.set("checkin", state.checkIn);
+        targetUrl.searchParams.set("checkout", state.checkOut);
+        targetUrl.searchParams.set(
+            "guests",
+            String(Math.max(1, state.adults + state.children))
+        );
+
+        window.location.assign(targetUrl.toString());
+    });
+
+    /* --------------------- Sayfa genelindeki etkileşimler --------------------- */
+
+    document.addEventListener("click", event => {
+        const target = event.target;
+
+        const favoriteButton = target.closest("[data-fav]");
+        if (favoriteButton) {
+            event.preventDefault();
+            event.stopPropagation();
+            toggleFavorite(favoriteButton.dataset.fav);
+            return;
+        }
+
+        const galleryButton = target.closest("[data-gal]");
+        if (galleryButton) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const card = galleryButton.closest(".stay-card");
+            goToSlide(
+                card,
+                Number(card?.dataset.index || 0) + Number(galleryButton.dataset.gal)
+            );
+            return;
+        }
+
+        const categoryButton = target.closest("[data-cat]");
+        if (categoryButton) {
+            state.category = categoryButton.dataset.cat || "all";
+            applyStayFilters();
+
+            categoryButton.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest",
+                inline: "center"
+            });
+            return;
+        }
+
+        const removeButton = target.closest("[data-remove]");
+        if (removeButton) {
+            const key = removeButton.dataset.remove;
+
+            if (key === "favorites") state.favoritesOnly = false;
+            if (key === "category") state.category = "all";
+            if (key === "dates") {
+                state.checkIn = "";
+                state.checkOut = "";
+                syncMainSearchDates();
+            }
+            if (key === "guests") {
+                state.adults = 1;
+                state.children = 0;
+                updateGuestUI();
+            }
+
+            updateFavUI();
+            applyStayFilters();
+            return;
+        }
+
+        if (target.closest('[data-action="clear-filters"]')) {
+            state.category = "all";
+            state.favoritesOnly = false;
+            state.checkIn = "";
+            state.checkOut = "";
+            state.adults = 1;
+            state.children = 0;
+
+            if (qDistrict) qDistrict.value = "";
+            syncMainSearchDates();
+            updateGuestUI();
+            updateFavUI();
+            applyStayFilters();
+            return;
+        }
+
+        const accordionButton = target.closest(".acc-btn");
+        if (accordionButton) {
+            const item = accordionButton.closest(".acc-item");
+            if (!item) return;
+
+            const shouldOpen = !item.classList.contains("is-open");
+
+            $$(".acc-item.is-open").forEach(openItem => {
+                openItem.classList.remove("is-open");
+                $(".acc-btn", openItem)?.setAttribute("aria-expanded", "false");
+            });
+
+            item.classList.toggle("is-open", shouldOpen);
+            accordionButton.setAttribute("aria-expanded", String(shouldOpen));
+            return;
+        }
+
+        const stayCard = target.closest(".stay-card");
+        if (stayCard && !target.closest("button, a, input, select")) {
+            openDrawer(stayCard.dataset.stay);
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeDrawer();
+            closeGuestPopover();
+            closeMenu();
+        }
+
+        const card = event.target.closest?.(".stay-card");
+        if (card && event.target === card &&
+            (event.key === "Enter" || event.key === " ")) {
+            event.preventDefault();
+            openDrawer(card.dataset.stay);
+        }
+    });
+
+    // Kart galerilerinde dokunmatik kaydırma.
+    let touchStartX = null;
+
+    document.addEventListener("touchstart", event => {
+        if (event.target.closest(".stay-card .media")) {
+            touchStartX = event.touches[0].clientX;
+        }
+    }, { passive: true });
+
+    document.addEventListener("touchend", event => {
+        const media = event.target.closest(".stay-card .media");
+        if (touchStartX === null || !media) {
+            touchStartX = null;
+            return;
+        }
+
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+
+        if (Math.abs(deltaX) > 40) {
+            const card = media.closest(".stay-card");
+            goToSlide(
+                card,
+                Number(card?.dataset.index || 0) + (deltaX < 0 ? 1 : -1)
+            );
+        }
+    });
+
+    /* --------------------- Sıralama ve favori görünümü --------------------- */
+
+    $("#sortSelect")?.addEventListener("change", event => {
+        state.sort = event.target.value;
+        applyStayFilters();
+    });
+
+    $("#seeTopRated")?.addEventListener("click", event => {
+        event.preventDefault();
+        state.sort = "rating";
+
+        const sortSelect = $("#sortSelect");
+        if (sortSelect) sortSelect.value = "rating";
+
+        applyStayFilters();
+        scrollToListings();
+    });
+
+    $("#favToggle")?.addEventListener("click", () => {
+        state.favoritesOnly = !state.favoritesOnly;
+        updateFavUI();
+        applyStayFilters();
+        scrollToListings();
+    });
+
+    /* --------------------- Navbar ve mobil menü --------------------- */
+
+    function closeMenu() {
+        document.body.classList.remove("menu-open");
+
+        const menuButton = $("#menuBtn");
+        if (!menuButton) return;
+
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Menüyü aç");
+        menuButton.innerHTML = iconMarkup("i-menu");
+    }
+
+    const menuButton = $("#menuBtn");
+
+    menuButton?.addEventListener("click", () => {
+        const isOpen = !document.body.classList.contains("menu-open");
+
+        document.body.classList.toggle("menu-open", isOpen);
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute(
+            "aria-label",
+            isOpen ? "Menüyü kapat" : "Menüyü aç"
+        );
+        menuButton.innerHTML = iconMarkup(isOpen ? "i-close" : "i-menu");
+    });
+
+    $$("#mobileMenu a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 1024) closeMenu();
+    });
+
+    const nav = $("#nav");
+    if (nav) {
+        window.addEventListener("scroll", () => {
+            nav.classList.toggle("is-scrolled", window.scrollY > 8);
+        }, { passive: true });
+    }
+
+    if ("IntersectionObserver" in window) {
+        const sections = [
+            "konaklamalar",
+            "destinasyonlar",
+            "koleksiyonlar",
+            "neden-stayora",
+            "deneyim",
+            "yorumlar",
+            "sss"
+        ].map(id => document.getElementById(id)).filter(Boolean);
+
+        if (sections.length) {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+
+                    $$(".nav-links a").forEach(link => {
+                        link.classList.toggle(
+                            "is-active",
+                            link.dataset.nav === entry.target.id
+                        );
+                    });
+                });
+            }, { rootMargin: "-45% 0px -50% 0px" });
+
+            sections.forEach(section => observer.observe(section));
+        }
+    }
+
+    /* --------------------- Başlangıç --------------------- */
+
+    const year = $("#year");
+    if (year) year.textContent = new Date().getFullYear();
+
+    syncDateLimits();
+    updateGuestUI();
+    updateFavUI();
+    syncFavoriteButtons();
+    applyStayFilters();
+    updateDrawerTotal();
+
+})();
+
+</script>

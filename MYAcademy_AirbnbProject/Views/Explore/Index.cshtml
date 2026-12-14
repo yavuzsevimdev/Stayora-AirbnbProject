@@ -1,0 +1,1085 @@
+﻿@using System.Globalization
+@using MYAcademy_AirbnbProject.Dtos.HouseDtos
+@model ExploreIndexViewModel
+@using System.Globalization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var selectedCity = Model.Cities.FirstOrDefault(x => x.Id == Model.Filter.CityId);
+    var visibleDistricts = string.IsNullOrWhiteSpace(Model.Filter.CityId)
+        ? Model.Districts
+        : Model.Districts.Where(x => x.ParentId == Model.Filter.CityId).ToList();
+
+    var hasActiveFilters =
+        !string.IsNullOrWhiteSpace(Model.Filter.Keyword) ||
+        !string.IsNullOrWhiteSpace(Model.Filter.CityId) ||
+        Model.Filter.MinPrice.HasValue || Model.Filter.MaxPrice.HasValue ||
+        Model.Filter.GuestCount > 0 || Model.Filter.MinGuests > 0 ||
+        Model.Filter.MinBedrooms > 0 || Model.Filter.MinRating > 0 ||
+        Model.Filter.CategoryIds.Count > 0 || Model.Filter.DistrictIds.Count > 0 ||
+        Model.Filter.AmenityIds.Count > 0 || Model.Filter.CheckInDate.HasValue;
+
+    var currentStart = Model.TotalCount == 0 ? 0 : ((Model.Page - 1) * Model.PageSize) + 1;
+    var currentEnd = Math.Min(Model.Page * Model.PageSize, Model.TotalCount);
+
+    var culture = CultureInfo.CurrentCulture;
+
+    var selectedDistrictId = Model.Filter.DistrictIds.FirstOrDefault();
+
+    var selectedDistrict = Model.Districts
+        .FirstOrDefault(x => x.Id == selectedDistrictId);
+
+    var summaryDestination = selectedDistrict?.Name
+        ?? T["ExploreSearchAllDistricts"].Value;
+
+    var summaryDate = Model.Filter.CheckInDate.HasValue
+        ? Model.Filter.CheckInDate.Value.ToString("dd MMM", culture)
+        : T["ExploreSearchAddDates"].Value;
+
+    var summaryGuests = Model.Filter.GuestCount > 0
+        ? string.Format(
+            culture,
+            T["ExploreSearchGuestCountFormat"].Value,
+            Model.Filter.GuestCount)
+        : T["ExploreSearchAddGuests"].Value;
+}
+
+<main>
+    <form asp-controller="Explore" asp-action="Index" method="get" id="exploreFilterForm">
+        <!-- Arama çubuğu -->
+        <div class="container searchbar-wrap" id="searchWrap">
+
+            <button type="button"
+                    class="search-summary"
+                    id="searchSummary"
+                    aria-expanded="false"
+                    aria-controls="searchFields">
+
+                <div>
+                    <strong>@summaryDestination</strong>
+
+                    <span>@summaryDate · @summaryGuests</span>
+                </div>
+
+                <span class="icon-circle">
+                    <svg class="icon icon-sm">
+                        <use href="#i-search" />
+                    </svg>
+                </span>
+            </button>
+
+            <div class="search" id="searchFields" role="search">
+
+                <div class="field field-where">
+                    <label for="DistrictIdSearch">
+                        @T["ExploreSearchDistrictLabel"]
+                    </label>
+
+                    <div class="where-input">
+                        <svg class="icon icon-sm" aria-hidden="true">
+                            <use href="#i-pin" />
+                        </svg>
+
+                        <select id="DistrictIdSearch" name="DistrictIds">
+
+                            <option value="">
+                                @T["ExploreSearchAllDistricts"]
+                            </option>
+
+                            @foreach (var district in Model.Districts)
+                            {
+                                <option value="@district.Id"
+                                        selected="@(selectedDistrictId == district.Id ? "selected" : null)">
+                                    @district.Name
+                                </option>
+                            }
+
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="CheckInDate">
+                        @T["CheckInDate"]
+                    </label>
+
+                    <input id="CheckInDate"
+                           name="CheckInDate"
+                           type="date"
+                           value="@(Model.Filter.CheckInDate?.ToString("yyyy-MM-dd"))" />
+                </div>
+
+                <div class="field">
+                    <label for="CheckOutDate">
+                        @T["CheckOutDate"]
+                    </label>
+
+                    <input id="CheckOutDate"
+                           name="CheckOutDate"
+                           type="date"
+                           value="@(Model.Filter.CheckOutDate?.ToString("yyyy-MM-dd"))" />
+                </div>
+
+                <div class="field field-guests">
+                    <label for="GuestCount">
+                        @T["ExploreSearchGuestCountLabel"]
+                    </label>
+
+                    <input id="GuestCount"
+                           name="GuestCount"
+                           type="number"
+                           min="0"
+                           max="30"
+                           placeholder="@T["ExploreSearchAddGuests"]"
+                           value="@(Model.Filter.GuestCount == 0 ? "" : Model.Filter.GuestCount.ToString())" />
+                </div>
+
+                <button class="search-btn" type="submit">
+                    <svg class="icon icon-sm">
+                        <use href="#i-search" />
+                    </svg>
+
+                    <span>@T["ExploreSearchSubmit"]</span>
+                </button>
+
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.ValidationMessage))
+            {
+                <p class="search-msg is-error">
+                    <svg class="icon icon-sm">
+                        <use href="#i-info" />
+                    </svg>
+                    @Model.ValidationMessage
+                </p>
+            }
+
+        </div>
+
+        @{
+            var pageDistrict = Model.Districts.FirstOrDefault(
+                x => Model.Filter.DistrictIds.Contains(x.Id));
+
+            var pageCity = pageDistrict == null
+                ? null
+                : Model.Cities.FirstOrDefault(
+                    x => x.Id == pageDistrict.ParentId);
+
+            var pageTitle = pageDistrict == null
+                ? T["ExplorePageTitleAll"].Value
+                : string.Format(
+                    CultureInfo.CurrentCulture,
+                    T["ExplorePageTitleDistrictFormat"].Value,
+                    pageDistrict.Name);
+
+            var pageDescription = pageDistrict == null
+                ? T["ExplorePageDescriptionAll"].Value
+                : string.Format(
+                    CultureInfo.CurrentCulture,
+                    T["ExplorePageDescriptionDistrictFormat"].Value,
+                    pageDistrict.Name);
+
+            var resultCountText = string.Format(
+                CultureInfo.CurrentCulture,
+                T["ExplorePageResultCountFormat"].Value,
+                Model.TotalCount);
+        }
+
+        <!-- Sayfa başlığı -->
+        <div class="container page-head">
+
+            <nav class="crumbs" aria-label="@T["PageLocation"]">
+
+                <a asp-controller="Home" asp-action="Index">
+                    @T["Home"]
+                </a>
+
+                <svg class="icon" aria-hidden="true">
+                    <use href="#i-right" />
+                </svg>
+
+                @if (pageDistrict != null)
+                {
+                    @if (pageCity != null)
+                    {
+                        @if (!string.IsNullOrWhiteSpace(pageCity.Description))
+                        {
+                            <span>@pageCity.Description</span>
+
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#i-right" />
+                            </svg>
+                        }
+
+                        <span>@pageCity.Name</span>
+
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#i-right" />
+                        </svg>
+                    }
+
+                    <span aria-current="page">
+                        @pageDistrict.Name
+                    </span>
+                }
+                else
+                {
+                    <span aria-current="page">
+                        @T["ExploreSearchAllDistricts"]
+                    </span>
+                }
+
+            </nav>
+
+            <h1 class="page-title">
+                @pageTitle
+            </h1>
+
+            <p class="page-sub">
+                @pageDescription
+            </p>
+
+            <p class="result-count">
+                <span>@resultCountText</span>
+            </p>
+
+        </div>
+
+        <!-- Filtre ve sonuç alanı -->
+        <div class="container layout" id="results">
+            <aside class="filters"
+                   id="filters"
+                   aria-label="@T["ExploreFiltersTitle"]">
+
+                <div class="filters-head">
+
+                    <h2>@T["ExploreFiltersTitle"]</h2>
+
+                    <button type="button"
+                            class="icon-btn filters-close"
+                            id="filtersClose"
+                            aria-label="@T["ExploreFiltersClose"]">
+
+                        <svg class="icon">
+                            <use href="#i-close" />
+                        </svg>
+
+                    </button>
+                </div>
+
+                <div class="filters-body" id="filtersBody">
+
+                    <!-- KEYWORD -->
+                    <div class="f-group">
+
+                        <p class="f-title">
+                            @T["ExploreFiltersKeywordTitle"]
+                        </p>
+
+                        <label class="keyword">
+
+                            <svg class="icon icon-sm" aria-hidden="true">
+                                <use href="#i-search" />
+                            </svg>
+
+                            <span class="sr-only">
+                                @T["ExploreFiltersKeywordAria"]
+                            </span>
+
+                            <input type="search"
+                                   name="Keyword"
+                                   placeholder="@T["ExploreFiltersKeywordPlaceholder"]"
+                                   value="@Model.Filter.Keyword" />
+
+                        </label>
+                    </div>
+
+                    <!-- PRICE RANGE -->
+                    <div class="f-group">
+
+                        <p class="f-title">
+                            @T["ExploreFiltersPriceRange"]
+                            <small>@T["ExploreFiltersPerNight"]</small>
+                        </p>
+
+                        <div class="price-inputs">
+
+                            <label class="price-box">
+
+                                <span>@T["ExploreFiltersMinimum"]</span>
+
+                                <div>
+                                    €
+                                    <input type="number"
+                                           name="MinPrice"
+                                           min="0"
+                                           step="1"
+                                           placeholder="0"
+                                           value="@(Model.Filter.MinPrice?.ToString("0.##", CultureInfo.InvariantCulture))" />
+                                </div>
+
+                            </label>
+
+                            <span class="dash">–</span>
+
+                            <label class="price-box">
+
+                                <span>@T["ExploreFiltersMaximum"]</span>
+
+                                <div>
+                                    €
+                                    <input type="number"
+                                           name="MaxPrice"
+                                           min="0"
+                                           step="1"
+                                           placeholder="@T["ExploreFiltersNoPreference"]"
+                                           value="@(Model.Filter.MaxPrice?.ToString("0.##", CultureInfo.InvariantCulture))" />
+                                </div>
+
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <!-- CATEGORIES -->
+                    <div class="f-group">
+
+                        <p class="f-title">
+                            @T["ExploreFiltersAccommodationType"]
+                        </p>
+
+                        @if (Model.Categories.Count == 0)
+                        {
+                            <p class="filter-empty">
+                                @T["ExploreFiltersNoActiveCategories"]
+                            </p>
+                        }
+                        else
+                        {
+                            <div>
+
+                                @foreach (var category in Model.Categories)
+                                {
+                                    <label class="check">
+
+                                        <input type="checkbox"
+                                               name="CategoryIds"
+                                               value="@category.Id"
+                                               checked="@(Model.Filter.CategoryIds.Contains(category.Id) ? "checked" : null)" />
+
+                                        <span class="box">
+                                            <svg viewBox="0 0 24 24">
+                                                <use href="#i-check" />
+                                            </svg>
+                                        </span>
+
+                                        <span class="label">
+                                            @category.Name
+                                        </span>
+
+                                    </label>
+                                }
+
+                            </div>
+                        }
+
+                    </div>
+
+                    <!-- MIN GUESTS -->
+                    <div class="f-group">
+
+                        <p class="f-title">
+                            @T["ExploreFiltersMinGuestCapacity"]
+                        </p>
+
+                        <div class="pills">
+
+                            @foreach (var item in new[]
+                            {
+                    (Value: 0, Label: T["ExploreFiltersNoPreference"].Value),
+                    (Value: 2, Label: "2+"),
+                    (Value: 4, Label: "4+"),
+                    (Value: 6, Label: "6+"),
+                    (Value: 7, Label: "7+")
+                })
+                            {
+                                <label class="pill pill-option @(Model.Filter.MinGuests == item.Value ? "is-active" : "")">
+
+                                    <input type="radio"
+                                           name="MinGuests"
+                                           value="@item.Value"
+                                           checked="@(Model.Filter.MinGuests == item.Value ? "checked" : null)" />
+
+                                    <span>@item.Label</span>
+
+                                </label>
+                            }
+
+                        </div>
+                    </div>
+
+                    <!-- BEDROOMS -->
+                    <div class="f-group">
+
+                        <p class="f-title">
+                            @T["ExploreFiltersBedrooms"]
+                        </p>
+
+                        <div class="pills">
+
+                            @foreach (var item in new[]
+                            {
+                    (Value: 0, Label: T["ExploreFiltersNoPreference"].Value),
+                    (Value: 1, Label: "1+"),
+                    (Value: 2, Label: "2+"),
+                    (Value: 3, Label: "3+"),
+                    (Value: 4, Label: "4+")
+                })
+                            {
+                                <label class="pill pill-option @(Model.Filter.MinBedrooms == item.Value ? "is-active" : "")">
+
+                                    <input type="radio"
+                                           name="MinBedrooms"
+                                           value="@item.Value"
+                                           checked="@(Model.Filter.MinBedrooms == item.Value ? "checked" : null)" />
+
+                                    <span>@item.Label</span>
+
+                                </label>
+                            }
+
+                        </div>
+                    </div>
+
+                    <!-- AMENITIES -->
+                    <div class="f-group">
+
+                        <p class="f-title">
+                            @T["ExploreFiltersAmenities"]
+                        </p>
+
+                        <div class="collapsible">
+
+                            @foreach (var amenity in Model.Amenities)
+                            {
+                                <label class="check">
+
+                                    <input type="checkbox"
+                                           name="AmenityIds"
+                                           value="@amenity.Id"
+                                           checked="@(Model.Filter.AmenityIds.Contains(amenity.Id) ? "checked" : null)" />
+
+                                    <span class="box">
+                                        <svg viewBox="0 0 24 24">
+                                            <use href="#i-check" />
+                                        </svg>
+                                    </span>
+
+                                    <span class="label">
+                                        @amenity.Name
+                                    </span>
+
+                                </label>
+                            }
+
+                        </div>
+                    </div>
+
+                    <!-- GUEST RATING -->
+                    <div class="f-group">
+
+                        <p class="f-title">
+                            @T["ExploreFiltersGuestRating"]
+                        </p>
+
+                        <div class="pills">
+
+                            @foreach (var item in new[]
+                            {
+                    (Value: 0.0, Label: T["ExploreFiltersAllRatings"].Value),
+                    (Value: 4.5, Label: "4.5+"),
+                    (Value: 4.7, Label: "4.7+"),
+                    (Value: 4.9, Label: "4.9+")
+                })
+                            {
+                                <label class="pill pill-option @(Model.Filter.MinRating == item.Value ? "is-active" : "")">
+
+                                    <input type="radio"
+                                           name="MinRating"
+                                           value="@item.Value.ToString(CultureInfo.InvariantCulture)"
+                                           checked="@(Model.Filter.MinRating == item.Value ? "checked" : null)" />
+
+                                    <span>@item.Label</span>
+
+                                </label>
+                            }
+
+                        </div>
+                    </div>
+
+                    <!-- DISTRICTS -->
+                    <div class="f-group">
+
+                        <p class="f-title">
+                            @T["ExploreFiltersDistricts"]
+                        </p>
+
+                        <div class="collapsible">
+
+                            @if (visibleDistricts.Count == 0)
+                            {
+                                <p class="filter-empty">
+                                    @T["ExploreFiltersNoActiveDistricts"]
+                                </p>
+                            }
+                            else
+                            {
+                                @foreach (var district in visibleDistricts)
+                                {
+                                    <label class="check">
+
+                                        <input type="checkbox"
+                                               name="DistrictIds"
+                                               value="@district.Id"
+                                               checked="@(Model.Filter.DistrictIds.Contains(district.Id) ? "checked" : null)" />
+
+                                        <span class="box">
+                                            <svg viewBox="0 0 24 24">
+                                                <use href="#i-check" />
+                                            </svg>
+                                        </span>
+
+                                        <span class="label">
+                                            @district.Name
+                                        </span>
+
+                                    </label>
+                                }
+                            }
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- FILTER FOOTER -->
+                <div class="filters-foot">
+
+                    <a asp-controller="Explore"
+                       asp-action="Index"
+                       class="clear-all">
+
+                        @T["ExploreFiltersClearAll"]
+
+                    </a>
+
+                    <button type="submit" class="show-results">
+                        @T["ExploreFiltersShowResults"]
+                    </button>
+
+                </div>
+
+            </aside>
+
+            <section aria-labelledby="pageTitle">
+
+                <div class="toolbar">
+
+                    <div class="toolbar-left">
+
+                        <button type="button"
+                                class="filter-btn"
+                                id="filterBtn"
+                                aria-controls="filters"
+                                aria-expanded="false">
+
+                            <svg class="icon icon-sm">
+                                <use href="#i-sliders" />
+                            </svg>
+
+                            @T["ExploreFiltersTitle"]
+
+                        </button>
+
+                        <span class="shown">
+                            @string.Format(
+                                CultureInfo.CurrentCulture,
+                                T["ExploreResultsShownRangeFormat"].Value,
+                                currentStart,
+                                currentEnd)
+                        </span>
+
+                    </div>
+
+                    <div class="toolbar-right">
+
+                        <label class="sort">
+
+                            <svg class="icon icon-sm" aria-hidden="true">
+                                <use href="#i-sort" />
+                            </svg>
+
+                            <span class="lbl">
+                                @T["ExploreResultsSortLabel"]
+                            </span>
+
+                            <select name="SortBy"
+                                    aria-label="@T["ExploreResultsSortAria"]">
+
+                                <option value="recommended"
+                                        selected="@(Model.Filter.SortBy == "recommended" ? "selected" : null)">
+                                    @T["ExploreResultsSortRecommended"]
+                                </option>
+
+                                <option value="price-asc"
+                                        selected="@(Model.Filter.SortBy == "price-asc" ? "selected" : null)">
+                                    @T["ExploreResultsSortPriceAscending"]
+                                </option>
+
+                                <option value="price-desc"
+                                        selected="@(Model.Filter.SortBy == "price-desc" ? "selected" : null)">
+                                    @T["ExploreResultsSortPriceDescending"]
+                                </option>
+
+                                <option value="rating"
+                                        selected="@(Model.Filter.SortBy == "rating" ? "selected" : null)">
+                                    @T["ExploreResultsSortHighestRating"]
+                                </option>
+
+                                <option value="reviews"
+                                        selected="@(Model.Filter.SortBy == "reviews" ? "selected" : null)">
+                                    @T["ExploreResultsSortMostReviewed"]
+                                </option>
+
+                                <option value="newest"
+                                        selected="@(Model.Filter.SortBy == "newest" ? "selected" : null)">
+                                    @T["ExploreResultsSortNewest"]
+                                </option>
+
+                            </select>
+
+                            <svg class="icon icon-xs chev" aria-hidden="true">
+                                <use href="#i-down" />
+                            </svg>
+
+                        </label>
+
+                        <button type="submit" class="sort-apply">
+                            @T["ExploreResultsApplySort"]
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIVE FILTERS -->
+                @if (hasActiveFilters)
+                {
+                    <div class="active-filters">
+
+                        <span class="lead">
+                            @T["ExploreResultsActiveFilters"]
+                        </span>
+
+                        @if (!string.IsNullOrWhiteSpace(Model.Filter.Keyword))
+                        {
+                            <span class="chip">
+                                @Model.Filter.Keyword
+                            </span>
+                        }
+
+                        @if (Model.Filter.MinPrice.HasValue || Model.Filter.MaxPrice.HasValue)
+                        {
+                            <span class="chip">
+                                @string.Format(
+                                    CultureInfo.CurrentCulture,
+                                    T["ExploreResultsPriceChipFormat"].Value,
+                                    Model.Filter.MinPrice?.ToString("0.##", CultureInfo.CurrentCulture) ?? "0",
+                                    Model.Filter.MaxPrice?.ToString("0.##", CultureInfo.CurrentCulture) ?? "∞")
+                            </span>
+                        }
+
+                        @if (Model.Filter.GuestCount > 0 || Model.Filter.MinGuests > 0)
+                        {
+                            <span class="chip">
+                                @string.Format(
+                                    CultureInfo.CurrentCulture,
+                                    T["ExploreResultsGuestChipFormat"].Value,
+                                    Math.Max(Model.Filter.GuestCount, Model.Filter.MinGuests))
+                            </span>
+                        }
+
+                        @if (Model.Filter.MinBedrooms > 0)
+                        {
+                            <span class="chip">
+                                @string.Format(
+                                    CultureInfo.CurrentCulture,
+                                    T["ExploreResultsBedroomChipFormat"].Value,
+                                    Model.Filter.MinBedrooms)
+                            </span>
+                        }
+
+                        @if (Model.Filter.MinRating > 0)
+                        {
+                            <span class="chip">
+                                @string.Format(
+                                    CultureInfo.CurrentCulture,
+                                    T["ExploreResultsRatingChipFormat"].Value,
+                                    Model.Filter.MinRating.ToString("0.0", CultureInfo.CurrentCulture))
+                            </span>
+                        }
+
+                        @foreach (var category in Model.Categories.Where(
+                            x => Model.Filter.CategoryIds.Contains(x.Id)))
+                        {
+                            <span class="chip">
+                                @category.Name
+                            </span>
+                        }
+
+                        @foreach (var district in Model.Districts.Where(
+                            x => Model.Filter.DistrictIds.Contains(x.Id)))
+                        {
+                            <span class="chip">
+                                @district.Name
+                            </span>
+                        }
+
+                        @foreach (var amenity in Model.Amenities.Where(
+                            x => Model.Filter.AmenityIds.Contains(x.Id)))
+                        {
+                            <span class="chip">
+                                @amenity.Name
+                            </span>
+                        }
+
+                        <a asp-controller="Explore"
+                           asp-action="Index"
+                           class="clear-link">
+
+                            @T["ExploreResultsClear"]
+
+                        </a>
+
+                    </div>
+                }
+
+
+                <!-- EMPTY RESULTS -->
+                @if (Model.Houses.Count == 0)
+                {
+                    <div class="stay-grid">
+
+                        <div class="empty">
+
+                            <div class="empty-art">
+                                <svg class="icon">
+                                    <use href="#i-search" />
+                                </svg>
+                            </div>
+
+                            <h3>
+                                @T["ExploreResultsEmptyTitle"]
+                            </h3>
+
+                            <p>
+                                @T["ExploreResultsEmptyDescription"]
+                            </p>
+
+                            <a asp-controller="Explore"
+                               asp-action="Index"
+                               class="btn btn-outline">
+
+                                @T["ExploreResultsClearFilters"]
+
+                            </a>
+
+                        </div>
+
+                    </div>
+                }
+                else
+                {
+                    <!-- STAY CARDS -->
+                    <div class="stay-grid">
+
+                        @foreach (var house in Model.Houses)
+                        {
+                            var cardImage = !string.IsNullOrWhiteSpace(house.ImageUrl)
+                                ? house.ImageUrl
+                                : house.Images.FirstOrDefault(
+                                    x => !string.IsNullOrWhiteSpace(x));
+
+                            var guestText = string.Format(
+                                CultureInfo.CurrentCulture,
+                                T["GuestCapacityFormat"].Value,
+                                house.GuestCapacity);
+
+                            var bedroomText = house.BedroomCount == 0
+                                ? T["ExploreResultsStudioLayout"].Value
+                                : string.Format(
+                                    CultureInfo.CurrentCulture,
+                                    T["BedroomCountFormat"].Value,
+                                    house.BedroomCount);
+
+                            var bathroomText = string.Format(
+                                CultureInfo.CurrentCulture,
+                                T["BathroomCountFormat"].Value,
+                                house.BathroomCount);
+
+                            <article class="stay-card">
+
+                                <a class="stay-card-link"
+                                   asp-controller="Explore"
+                                   asp-action="Details"
+                                   asp-route-id="@house.HouseId">
+
+                                    <div class="media">
+
+                                        @if (!string.IsNullOrWhiteSpace(cardImage))
+                                        {
+                                            <div class="media-slide">
+
+                                                <img src="@cardImage"
+                                                     alt="@house.Title"
+                                                     loading="lazy"
+                                                     decoding="async"
+                                                     onload="this.classList.add('is-loaded')"
+                                                     onerror="this.parentElement.classList.add('is-broken')" />
+
+                                                <div class="img-fallback">
+
+                                                    <svg class="icon">
+                                                        <use href="#i-image" />
+                                                    </svg>
+
+                                                    <span>
+                                                        @T["ImageLoadFailed"]
+                                                    </span>
+
+                                                </div>
+
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="img-fallback" style="display:flex">
+
+                                                <svg class="icon">
+                                                    <use href="#i-image" />
+                                                </svg>
+
+                                                <span>
+                                                    @T["ImageUnavailable"]
+                                                </span>
+
+                                            </div>
+                                        }
+
+                                        @if (house.IsFeatured)
+                                        {
+                                            <span class="badge">
+                                                @T["FeaturedBadge"]
+                                            </span>
+                                        }
+
+                                    </div>
+
+                                    <div class="stay-body">
+
+                                        <div class="stay-row">
+
+                                            <p class="stay-loc">
+
+                                                <span class="type">
+                                                    @house.CategoryName
+                                                </span>
+
+                                                · @house.DistrictName, @house.CityName
+
+                                            </p>
+
+                                            <span class="stay-rating">
+
+                                                <svg class="icon">
+                                                    <use href="#i-star" />
+                                                </svg>
+
+                                                @house.AverageRating.ToString(
+                                                    "0.0",
+                                                    CultureInfo.CurrentCulture)
+
+                                                <span>
+                                                    (@house.ReviewCount.ToString("N0", CultureInfo.CurrentCulture))
+                                                </span>
+
+                                            </span>
+
+                                        </div>
+
+                                        <h3 class="stay-title">
+                                            @house.Title
+                                        </h3>
+
+                                        <p class="stay-specs">
+                                            @guestText · @bedroomText · @bathroomText
+                                        </p>
+
+                                        <p class="stay-price">
+
+                                            <strong>
+                                                €@house.PricePerNight.ToString(
+                                                                                        "N0",
+                                                                                        CultureInfo.CurrentCulture)
+                                            </strong>
+
+                                            <span>
+                                                @T["ExploreResultsPerNight"]
+                                            </span>
+
+                                        </p>
+
+                                    </div>
+
+                                </a>
+
+                            </article>
+                        }
+
+                    </div>
+                }
+
+
+                <!-- PAGINATION -->
+                @if (Model.TotalPages > 1)
+                {
+                    <nav class="pager"
+                         aria-label="@T["ExploreResultsPagerAria"]">
+
+                        <div class="pager-nav">
+
+                            @if (Model.Page > 1)
+                            {
+                                <a class="pg pg-step"
+                                   href="@Model.PageLinks.First(
+                                       x => x.Page == Model.Page - 1).Url">
+
+                                    <svg class="icon icon-sm">
+                                        <use href="#i-left" />
+                                    </svg>
+
+                                    <span class="txt">
+                                        @T["ExploreResultsPrevious"]
+                                    </span>
+
+                                </a>
+                            }
+
+                            @foreach (var link in Model.PageLinks)
+                            {
+                                <a class="pg"
+                                   href="@link.Url"
+                                   aria-current="@(link.IsCurrent ? "page" : null)">
+
+                                    @link.Page
+
+                                </a>
+                            }
+
+                            @if (Model.Page < Model.TotalPages)
+                            {
+                                <a class="pg pg-step"
+                                   href="@Model.PageLinks.First(
+                                       x => x.Page == Model.Page + 1).Url">
+
+                                    <span class="txt">
+                                        @T["ExploreResultsNext"]
+                                    </span>
+
+                                    <svg class="icon icon-sm">
+                                        <use href="#i-right" />
+                                    </svg>
+
+                                </a>
+                            }
+
+                        </div>
+
+                        <p class="pager-info">
+
+                            @string.Format(
+                                CultureInfo.CurrentCulture,
+                                T["ExploreResultsPagerInfoFormat"].Value,
+                                Model.TotalCount,
+                                currentStart,
+                                currentEnd,
+                                Model.Page,
+                                Model.TotalPages)
+
+                        </p>
+
+                    </nav>
+                }
+
+
+                <!-- DEMO NOTICE -->
+                <p class="demo-note">
+
+                    <svg class="icon icon-sm" aria-hidden="true">
+                        <use href="#i-info" />
+                    </svg>
+
+                    <span>
+                        @T["ExploreResultsDemoNotice"]
+                    </span>
+
+                </p>
+
+            </section>
+        </div>
+    </form>
+    <div class="backdrop" id="backdrop"></div>
+
+    <script>
+        // Bu JavaScript yalnızca arayüzün mobil açılıp kapanma durumlarını yönetir.
+        // Filtreleme, sıralama, müsaitlik ve sayfalama işlemleri ExploreController/HouseService tarafındadır.
+        const body = document.body;
+        const menuButton = document.getElementById('menuBtn');
+        const searchWrap = document.getElementById('searchWrap');
+        const searchSummary = document.getElementById('searchSummary');
+        const filterButton = document.getElementById('filterBtn');
+        const filterClose = document.getElementById('filtersClose');
+        const backdrop = document.getElementById('backdrop');
+
+        menuButton?.addEventListener('click', () => {
+            const isOpen = body.classList.toggle('menu-open');
+            menuButton.setAttribute('aria-expanded', isOpen.toString());
+        });
+
+        searchSummary?.addEventListener('click', () => {
+            const isOpen = searchWrap.classList.toggle('search-expanded');
+            searchSummary.setAttribute('aria-expanded', isOpen.toString());
+        });
+
+        function openFilters() {
+            body.classList.add('filters-open');
+            filterButton?.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeFilters() {
+            body.classList.remove('filters-open');
+            filterButton?.setAttribute('aria-expanded', 'false');
+        }
+
+        filterButton?.addEventListener('click', openFilters);
+        filterClose?.addEventListener('click', closeFilters);
+        backdrop?.addEventListener('click', () => {
+            closeFilters();
+            body.classList.remove('menu-open');
+            menuButton?.setAttribute('aria-expanded', 'false');
+        });
+    </script>
+</main>

@@ -1,0 +1,36 @@
+﻿@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+    <main id="top">
+        <section class="hero">
+            @await Component.InvokeAsync("_HomeHeroComponentPartial")
+
+            @await Component.InvokeAsync("_HomeSearchComponentPartial")
+        </section>
+
+        @await Component.InvokeAsync("_HomeDestinationsComponentPartial")
+
+        @await Component.InvokeAsync("_HomeFeaturedStaysComponentPartial")
+
+        @await Component.InvokeAsync("_HomeCollectionsComponentPartial")
+
+        @await Component.InvokeAsync("_HomePopularStaysComponentPartial")
+
+        @await Component.InvokeAsync("_HomeWhyStayoraComponentPartial")
+
+        @await Component.InvokeAsync("_HomeEditorialComponentPartial")
+
+        @await Component.InvokeAsync("_HomeReviewsComponentPartial")
+
+        @await Component.InvokeAsync("_HomeFaqComponentPartial")
+
+        @await Component.InvokeAsync("_HomeQuickViewComponentPartial")
+
+        @await Component.InvokeAsync("_HomeScriptComponentPartial")
+
+    </main>

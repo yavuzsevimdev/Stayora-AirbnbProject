@@ -1,0 +1,192 @@
+﻿@using System.Globalization
+@using MYAcademy_AirbnbProject.Dtos.AdminDtos
+@using Microsoft.Extensions.Localization
+
+@model LoginAdminDto
+
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@{
+    Layout = null;
+    ViewData["Title"] = T["AdminLoginPageTitle"];
+}
+
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.Name">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Stayora | @ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/css/admin-auth.css" asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <div class="auth-brand">
+
+                <div class="auth-logo">
+
+                    <svg viewBox="0 0 34 34" fill="none">
+
+                        <rect width="34" height="34" rx="8" fill="#F4F1EA" />
+
+                        <path d="M9 18V12.5L13.5 8.5L18 12.5V18"
+                              stroke="#A66A2C"
+                              stroke-width="2"
+                              stroke-linejoin="round" />
+
+                        <path d="M18 18V10.5L21.5 7.5L25 10.5V18"
+                              stroke="#16202A"
+                              stroke-width="2"
+                              stroke-linejoin="round" />
+
+                        <path d="M7 22.5C9.5 21 11.5 21 14 22.5C16.5 24 18.5 24 21 22.5C23.5 21 25.5 21 27 22"
+                              stroke="#234A67"
+                              stroke-width="2"
+                              stroke-linecap="round" />
+
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h1>Stayora</h1>
+
+                    <span>
+                        @T["AdminLoginBrandLabel"]
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="auth-heading">
+
+                <span class="auth-eyebrow">
+                    @T["AdminLoginEyebrow"]
+                </span>
+
+                <h2>
+                    @T["AdminLoginWelcomeHeading"]
+                </h2>
+
+                <p>
+                    @T["AdminLoginDescription"]
+                </p>
+
+            </div>
+
+            <form asp-controller="AdminAuth"
+                  asp-action="Login"
+                  method="post"
+                  class="auth-form">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="returnUrl"
+                       value="@(ViewData["ReturnUrl"] ?? "")" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="auth-validation">
+                </div>
+
+                <div class="form-group">
+
+                    <label asp-for="Email">
+                        @T["AdminLoginEmailLabel"]
+                    </label>
+
+                    <input asp-for="Email"
+                           class="auth-input"
+                           type="email"
+                           placeholder="@T["AdminLoginEmailPlaceholder"]"
+                           autocomplete="username"
+                           autofocus />
+
+                    <span asp-validation-for="Email"
+                          class="field-error">
+                    </span>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label asp-for="Password">
+                        @T["AdminLoginPasswordLabel"]
+                    </label>
+
+                    <input asp-for="Password"
+                           class="auth-input"
+                           type="password"
+                           placeholder="@T["AdminLoginPasswordPlaceholder"]"
+                           autocomplete="current-password" />
+
+                    <span asp-validation-for="Password"
+                          class="field-error">
+                    </span>
+
+                </div>
+
+                <div class="remember-group">
+
+                    <label>
+
+                        <input asp-for="RememberMe" />
+
+                        <span>
+                            @T["AdminLoginRememberMe"]
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <button type="submit" class="auth-submit">
+
+                    @T["AdminLoginSubmit"]
+
+                    <span>→</span>
+
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+
+                <span>
+                    @T["AdminLoginFooterPlatform"]
+                </span>
+
+                <span>
+                    @T["AdminLoginFooterLocation"]
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="auth-bottom">
+
+            © @DateTime.Now.Year Stayora.
+            @T["AdminLoginCopyright"]
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

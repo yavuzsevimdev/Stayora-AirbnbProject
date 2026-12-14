@@ -1,0 +1,176 @@
+﻿@using MYAcademy_AirbnbProject.Dtos.DistrictDtos
+@using Microsoft.Extensions.Localization
+@using System.Globalization
+
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@model List<DistrictPerformanceDto>
+
+@{
+    ViewData["Title"] = T["AdminDistrictReportPageTitle"];
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var culture = CultureInfo.CurrentCulture;
+
+    var totalHouses = Model.Sum(x => x.TotalHouseCount);
+    var totalPublished = Model.Sum(x => x.PublishedHouseCount);
+    var totalRevenue = Model.Sum(x => x.TotalRevenue);
+
+    var averagePrice = totalPublished > 0
+        ? Model.Sum(x =>
+            x.AverageNightlyPrice * x.PublishedHouseCount)
+          / totalPublished
+        : 0;
+}
+
+<link rel="stylesheet"
+      href="~/css/district-report.css"
+      asp-append-version="true" />
+
+<section class="page-head">
+    <div>
+        <h1>@T["AdminDistrictReportHeading"]</h1>
+        <p>@T["AdminDistrictReportDescription"]</p>
+    </div>
+
+    <div class="page-actions">
+        <a asp-action="DistrictList"
+           class="btn btn-ghost">
+            @T["AdminDistrictReportDistrictManagement"]
+        </a>
+    </div>
+</section>
+
+<!-- ÖZET KARTLARI -->
+
+<section class="stats district-stats">
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-label">@T["AdminDistrictReportTotalDistricts"]</span>
+        </div>
+        <div class="stat-value">@Model.Count</div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-label">@T["AdminDistrictReportTotalAccommodations"]</span>
+        </div>
+        <div class="stat-value">@totalHouses</div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-label">@T["AdminDistrictReportPublishedAccommodations"]</span>
+        </div>
+        <div class="stat-value">@totalPublished</div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-label">@T["AdminDistrictReportAverageNightlyPrice"]</span>
+        </div>
+        <div class="stat-value">
+            @averagePrice.ToString("N2", culture) €
+        </div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-label">@T["AdminDistrictReportTotalRevenue"]</span>
+        </div>
+        <div class="stat-value">
+            @totalRevenue.ToString("N2", culture) €
+        </div>
+    </article>
+
+</section>
+
+<!-- BÖLGE RAPORU -->
+
+<section class="card district-report-card">
+
+    <div class="card-head">
+        <div>
+            <h2>@T["AdminDistrictReportSectionTitle"]</h2>
+            <span class="meta">
+                @T["AdminDistrictReportSectionDescription"]
+            </span>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>@T["AdminDistrictReportDistrict"]</th>
+                    <th>@T["AdminDistrictReportStatus"]</th>
+                    <th>@T["AdminDistrictReportAccommodations"]</th>
+                    <th>@T["AdminDistrictReportPublished"]</th>
+                    <th>@T["AdminDistrictReportAverageNightlyPrice"]</th>
+                    <th>@T["AdminDistrictReportReservations"]</th>
+                    <th>@T["AdminDistrictReportRevenue"]</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>
+                            <strong>@item.DistrictName</strong>
+                        </td>
+
+                        <td>
+                            @if (item.IsActive)
+                            {
+                                <span class="badge b-ok">@T["AdminDistrictReportActive"]</span>
+                            }
+                            else
+                            {
+                                <span class="badge">@T["AdminDistrictReportPassive"]</span>
+                            }
+                        </td>
+
+                        <td>@item.TotalHouseCount</td>
+
+                        <td>@item.PublishedHouseCount</td>
+
+                        <td>
+                            @item.AverageNightlyPrice.ToString("N2", culture) €
+                        </td>
+
+                        <td>@item.TotalReservations</td>
+
+                        <td>
+                            <strong>
+                                @item.TotalRevenue.ToString("N2", culture) €
+                            </strong>
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <th>@T["AdminDistrictReportGrandTotal"]</th>
+                    <th></th>
+                    <th>@totalHouses</th>
+                    <th>@totalPublished</th>
+                    <th>@averagePrice.ToString("N2", culture) €</th>
+                    <th>@Model.Sum(x => x.TotalReservations)</th>
+                    <th>@totalRevenue.ToString("N2", culture) €</th>
+                </tr>
+            </tfoot>
+
+        </table>
+
+    </div>
+
+</section>

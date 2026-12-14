@@ -1,0 +1,669 @@
+﻿@using MYAcademy_AirbnbProject.Models
+@using System.Globalization
+@using MYAcademy_AirbnbProject.Helpers
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@model DistrictListViewModel
+
+@{
+    ViewData["Title"] = T["AdminDistrictListPageTitle"];
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var eur = CultureInfo.GetCultureInfo("de-AT");
+    var tr = CultureInfo.GetCultureInfo("tr-TR");
+    var isTable = Model.View == "table";
+    var hasFilter = !string.IsNullOrWhiteSpace(Model.Q) || !string.IsNullOrWhiteSpace(Model.Status) || Model.Sort != "name";
+
+    var palette = new[] { "#2F4254", "#3E6E8E", "#4F7A7A", "#5B7F67", "#C68A2D", "#A0624B", "#8A5A44", "#6B5B95" };
+    string Color(string? name) => palette[(name ?? "").Sum(c => (int)c) % palette.Length];
+    string Mono(string? name) => string.Concat((name ?? "?").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(w => w[0])).ToUpperInvariant() is { Length: > 0 } m ? m[..Math.Min(2, m.Length)] : "?";
+    string Money(decimal v) => v.ToString("N0", eur) + " €";
+    string Score(double v) => v.ToString("0.0", tr);
+    int Pct(decimal a, decimal b) => b > 0 ? (int)Math.Round(a / b * 100) : 0;
+    string F(double v) => v.ToString("0.##", CultureInfo.InvariantCulture);       // SVG sayıları: her zaman nokta
+    string Enc(string? s) => System.Net.WebUtility.HtmlEncode(s ?? "");
+
+    string ViewUrl(string view) => Url.Action("DistrictList", new { q = Model.Q, status = Model.Status, sort = Model.Sort, view }) ?? "#";
+
+    const string waves = "<svg class='rg-waves' viewBox='0 0 260 90' fill='none' stroke='#fff' stroke-width='3' stroke-linecap='round' aria-hidden='true'><path d='M0 34c18-10 34-10 52 0s34 10 52 0 34-10 52 0 34 10 52 0 34-10 52 0'/><path d='M0 56c18-10 34-10 52 0s34 10 52 0 34-10 52 0 34 10 52 0 34-10 52 0' opacity='.7'/><path d='M0 78c18-10 34-10 52 0s34 10 52 0 34-10 52 0 34 10 52 0 34-10 52 0' opacity='.45'/></svg>";
+    const string star = "<svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z'/></svg>";
+
+    // ---- Şematik harita: enlem/boylam → SVG koordinatı (JS yok) ----
+        // ---- Gerçek Viyana bölge sınırları (JS yok) ----
+    const double mapAspect = 700.0 / 340.0;
+    var polygonOf = new Dictionary<int, DistrictListItemViewModel>();
+    var pinned = new List<DistrictListItemViewModel>();
+    var unplaced = new List<DistrictListItemViewModel>();
+
+    foreach (var it in Model.MapItems)
+    {
+        var num = ViennaMapData.FindNumber(it.District.DistrictName);
+
+        if (num.HasValue && !polygonOf.ContainsKey(num.Value)) polygonOf[num.Value] = it;
+        else if (it.HasCoordinates) pinned.Add(it);   // Bezirk numarası olmayan ama koordinatı girilmiş bölge
+        else unplaced.Add(it);
+    }
+
+    double minX = double.MaxValue, minY = double.MaxValue, maxX = double.MinValue, maxY = double.MinValue;
+
+    foreach (var key in polygonOf.Keys)
+    {
+        var sh = ViennaMapData.Districts[key];
+        minX = Math.Min(minX, sh.MinX); minY = Math.Min(minY, sh.MinY);
+        maxX = Math.Max(maxX, sh.MaxX); maxY = Math.Max(maxY, sh.MaxY);
+    }
+
+    foreach (var pin in pinned)
+    {
+        var (px, py) = ViennaMapData.Project(pin.Latitude!.Value, pin.Longitude!.Value);
+        minX = Math.Min(minX, px - 6); minY = Math.Min(minY, py - 6);
+        maxX = Math.Max(maxX, px + 6); maxY = Math.Max(maxY, py + 6);
+    }
+
+    var hasMap = polygonOf.Count + pinned.Count > 0;
+    double vx = 0, vy = 0, vw = 270, vh = 270 / mapAspect;
+
+    if (hasMap)
+    {
+        var bw = maxX - minX;
+        var bh = maxY - minY;
+        var pad = 0.10 * Math.Max(bw, bh);
+        bw += 2 * pad; bh += 2 * pad;
+
+        vw = Math.Max(Math.Max(bw, bh * mapAspect), 90);
+        vh = vw / mapAspect;
+        vx = (minX + maxX) / 2 - vw / 2;
+        vy = (minY + maxY) / 2 - vh / 2;
+    }
+
+    var fs = vw / 52;   // yazı boyutu, ekranda yaklaşık 12 px
+    var mapMaxRev = polygonOf.Values.Select(v => v.Revenue).DefaultIfEmpty(0).Max();
+    string ShortName(string? n) => System.Text.RegularExpressions.Regex.Replace(n ?? "", @"^\d{1,2}\s*\.\s*", "");
+}
+
+<style>
+    :root{--info-bg:#EAF1F8;--info-tx:#2D5B85}
+    .ic-home{background:var(--info-bg);color:var(--info-tx)}
+    .ic-top{background:var(--success-bg);color:var(--success-tx)}
+    .ic-price{background:var(--accent-soft);color:var(--accent-dark)}
+    .ic-star{background:var(--warning-bg);color:var(--warning-tx)}
+    .stat-value.is-text{font-size:24px;margin-top:14px}
+    .btn-sm{height:34px;padding:0 12px;font-size:13px}
+    .btn.is-disabled{opacity:.45;pointer-events:none}
+
+    /* Analiz paneli: harita + gelir payı */
+    .insights{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;margin-bottom:24px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px 20px;min-width:0}
+    .panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+    .panel-head h2{font-size:15.5px;font-weight:700}
+    .panel-head span{font-size:12.5px;color:var(--muted)}
+    .map{border-radius:var(--radius-s);background:#F7F8FA;border:1px solid var(--line-soft);overflow:hidden}
+    .map svg{display:block;width:100%;height:auto}
+    .map{border-radius:var(--radius-s);background:#EEF2F6;border:1px solid var(--line-soft);overflow:hidden}
+    .map svg{display:block;width:100%;height:auto}
+    .map .m-ctx{fill:#E1E6EB;stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+    .map .m-fill{stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+    .map .m-dist{cursor:pointer}
+    .map .m-dist:hover .m-fill,.map .m-dist:focus-visible .m-fill{stroke:var(--accent);stroke-width:2.5px}
+    .map .m-dist:focus{outline:none}
+    .map text{font-family:var(--font-body);font-weight:700;fill:#1F2933;stroke:#fff;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+    .lg-passive{width:18px;border-radius:3px;background:repeating-linear-gradient(45deg,#E1E6EB 0 3px,#AEB6C0 3px 5px)}
+
+    .map-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+    .map-legend span{display:inline-flex;align-items:center;gap:6px}
+    .map-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+    .map-empty{padding:48px 16px;text-align:center;color:var(--muted);font-size:14px}
+    .shares{display:grid;gap:14px}
+    .share{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:13.5px;align-items:center}
+    .share-name{display:flex;align-items:center;gap:8px;min-width:0}
+    .share-name i{width:9px;height:9px;border-radius:3px;flex:none}
+    .share-name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#374151}
+    .share b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+    .share b small{font-weight:500;color:var(--muted);margin-left:6px}
+    .share .bar{grid-column:1/-1;height:6px;border-radius:999px;background:#EEF0F3;overflow:hidden}
+    .share .bar i{display:block;height:100%;border-radius:inherit}
+    .panel-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:13px;color:var(--muted)}
+    .panel-foot b{color:var(--text);font-weight:600}
+
+    /* Filtre çubuğu */
+    .seg-ctl{display:inline-flex;padding:3px;background:#F1F3F5;border-radius:8px;gap:2px}
+    .seg-ctl a{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:6px;font-size:13.5px;font-weight:500;color:var(--muted)}
+    .seg-ctl a svg{width:16px;height:16px}
+    .seg-ctl a[aria-current="true"]{background:#fff;color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(17,24,39,.08)}
+    .f-field.f-sort .select{width:190px}
+
+    /* Bölge kartları */
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:20px}
+    .region{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;transition:box-shadow .2s,transform .2s,border-color .2s}
+    .region:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:#D7DCE2}
+    .rg-cover{position:relative;height:124px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,var(--rg) 0%,color-mix(in srgb,var(--rg) 72%,#0B1520) 100%);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+    .region.is-inactive .rg-cover{filter:grayscale(.9) brightness(1.05)}
+    .rg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .rg-cover.has-img::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,21,32,.12),rgba(11,21,32,.72));z-index:1}
+    .rg-waves{position:absolute;right:-20px;bottom:-6px;width:260px;height:90px;opacity:.22;pointer-events:none}
+    .rg-mono{position:absolute;right:16px;top:44px;font-family:var(--font-head);font-weight:800;font-size:44px;letter-spacing:-.04em;opacity:.12;line-height:1;pointer-events:none}
+    .rg-top{position:relative;z-index:2;display:flex;align-items:center;gap:6px}
+    .rg-top .badge{background:rgba(255,255,255,.92)}
+    .rg-feat{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:12.5px;font-weight:600;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+    .rg-feat svg{width:13px;height:13px;color:#F5CF8E}
+    .rg-city{margin-left:auto;font-size:12.5px;font-weight:600;opacity:.9}
+    .rg-title{position:relative;z-index:2}
+    .rg-title h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
+    .rg-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:14px;flex:1}
+    .rg-desc{font-size:13.5px;color:#4B5563;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+    .rg-metrics{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-soft);border-radius:var(--radius-s);overflow:hidden}
+    .rg-metric{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 12px;min-width:0}
+    .rg-metric:nth-child(even){border-left:1px solid var(--line-soft)}
+    .rg-metric:nth-child(n+3){border-top:1px solid var(--line-soft)}
+    .rg-metric span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+    .rg-metric b{display:flex;align-items:center;gap:3px;font-family:var(--font-head);font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .rg-metric b small{font-family:var(--font-body);font-weight:600;font-size:11px;color:var(--muted)}
+    .rg-metric b svg{width:13px;height:13px;color:var(--accent)}
+    .rg-metric .na{color:#B4BAC3}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;background:#F4F6F8;font-size:12.5px;color:#4B5563;white-space:nowrap}
+    .chip svg{width:12px;height:12px;color:var(--accent)}
+    .rg-actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line-soft)}
+    .rg-actions form{display:inline}
+
+    /* Tablo */
+    .t-region{display:flex;align-items:center;gap:12px;min-width:220px}
+    .t-swatch{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:#fff;font-family:var(--font-head);font-weight:800;font-size:12.5px;flex:none}
+    .t-actions{display:flex;gap:8px;justify-content:flex-end}
+    .t-actions form{display:inline}
+    .t-rating{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+    .t-rating svg{width:13px;height:13px;color:var(--accent)}
+    .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+    /* Modallar: JS yok, :target ile açılır */
+    .modal:target{display:flex}
+    .modal .modal-back{position:absolute;inset:0}
+    .modal .dialog{position:relative;z-index:1}
+    .d-cover{position:relative;margin:-4px -22px 16px;padding:18px 22px;color:#fff;background:linear-gradient(135deg,var(--rg),color-mix(in srgb,var(--rg) 72%,#0B1520));overflow:hidden}
+    .d-cover h3{font-size:22px;font-weight:800;letter-spacing:-.02em}
+    .d-cover p{font-size:13.5px;opacity:.85;margin-top:2px}
+    .d-cover .badges{display:flex;gap:6px;margin-bottom:10px}
+    .d-cover .badge{background:rgba(255,255,255,.92)}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+    .kpi{border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 12px;min-width:0}
+    .kpi span{display:block;font-size:12px;color:var(--muted)}
+    .kpi b{font-family:var(--font-head);font-size:16.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .d-desc{font-size:14.5px;line-height:1.6;color:#374151}
+
+    @@media (max-width:1280px){ .insights{grid-template-columns:1fr} }
+    @@media (max-width:760px){
+      .region-grid{grid-template-columns:1fr;padding:14px}
+      .seg-ctl{display:none}
+      .panel{padding:16px}
+      .kpis{grid-template-columns:1fr 1fr}
+      .f-field.f-sort .select{width:100%}
+      .f-field.f-sort,.f-field.f-search{flex:1 1 100%;max-width:none}
+      .modal{align-items:flex-end;padding:12px}
+    }
+</style>
+
+<section class="page-head">
+    <div>
+        <h1>@T["AdminDistrictListHeading"]</h1>
+        <p>@T["AdminDistrictListDescription"]</p>
+    </div>
+
+    <div class="page-actions">
+        <a asp-action="DistrictReport" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 4 7-7M15 9h5v5"/></svg>
+            @T["AdminDistrictListPerformanceReport"]
+        </a>
+        <a asp-action="CreateDistrict" class="btn btn-accent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            @T["AdminDistrictListCreate"]
+        </a>
+    </div>
+</section>
+
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="card" style="padding:14px;margin-bottom:18px;color:var(--success)">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<!-- ÖZET KARTLARI -->
+<section class="stats" aria-label="@T["AdminDistrictListSummary"]">
+        <article class="stat">
+            <div class="stat-top"><span class="stat-icon ic-total"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.8-6.5-11A6.5 6.5 0 0112 3.5 6.5 6.5 0 0118.5 10c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="stat-label">@T["AdminDistrictListTotalDistricts"]</span></div>
+            <div class="stat-value">@Model.TotalCount</div>
+            <p class="stat-note"><b>@Model.ActiveCount</b> @T["AdminDistrictListActive"] · <b>@Model.PassiveCount</b> @T["AdminDistrictListPassive"]</p>
+        </article>
+        <article class="stat">
+            <div class="stat-top"><span class="stat-icon ic-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></svg></span><span class="stat-label">@T["AdminDistrictListPublishedAccommodations"]</span></div>
+            <div class="stat-value">@Model.TotalPublishedHouses</div>
+            <p class="stat-note"><b>@Model.TotalFeaturedHouses</b> @T["AdminDistrictListFeatured"] · @T["AdminDistrictListTotal"] @Model.TotalHouses</p>
+        </article>
+        <article class="stat">
+            <div class="stat-top"><span class="stat-icon ic-price"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12.5" rx="2"/><circle cx="12" cy="12.2" r="2.6"/></svg></span><span class="stat-label">@T["AdminDistrictListTotalRevenue"]</span></div>
+            <div class="stat-value">@Model.TotalRevenue.ToString("N0", eur)<small>€</small></div>
+            <p class="stat-note"><b>@Model.TotalReservations</b> @T["AdminDistrictListReservations"] · @T["AdminDistrictListExcludingCancellations"]</p>
+        </article>
+        <article class="stat">
+            <div class="stat-top"><span class="stat-icon ic-star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5z"/></svg></span><span class="stat-label">@T["AdminDistrictListAverageRating"]</span></div>
+            <div class="stat-value">@(Model.TotalReviews > 0 ? Score(Model.OverallRating) : "—")</div>
+            <p class="stat-note"><b>@Model.TotalReviews</b> @T["AdminDistrictListApprovedReviews"]</p>
+        </article>
+        <article class="stat">
+            <div class="stat-top"><span class="stat-icon ic-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 4 7-7M15 9h5v5"/></svg></span><span class="stat-label">@T["AdminDistrictListTopEarningDistrict"]</span></div>
+            <div class="stat-value is-text">@(Model.TopDistrictName ?? "—")</div>
+            <p class="stat-note">
+                @if (Model.TopDistrictName != null)
+                {
+                    <b>@Money(Model.TopDistrictRevenue)</b> <text>· @T["AdminDistrictListRevenueShare"] %@Pct(Model.TopDistrictRevenue, Model.TotalRevenue)</text>
+                }
+                else
+                {
+                    <text>@T["AdminDistrictListNoPaidReservationsYet"]</text>
+                }
+            </p>
+        </article>
+</section>
+
+<!-- HARİTA + GELİR PAYI -->
+<section class="insights" aria-label="@T["AdminDistrictListAnalysis"]">
+    <article class="panel">
+        <div class="panel-head"><h2>@T["AdminDistrictListDistrictMap"]</h2><span>@T["AdminDistrictListMapClickHint"]</span></div>
+
+        @if (!hasMap)
+        {
+            <div class="map"><div class="map-empty">@T["AdminDistrictListNoDistrictsToDisplay"]</div></div>
+        }
+        else
+        {
+            <div class="map">
+                <svg viewBox="@F(vx) @F(vy) @F(vw) @F(vh)" role="group" aria-label="@T["AdminDistrictListViennaDistrictMap"]">
+                    <defs>
+                        <pattern id="mPassive" width="@F(fs * 0.9)" height="@F(fs * 0.9)" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                            <rect width="@F(fs * 0.9)" height="@F(fs * 0.9)" fill="#E1E6EB" />
+                            <line x1="0" y1="0" x2="0" y2="@F(fs * 0.9)" stroke="#AEB6C0" stroke-width="@F(fs * 0.4)" />
+                        </pattern>
+                    </defs>
+
+                    @* Sistemde tanımlı olmayan bölgeler: yalnızca bağlam *@
+                    @foreach (var ctx in ViennaMapData.Districts.Values.Where(v => !polygonOf.ContainsKey(v.Number)))
+                    {
+                        <path class="m-ctx" d="@ctx.Path" fill-rule="evenodd"><title>@ctx.Number. @ctx.Name</title></path>
+                    }
+
+                    @* Sistemdeki bölgeler *@
+                    @foreach (var kv in polygonOf.OrderBy(k => k.Key))
+                    {
+                        var shape = ViennaMapData.Districts[kv.Key];
+                        var item = kv.Value;
+                        var d = item.District;
+
+                        var wide = shape.MaxX - shape.MinX >= 28;
+                        var label = wide ? ShortName(d.DistrictName) : shape.Number.ToString();
+
+                        var fill = d.IsActive ? "#2F4254" : "url(#mPassive)";
+                        var opacity = d.IsActive
+                            ? F(0.32 + 0.68 * (mapMaxRev > 0 ? (double)(item.Revenue / mapMaxRev) : 0))
+                            : "1";
+
+                        var tip = $"{d.DistrictName}: {item.HouseCount} {T["AdminDistrictListAccommodations"]} · {item.ReservationCount} {T["AdminDistrictListReservations"]} · {Money(item.Revenue)}"
+                                  + (item.ReviewCount > 0 ? $" · ★ {Score(item.AverageRating)}" : "")
+                                  + (d.IsActive ? "" : $" · {T["AdminDistrictListPassive"]}");
+
+                        <a href="#detail-@d.DistrictId" class="m-dist" aria-label="@tip">
+                            @Html.Raw($"<title>{Enc(tip)}</title>")
+                            <path class="m-fill" d="@shape.Path" fill="@fill" fill-opacity="@opacity" fill-rule="evenodd" />
+                            @Html.Raw($"<text x='{F(shape.LabelX)}' y='{F(shape.LabelY + fs * 0.35)}' text-anchor='middle' font-size='{F(fs)}' style='stroke-width:{F(fs * 0.35)}px'>{Enc(label)}</text>")
+                        </a>
+                    }
+
+                    @* Bezirk numarası olmayan, koordinatı girilmiş bölgeler: nokta olarak *@
+                    @foreach (var item in pinned)
+                    {
+                        var d = item.District;
+                        var (px, py) = ViennaMapData.Project(item.Latitude!.Value, item.Longitude!.Value);
+
+                        <a href="#detail-@d.DistrictId" class="m-dist" aria-label="@d.DistrictName">
+                            @Html.Raw($"<title>{Enc(d.DistrictName)}</title>")
+                            <circle class="m-fill" cx="@F(px)" cy="@F(py)" r="@F(fs * 0.9)" fill="@(d.IsActive ? "#C68A2D" : "#AEB6C0")" />
+                            @Html.Raw($"<text x='{F(px + fs * 1.3)}' y='{F(py + fs * 0.35)}' text-anchor='start' font-size='{F(fs)}' style='stroke-width:{F(fs * 0.35)}px'>{Enc(ShortName(d.DistrictName))}</text>")
+                        </a>
+                    }
+                </svg>
+            </div>
+
+            <div class="map-legend">
+                <span><i style="width:28px;border-radius:3px;background:linear-gradient(90deg,rgba(47,66,84,.32),#2F4254)"></i>@T["AdminDistrictListRevenueLowToHigh"]</span>
+                <span><i class="lg-passive"></i>@T["AdminDistrictListPassiveDistrict"]</span>
+                <span><i style="background:#E1E6EB"></i>@T["AdminDistrictListUndefinedDistrict"]</span>
+                <span>@T["AdminDistrictListViennaBezirkNumbers"]</span>
+            </div>
+
+            <p class="panel-foot">
+                @T["AdminDistrictListBoundaries"]: Statistik Austria / Flooh Perlot,
+                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="text-decoration:underline">CC BY 4.0</a>
+                @if (unplaced.Any())
+                {
+                    <br /><text>@T["AdminDistrictListUnmappedDistricts"]: <b>@string.Join(", ", unplaced.Select(u => u.District.DistrictName))</b> (@T["AdminDistrictListUnmappedDistrictsReason"])</text>
+                }
+            </p>
+        }
+    </article>
+
+    <article class="panel">
+        <div class="panel-head"><h2>@T["AdminDistrictListRevenueShare"]</h2><span>@T["AdminDistrictListPaidReservations"]</span></div>
+
+        @if (!Model.TopRevenue.Any())
+        {
+            <div class="map-empty">@T["AdminDistrictListNoPaidReservationsYet"]</div>
+        }
+        else
+        {
+            var maxRev = Model.TopRevenue.Max(x => x.Revenue);
+            var top3 = Model.TopRevenue.Take(3).Sum(x => x.Revenue);
+
+            <div class="shares">
+                @foreach (var s in Model.TopRevenue)
+                {
+                    <div class="share">
+                        <span class="share-name"><i style="background:@Color(s.District.DistrictName)"></i><span>@s.District.DistrictName</span></span>
+                        <b>@Money(s.Revenue)<small>%@Pct(s.Revenue, Model.TotalRevenue)</small></b>
+                        <span class="bar"><i style="width:@((int)Math.Round(s.Revenue / maxRev * 100))%;background:@Color(s.District.DistrictName)"></i></span>
+                    </div>
+                }
+            </div>
+            <p class="panel-foot">@T["AdminDistrictListTotal"] <b>@Money(Model.TotalRevenue)</b> · @T["AdminDistrictListTopThreeDistrictsRevenueShare"] <b>%@Pct(top3, Model.TotalRevenue)</b></p>
+        }
+    </article>
+</section>
+
+<!-- BÖLGE LİSTESİ -->
+<section class="card" aria-labelledby="listTitle">
+    <div class="card-head">
+        <h2 id="listTitle">@T["AdminDistrictListAllDistricts"] <span class="count-chip">@Model.Items.Count</span></h2>
+        <div class="seg-ctl" role="group" aria-label="@T["AdminDistrictListView"]">
+            <a href="@ViewUrl("grid")" aria-current="@(isTable ? "false" : "true")">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>@T["AdminDistrictListCardView"]</a>
+            <a href="@ViewUrl("table")" aria-current="@(isTable ? "true" : "false")">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>@T["AdminDistrictListTableView"]</a>
+        </div>
+    </div>
+
+    <form class="filters" method="get" asp-action="DistrictList" role="search">
+        <input type="hidden" name="view" value="@Model.View" />
+
+        <div class="f-field f-search">
+            <label for="fSearch">@T["AdminDistrictListSearch"]</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+            <input type="search" class="input" id="fSearch" name="q" value="@Model.Q" placeholder="@T["AdminDistrictListSearchPlaceholder"]" autocomplete="off">
+        </div>
+
+        <div class="f-field">
+            <label for="fStatus">@T["AdminDistrictListStatus"]</label>
+            <select class="select" id="fStatus" name="status" onchange="this.form.submit()">
+                <option value="">@T["AdminDistrictListAll"]</option>
+                <option value="active" selected="@(Model.Status == "active")">@T["AdminDistrictListActive"]</option>
+                <option value="passive" selected="@(Model.Status == "passive")">@T["AdminDistrictListPassive"]</option>
+            </select>
+        </div>
+
+        <div class="f-field f-sort">
+            <label for="fSort">@T["AdminDistrictListSort"]</label>
+            <select class="select" id="fSort" name="sort" onchange="this.form.submit()">
+                <option value="name" selected="@(Model.Sort == "name")">@T["AdminDistrictListSortName"]</option>
+                <option value="revenue" selected="@(Model.Sort == "revenue")">@T["AdminDistrictListSortRevenue"]</option>
+                <option value="rating" selected="@(Model.Sort == "rating")">@T["AdminDistrictListSortRating"]</option>
+                <option value="houses" selected="@(Model.Sort == "houses")">@T["AdminDistrictListSortAccommodations"]</option>
+                <option value="reservations" selected="@(Model.Sort == "reservations")">@T["AdminDistrictListSortReservations"]</option>
+            </select>
+        </div>
+
+        <div class="f-actions">
+            <button type="submit" class="btn btn-dark">@T["AdminDistrictListFilter"]</button>
+            @if (hasFilter)
+            {
+                <a asp-action="DistrictList" asp-route-view="@Model.View" class="btn btn-ghost">@T["AdminDistrictListClear"]</a>
+            }
+        </div>
+    </form>
+
+    @if (!Model.Items.Any())
+    {
+        <div class="empty">
+            <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11h5"/></svg></div>
+            <h3>@(hasFilter ? T["AdminDistrictListNoDistrictFound"] : T["AdminDistrictListNoDistrictAddedYet"])</h3>
+            <p>@(hasFilter ? T["AdminDistrictListChangeSearchCriteria"] : T["AdminDistrictListAddFirstDistrict"])</p>
+            @if (hasFilter)
+            {
+                <a asp-action="DistrictList" class="btn btn-dark">@T["AdminDistrictListClearFilters"]</a>
+            }
+            else
+            {
+                <a asp-action="CreateDistrict" class="btn btn-accent">+ @T["AdminDistrictListCreate"]</a>
+            }
+        </div>
+    }
+    else if (!isTable)
+    {
+        <div class="region-grid">
+            @foreach (var item in Model.Items)
+            {
+                var d = item.District;
+                var hasImg = !string.IsNullOrWhiteSpace(d.ImageUrl);
+
+                <article class="region @(d.IsActive ? "" : "is-inactive")">
+                    <div class="rg-cover @(hasImg ? "has-img" : "")" style="--rg:@Color(d.DistrictName)">
+                        @if (hasImg)
+                        {
+                            <img class="rg-img" src="@d.ImageUrl" alt="" loading="lazy" />
+                        }
+                        else
+                        {
+                            @Html.Raw(waves)
+                            <span class="rg-mono" aria-hidden="true">@Mono(d.DistrictName)</span>
+                        }
+                        <div class="rg-top">
+                            <span class="badge @(d.IsActive ? "b-ok" : "b-done")">@(d.IsActive ? T["AdminDistrictListActive"] : T["AdminDistrictListPassive"])</span>
+                            @if (item.FeaturedHouseCount > 0)
+                            {
+                                <span class="rg-feat">@Html.Raw(star)@item.FeaturedHouseCount @T["AdminDistrictListFeatured"]</span>
+                            }
+                            <span class="rg-city">@item.CityName</span>
+                        </div>
+                        <div class="rg-title"><h3>@d.DistrictName</h3></div>
+                    </div>
+
+                    <div class="rg-body">
+                        <p class="rg-desc">@(string.IsNullOrWhiteSpace(d.Description) ? T["AdminDistrictListNoDescription"] : d.Description)</p>
+
+                        <div class="rg-metrics">
+                            <div class="rg-metric"><span>@T["AdminDistrictListAccommodations"]</span><b>@item.PublishedHouseCount<small>/ @item.HouseCount</small></b></div>
+                            <div class="rg-metric"><span>@T["AdminDistrictListReservations"]</span><b>@item.ReservationCount</b></div>
+                            <div class="rg-metric"><span>@T["AdminDistrictListRevenue"]</span><b>@(item.Revenue > 0 ? Money(item.Revenue) : "—")</b></div>
+                            <div class="rg-metric"><span>@T["AdminDistrictListRating"]</span><b>@if (item.ReviewCount > 0) { @Html.Raw(star)@Score(item.AverageRating)<small>(@item.ReviewCount)</small> } else { <span class="na">—</span> }</b></div>
+                        </div>
+
+                        @if (item.AverageNightlyPrice > 0)
+                        {
+                            <div class="tags"><span class="chip">@T["AdminDistrictListAverageNightlyPrice"] <b style="font-weight:600;color:var(--text)">@Money(item.AverageNightlyPrice)</b></span></div>
+                        }
+
+                        <div class="rg-actions">
+                            <a href="#detail-@d.DistrictId" class="btn btn-ghost btn-sm">@T["AdminDistrictListDetails"]</a>
+                            <a asp-action="UpdateDistrict" asp-route-id="@d.DistrictId" class="btn btn-ghost btn-sm">@T["AdminDistrictListEdit"]</a>
+                            <form asp-action="ToggleDistrictStatus" method="post">
+                                <input type="hidden" name="id" value="@d.DistrictId" />
+                                <button type="submit" class="btn btn-ghost btn-sm">@(d.IsActive ? T["AdminDistrictListDeactivate"] : T["AdminDistrictListPublish"])</button>
+                            </form>
+                            @if (item.HouseCount == 0)
+                            {
+                                <a href="#delete-@d.DistrictId" class="btn btn-danger btn-sm" style="margin-left:auto">@T["AdminDistrictListDelete"]</a>
+                            }
+                            else
+                            {
+                                <span class="btn btn-ghost btn-sm is-disabled" style="margin-left:auto" title="@T["AdminDistrictListCannotDeleteDistrictWithAccommodations", item.HouseCount]">@T["AdminDistrictListDelete"]</span>
+                            }
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="table" style="min-width:1000px">
+                <thead>
+                    <tr>
+                        <th scope="col">@T["AdminDistrictListDistrict"]</th>
+                        <th scope="col">@T["AdminDistrictListCity"]</th>
+                        <th scope="col">@T["AdminDistrictListStatus"]</th>
+                        <th scope="col" class="t-center">@T["AdminDistrictListAccommodations"]</th>
+                        <th scope="col" class="t-center">@T["AdminDistrictListReservations"]</th>
+                        <th scope="col" class="t-right">@T["AdminDistrictListRevenue"]</th>
+                        <th scope="col">@T["AdminDistrictListRating"]</th>
+                        <th scope="col" class="t-right">@T["AdminDistrictListActions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        var d = item.District;
+                        <tr>
+                            <td>
+                                <div class="t-region">
+                                    <span class="t-swatch" style="background:@Color(d.DistrictName)@(d.IsActive ? "" : ";filter:grayscale(.9)")">@Mono(d.DistrictName)</span>
+                                    <div class="two-line">
+                                        <b>@d.DistrictName</b>
+                                        <small style="max-width:260px;overflow:hidden;text-overflow:ellipsis">@d.Description</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>@item.CityName</td>
+                            <td><span class="badge @(d.IsActive ? "b-ok" : "b-done")">@(d.IsActive ? T["AdminDistrictListActive"] : T["AdminDistrictListPassive"])</span></td>
+                            <td class="t-center num">@item.PublishedHouseCount / @item.HouseCount@(item.FeaturedHouseCount > 0 ? $" · ★{item.FeaturedHouseCount}" : "")</td>
+                            <td class="t-center num">@item.ReservationCount</td>
+                            <td class="t-right num"><b>@(item.Revenue > 0 ? Money(item.Revenue) : "—")</b></td>
+                            <td>
+                                @if (item.ReviewCount > 0)
+                                {
+                                    <span class="t-rating">@Html.Raw(star)@Score(item.AverageRating)<small style="color:var(--muted);font-weight:500">&nbsp;(@item.ReviewCount)</small></span>
+                                }
+                                else
+                                {
+                                    <span style="color:#9CA3AF">—</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="t-actions">
+                                    <a href="#detail-@d.DistrictId" class="btn btn-ghost btn-sm">@T["AdminDistrictListDetails"]</a>
+                                    <a asp-action="UpdateDistrict" asp-route-id="@d.DistrictId" class="btn btn-ghost btn-sm">@T["AdminDistrictListEdit"]</a>
+                                    <form asp-action="ToggleDistrictStatus" method="post">
+                                        <input type="hidden" name="id" value="@d.DistrictId" />
+                                        <button type="submit" class="btn btn-ghost btn-sm">@(d.IsActive ? T["AdminDistrictListDeactivate"] : T["AdminDistrictListPublish"])</button>
+                                    </form>
+                                    @if (item.HouseCount == 0)
+                                    {
+                                        <a href="#delete-@d.DistrictId" class="btn btn-danger btn-sm">@T["AdminDistrictListDelete"]</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="btn btn-ghost btn-sm is-disabled" title="@T["AdminDistrictListCannotDeleteDistrictWithAccommodationsShort"]">@T["AdminDistrictListDelete"]</span>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+
+<!-- DETAY VE SİLME MODALLARI (CSS :target, JS gerektirmez) -->
+@foreach (var item in Model.Items)
+{
+    var d = item.District;
+
+    <div class="modal" id="detail-@d.DistrictId">
+        <a href="#_" class="modal-back" aria-label="@T["AdminDistrictListClose"]"></a>
+        <div class="dialog is-wide" role="dialog" aria-modal="true" aria-label="@T["AdminDistrictListDistrictDetailsFor", d.DistrictName]">
+            <div class="dialog-head">
+                <div><h2>@T["AdminDistrictListDistrictDetails"]</h2><p>@item.CityName</p></div>
+                <a href="#_" class="dialog-close" aria-label="@T["AdminDistrictListClose"]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+            </div>
+            <div class="dialog-body">
+                <div class="d-cover" style="--rg:@Color(d.DistrictName)">
+                    <div class="badges">
+                        <span class="badge @(d.IsActive ? "b-ok" : "b-done")">@(d.IsActive ? T["AdminDistrictListActive"] : T["AdminDistrictListPassive"])</span>
+                        @if (item.FeaturedHouseCount > 0)
+                        {
+                            <span class="rg-feat">@Html.Raw(star)@item.FeaturedHouseCount @T["AdminDistrictListFeatured"]</span>
+                        }
+                    </div>
+                    <h3>@d.DistrictName</h3>
+                    <p>@item.CityName</p>
+                </div>
+
+                <div class="kpis">
+                    <div class="kpi"><span>@T["AdminDistrictListAccommodations"]</span><b>@item.PublishedHouseCount / @item.HouseCount</b></div>
+                    <div class="kpi"><span>@T["AdminDistrictListReservations"]</span><b>@item.ReservationCount</b></div>
+                    <div class="kpi"><span>@T["AdminDistrictListRevenue"]</span><b>@Money(item.Revenue)</b></div>
+                    <div class="kpi"><span>@T["AdminDistrictListRating"]</span><b>@(item.ReviewCount > 0 ? $"{Score(item.AverageRating)} ({item.ReviewCount})" : "—")</b></div>
+                </div>
+
+                <p class="d-desc">@(string.IsNullOrWhiteSpace(d.Description) ? T["AdminDistrictListNoDescription"] : d.Description)</p>
+
+                <dl class="dl">
+                    <div><dt>@T["AdminDistrictListAverageNightlyPrice"]</dt><dd>@(item.AverageNightlyPrice > 0 ? Money(item.AverageNightlyPrice) : "—")</dd></div>
+                    <div><dt>@T["AdminDistrictListCreatedDate"]</dt><dd>@d.CreatedDate.ToLocalTime().ToString("d MMMM yyyy", tr)</dd></div>
+                    <div>
+                        <dt>@T["AdminDistrictListLocation"]</dt>
+                        <dd>
+                            @if (item.HasCoordinates)
+                            {
+                                @F(item.Latitude!.Value)<text>, </text>@F(item.Longitude!.Value)
+                                @if (item.CoordinatesAreEstimated) { <text> (@T["AdminDistrictListApproximate"])</text> }
+                            }
+                            else
+                            {
+                                <text>@T["AdminDistrictListNotEntered"]</text>
+                            }
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+            <div class="dialog-foot">
+                <a href="#_" class="btn btn-ghost">@T["AdminDistrictListClose"]</a>
+                <a asp-action="UpdateDistrict" asp-route-id="@d.DistrictId" class="btn btn-dark">@T["AdminDistrictListEdit"]</a>
+            </div>
+        </div>
+    </div>
+
+    @if (item.HouseCount == 0)
+    {
+        <div class="modal" id="delete-@d.DistrictId">
+            <a href="#_" class="modal-back" aria-label="@T["AdminDistrictListClose"]"></a>
+            <div class="dialog" role="alertdialog" aria-modal="true" aria-label="@T["AdminDistrictListDeleteDistrict"]">
+                <div class="dialog-head">
+                    <div><h2>@T["AdminDistrictListDeleteDistrict"]</h2></div>
+                    <a href="#_" class="dialog-close" aria-label="@T["AdminDistrictListClose"]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+                </div>
+                <div class="dialog-body">
+                    <div class="summary-line"><b>@d.DistrictName</b><span>@item.CityName</span></div>
+                    <div class="warn-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L2.5 20h19L12 3.5zM12 10v4.5M12 17.5h.01"/></svg>
+                        <span>@T["AdminDistrictListDeleteWarning"]</span>
+                    </div>
+                </div>
+                <form asp-action="DeleteDistrict" method="post" class="dialog-foot">
+                    <input type="hidden" name="id" value="@d.DistrictId" />
+                    <a href="#_" class="btn btn-ghost">@T["AdminDistrictListCancel"]</a>
+                    <button type="submit" class="btn btn-danger">@T["AdminDistrictListDeleteDistrictButton"]</button>
+                </form>
+            </div>
+        </div>
+    }
+}

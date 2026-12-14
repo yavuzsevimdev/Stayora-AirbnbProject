@@ -1,0 +1,2364 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+		Microsoft ResX Schema
+
+		Version 1.3
+
+		The primary goals of this format is to allow a simple XML format 
+		that is mostly human readable. The generation and parsing of the 
+		various data types are done through the TypeConverter classes 
+		associated with the data types.
+
+		Example:
+
+		... ado.net/XML headers & schema ...
+		<resheader name="resmimetype">text/microsoft-resx</resheader>
+		<resheader name="version">1.3</resheader>
+		<resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+		<resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+		<data name="Name1">this is my long string</data>
+		<data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+		<data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+			[base64 mime encoded serialized .NET Framework object]
+		</data>
+		<data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+			[base64 mime encoded string representing a byte array form of the .NET Framework object]
+		</data>
+
+		There are any number of "resheader" rows that contain simple 
+		name/value pairs.
+
+		Each data row contains a name, and value. The row also contains a 
+		type or mimetype. Type corresponds to a .NET class that support 
+		text/value conversion through the TypeConverter architecture. 
+		Classes that don't support this are serialized and stored with the 
+		mimetype set.
+
+		The mimetype is used for serialized objects, and tells the 
+		ResXResourceReader how to depersist the object. This is currently not 
+		extensible. For a given mimetype the value must be set accordingly:
+
+		Note - application/x-microsoft.net.object.binary.base64 is the format 
+		that the ResXResourceWriter will generate, however the reader can 
+		read any of the formats listed below.
+
+		mimetype: application/x-microsoft.net.object.binary.base64
+		value   : The object must be serialized with 
+			: System.Serialization.Formatters.Binary.BinaryFormatter
+			: and then encoded with base64 encoding.
+
+		mimetype: application/x-microsoft.net.object.soap.base64
+		value   : The object must be serialized with 
+			: System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+			: and then encoded with base64 encoding.
+
+		mimetype: application/x-microsoft.net.object.bytearray.base64
+		value   : The object must be serialized into a byte array 
+			: using a System.ComponentModel.TypeConverter
+			: and then encoded with base64 encoding.
+	-->
+	
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>1.3</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+	</resheader>
+
+	<data name="MainNavigation" xml:space="preserve"><value>Hauptnavigation</value></data>
+	<data name="HomePageAriaLabel" xml:space="preserve"><value>Stayora Startseite</value></data>
+	<data name="Stays" xml:space="preserve"><value>Unterkünfte</value></data>
+	<data name="PopularRoutes" xml:space="preserve"><value>Beliebte Reiseziele</value></data>
+	<data name="AboutUs" xml:space="preserve"><value>Über uns</value></data>
+	<data name="ListYourHome" xml:space="preserve"><value>Unterkunft anbieten</value></data>
+	<data name="HostListingUnavailable" xml:space="preserve"><value>Die Gastgeber-Anmeldeseite ist noch nicht verfügbar.</value></data>
+	<data name="ShowFavoritesOnly" xml:space="preserve"><value>Nur Favoriten anzeigen</value></data>
+	<data name="AccountUnavailable" xml:space="preserve"><value>Kontofunktionen sind in dieser Version noch nicht verfügbar.</value></data>
+	<data name="LanguageSelection" xml:space="preserve"><value>Sprachauswahl</value></data>
+	<data name="OpenMenu" xml:space="preserve"><value>Menü öffnen</value></data>
+	<data name="PageLocation" xml:space="preserve"><value>Seitenposition</value></data>
+	<data name="AdminPanel" xml:space="preserve"><value>Verwaltungsbereich</value></data>
+	<data name="Reservations" xml:space="preserve"><value>Reservierungsliste</value></data>
+	<data name="SearchReservations" xml:space="preserve"><value>Reservierungen suchen</value></data>
+	<data name="QuickSearch" xml:space="preserve"><value>Schnellsuche...</value></data>
+	<data name="PendingReservationsNotification" xml:space="preserve"><value>{0} ausstehende Reservierungen</value></data>
+	<data name="Administrator" xml:space="preserve"><value>Administrator</value></data>
+	<data name="SystemAdministrator" xml:space="preserve"><value>Systemadministrator</value></data>
+	<data name="CollapseMenu" xml:space="preserve"><value>Menü einklappen</value></data>
+	<data name="Dashboard" xml:space="preserve"><value>Übersicht</value></data>
+	<data name="Categories" xml:space="preserve"><value>Kategorien</value></data>
+	<data name="HeroImageAlt" xml:space="preserve"><value>Eine moderne Villa mit Pool bei Sonnenuntergang</value></data>
+	<data name="HeroKicker" xml:space="preserve"><value>Ausgewählte Unterkünfte in ganz Wien</value></data>
+	<data name="HeroTitleStart" xml:space="preserve"><value>Ihre nächste Geschichte beginnt</value></data>
+	<data name="HeroTitleEmphasis" xml:space="preserve"><value>hier</value></data>
+	<data name="HeroDescription" xml:space="preserve"><value>Entdecken Sie besondere Unterkünfte für sich – vom Herzen der Stadt bis zur Ruhe der Natur.</value></data>
+	<data name="WhereTo" xml:space="preserve"><value>Wohin?</value></data>
+	<data name="AllVienna" xml:space="preserve"><value>Ganz Wien</value></data>
+	<data name="CheckInDate" xml:space="preserve"><value>Anreisedatum</value></data>
+	<data name="CheckOutDate" xml:space="preserve"><value>Abreisedatum</value></data>
+	<data name="GuestCountDialog" xml:space="preserve"><value>Anzahl der Gäste</value></data>
+	<data name="OneGuest" xml:space="preserve"><value>1 Gast</value></data>
+	<data name="GuestsCountFormat" xml:space="preserve"><value>{0} Gäste</value></data>
+	<data name="Age13AndAbove" xml:space="preserve"><value>Ab 13 Jahren</value></data>
+	<data name="Age2To12" xml:space="preserve"><value>2–12 Jahre</value></data>
+	<data name="DecreaseAdults" xml:space="preserve"><value>Anzahl der Erwachsenen reduzieren</value></data>
+	<data name="IncreaseAdults" xml:space="preserve"><value>Anzahl der Erwachsenen erhöhen</value></data>
+	<data name="DecreaseChildren" xml:space="preserve"><value>Anzahl der Kinder reduzieren</value></data>
+	<data name="IncreaseChildren" xml:space="preserve"><value>Anzahl der Kinder erhöhen</value></data>
+	<data name="SearchStays" xml:space="preserve"><value>Unterkünfte suchen</value></data>
+
+	<data name="Guests" xml:space="preserve"><value>Gäste</value></data>
+	<data name="Adults" xml:space="preserve"><value>Erwachsene</value></data>
+	<data name="Children" xml:space="preserve"><value>Kinder</value></data>
+	<data name="GuestAdultSingularFormat" xml:space="preserve"><value>{0} Erwachsener</value></data>
+	<data name="GuestAdultPluralFormat" xml:space="preserve"><value>{0} Erwachsene</value></data>
+	<data name="GuestChildSingularFormat" xml:space="preserve"><value>{0} Kind</value></data>
+	<data name="GuestChildPluralFormat" xml:space="preserve"><value>{0} Kinder</value></data>
+	<data name="AddGuests" xml:space="preserve"><value>Gäste hinzufügen</value></data>
+
+	<data name="SearchDatesRequired" xml:space="preserve"><value>Für die Verfügbarkeitsprüfung müssen Sie Anreise- und Abreisedatum auswählen.</value></data>
+	<data name="SearchCheckInPast" xml:space="preserve"><value>Das Anreisedatum darf nicht vor heute liegen.</value></data>
+	<data name="SearchCheckOutInvalid" xml:space="preserve"><value>Das Abreisedatum muss nach dem Anreisedatum liegen.</value></data>
+	<data name="SearchMaxNights" xml:space="preserve"><value>Sie können maximal 90 Nächte auf einmal suchen.</value></data>
+
+	<data name="DestinationSectionTitle" xml:space="preserve"><value>Wohin möchten Sie reisen?</value></data>
+	<data name="DestinationSectionDescription" xml:space="preserve"><value>Entdecken Sie einzigartige Reiseziele.</value></data>
+	<data name="DiscoverArea" xml:space="preserve"><value>Entdecken Sie das Viertel</value></data>
+	<data name="ExploreDistrict" xml:space="preserve"><value>Entdecken Sie den Bezirk {0}</value></data>
+	<data name="NoActiveViennaDistricts" xml:space="preserve"><value>Derzeit gibt es keine aktiven Wiener Bezirke anzuzeigen.</value></data>
+
+
+	<data name="FeaturedEyebrow" xml:space="preserve"><value>Ausgewählte Unterkünfte</value></data>
+	<data name="FeaturedHeadline" xml:space="preserve"><value>Unsere Empfehlungen für Sie</value></data>
+	<data name="FeaturedDescription" xml:space="preserve"><value>Sorgfältig ausgewählte Unterkünfte für unvergessliche Erlebnisse.</value></data>
+	<data name="StayCategoriesAria" xml:space="preserve"><value>Unterkunftskategorien</value></data>
+	<data name="AllStays" xml:space="preserve"><value>Alle Unterkünfte</value></data>
+	<data name="SortLabel" xml:space="preserve"><value>Sortieren</value></data>
+	<data name="SortRecommended" xml:space="preserve"><value>Empfohlen</value></data>
+	<data name="SortPriceAscending" xml:space="preserve"><value>Preis: aufsteigend</value></data>
+	<data name="SortPriceDescending" xml:space="preserve"><value>Preis: absteigend</value></data>
+	<data name="SortHighestRating" xml:space="preserve"><value>Höchste Bewertung</value></data>
+	<data name="StayCountFormat" xml:space="preserve"><value>{0} Unterkünfte</value></data>
+	<data name="ImageLoadFailed" xml:space="preserve"><value>Bild konnte nicht geladen werden</value></data>
+	<data name="ImageUnavailable" xml:space="preserve"><value>Kein Bild verfügbar</value></data>
+	<data name="FeaturedBadge" xml:space="preserve"><value>Empfohlen</value></data>
+	<data name="AddToFavorites" xml:space="preserve"><value>Zu Favoriten hinzufügen</value></data>
+	<data name="PreviousPhoto" xml:space="preserve"><value>Vorheriges Foto</value></data>
+	<data name="NextPhoto" xml:space="preserve"><value>Nächstes Foto</value></data>
+	<data name="GuestCapacityFormat" xml:space="preserve"><value>{0} Gäste</value></data>
+	<data name="BedroomCountFormat" xml:space="preserve"><value>{0} Schlafzimmer</value></data>
+	<data name="NightUnit" xml:space="preserve"><value>Nacht</value></data>
+	<data name="NoMatchingStays" xml:space="preserve"><value>Keine passende Unterkunft gefunden</value></data>
+	<data name="TryDifferentCategoryOrGuests" xml:space="preserve"><value>Versuchen Sie eine andere Kategorie oder Gästeanzahl.</value></data>
+	<data name="ClearFilters" xml:space="preserve"><value>Filter zurücksetzen</value></data>
+
+
+	<data name="CollectionsEyebrow" xml:space="preserve"><value>Kollektionen</value></data>
+	<data name="CollectionsTitle" xml:space="preserve"><value>Welches Wien-Erlebnis stellen Sie sich vor?</value></data>
+	<data name="CollectionsDescription" xml:space="preserve"><value>Entdecken Sie Wien – von historischen Straßen und dem Donaukanal bis hin zu lokalen Vierteln und modernem Wohnkomfort.</value></data>
+
+	<data name="HistoricCenterCollection" xml:space="preserve"><value>Im Herzen des historischen Wiens</value></data>
+	<data name="HistoricCenterDescription" xml:space="preserve"><value>Entdecken Sie die bezaubernde Atmosphäre des Stephansplatzes und der historischen Wiener Innenstadt.</value></data>
+
+	<data name="DanubeCollection" xml:space="preserve"><value>Entlang des Donaukanals</value></data>
+	<data name="DanubeDescription" xml:space="preserve"><value>Übernachten Sie in der Nähe von Kanalblicken, Spazierwegen und dem lebendigen Stadtleben.</value></data>
+
+	<data name="LocalNeighborhoodsCollection" xml:space="preserve"><value>In Wiens lokalen Vierteln</value></data>
+	<data name="LocalNeighborhoodsDescription" xml:space="preserve"><value>Erleben Sie die ruhigen Straßen der Stadt und das lokale Lebensgefühl.</value></data>
+
+	<data name="ModernCityCollection" xml:space="preserve"><value>Modernes Stadtleben</value></data>
+	<data name="ModernCityDescription" xml:space="preserve"><value>Entdecken Sie Wien in Ihrem eigenen Tempo mit komfortablen, großzügigen und funktionalen Wohnräumen.</value></data>
+
+	<data name="ViennaAcrossTheCity" xml:space="preserve"><value>In ganz Wien</value></data>
+	<data name="ExploreStays" xml:space="preserve"><value>Unterkünfte entdecken</value></data>
+
+	<data name="ExploreHistoricCenterAria" xml:space="preserve"><value>Unterkünfte im historischen Zentrum Wiens entdecken</value></data>
+	<data name="ExploreDanubeAria" xml:space="preserve"><value>Unterkünfte rund um Leopoldstadt und den Donaukanal entdecken</value></data>
+	<data name="ExploreAlsergrundAria" xml:space="preserve"><value>Unterkünfte in Alsergrund entdecken</value></data>
+	<data name="ExploreModernStaysAria" xml:space="preserve"><value>Moderne Unterkunftsmöglichkeiten in Wien entdecken</value></data>
+
+	<data name="HistoricCenterImageAlt" xml:space="preserve"><value>Stephansplatz und das historische Stadtzentrum von Wien</value></data>
+	<data name="DanubeImageAlt" xml:space="preserve"><value>Der Wiener Donaukanal und das städtische Leben in seiner Umgebung</value></data>
+	<data name="AlsergrundImageAlt" xml:space="preserve"><value>Die Servitengasse im Wiener Bezirk Alsergrund</value></data>
+	<data name="ModernCityImageAlt" xml:space="preserve"><value>Modernes Wiener Apartment mit großen Fenstern</value></data>
+
+	<data name="PopularEyebrow" xml:space="preserve"><value>Bestbewertet</value></data>
+	<data name="PopularHeadline" xml:space="preserve"><value>Bei Gästen besonders beliebt</value></data>
+	<data name="PopularDescription" xml:space="preserve"><value>Unterkünfte in Wien mit den besten Gästebewertungen.</value></data>
+	<data name="ViewAllByRating" xml:space="preserve"><value>Alle nach Bewertung ansehen</value></data>
+	<data name="PopularEmptyTitle" xml:space="preserve"><value>Noch keine beliebten Unterkünfte vorhanden.</value></data>
+	<data name="PopularEmptyDescription" xml:space="preserve"><value>Unterkünfte in Wien mit Gästebewertungen werden in diesem Bereich angezeigt.</value></data>
+	<data name="HousePhotoAltFormat" xml:space="preserve"><value>{0} - Foto {1}</value></data>
+	<data name="StayCardAriaFormat" xml:space="preserve"><value>{0}, {1}</value></data>
+
+	<data name="WhyStayoraTitle" xml:space="preserve"><value>Warum Stayora?</value></data>
+	<data name="WhyIntroDescription" xml:space="preserve"><value>Stayora wurde entwickelt, um die Unterkunftssuche von einer einfachen Listenansicht in ein Entdeckungserlebnis zu verwandeln. Weniger, aber passende Angebote, klare Informationen und eine unkomplizierte Nutzung.</value></data>
+
+	<data name="WhySelectedHomesTitle" xml:space="preserve"><value>Sorgfältig ausgewählte Unterkünfte</value></data>
+	<data name="WhySelectedHomesDescription" xml:space="preserve"><value>Die Fotos, Lageangaben und Ausstattungsinformationen jeder Unterkunft sind so vorgesehen, dass sie vor der Veröffentlichung geprüft werden.</value></data>
+
+	<data name="WhyTransparentPricingTitle" xml:space="preserve"><value>Transparente Preisgestaltung</value></data>
+	<data name="WhyTransparentPricingDescription" xml:space="preserve"><value>Der Preis pro Nacht und der geschätzte Gesamtbetrag für Ihre ausgewählten Daten werden direkt in den Suchergebnissen angezeigt.</value></data>
+
+	<data name="WhySecureBookingTitle" xml:space="preserve"><value>Sicheres Buchungserlebnis</value></data>
+	<data name="WhySecureBookingDescription" xml:space="preserve"><value>Der Buchungsprozess ist bewusst einfach gestaltet und fragt nicht mehr persönliche Informationen ab als nötig.</value></data>
+
+	<data name="WhyEasyDiscoveryTitle" xml:space="preserve"><value>Einfaches und schnelles Entdecken</value></data>
+	<data name="WhyEasyDiscoveryDescription" xml:space="preserve"><value>Finden Sie mit wenigen Klicks über Reiseziele, Kategorien und Kollektionen die passende Unterkunft.</value></data>
+
+	<data name="EditorialImageAlt" xml:space="preserve"><value>Wiens historische Innenstadt und die Landschaft am Donaukanal</value></data>
+	<data name="EditorialEyebrow" xml:space="preserve"><value>Die Stayora-Auswahl</value></data>
+	<data name="EditorialTitleStart" xml:space="preserve"><value>Mehr als nur eine Stadt,</value></data>
+	<data name="EditorialTitleEmphasis" xml:space="preserve"><value>ein neues Erlebnis in Wien.</value></data>
+	<data name="EditorialDescription" xml:space="preserve"><value>Entdecken Sie Wien in Ihrem eigenen Tempo – mit historischer Architektur, traditionsreicher Kaffeekultur und lebendigem Stadtleben an der Donau.</value></data>
+	<data name="EditorialPoint1" xml:space="preserve"><value>Spazieren Sie durch die bezaubernden Straßen rund um den Stephansplatz und die historische Innenstadt.</value></data>
+	<data name="EditorialPoint2" xml:space="preserve"><value>Entdecken Sie die lebendige Atmosphäre am Donaukanal und in der Leopoldstadt.</value></data>
+	<data name="EditorialPoint3" xml:space="preserve"><value>Erleben Sie Museen, Paläste und traditionelle Kaffeehäuser entlang der Ringstraße.</value></data>
+	<data name="EditorialCta" xml:space="preserve"><value>Wien entdecken</value></data>
+
+	<data name="ReviewsEyebrow" xml:space="preserve"><value>Gästebewertungen</value></data>
+	<data name="ReviewsTitle" xml:space="preserve"><value>Unsere Gäste erzählen</value></data>
+	<data name="ReviewsDescription" xml:space="preserve"><value>Entdecken Sie die Unterkunftserlebnisse in Wien aus der Sicht unserer Gäste.</value></data>
+	<data name="ReviewRatingAria" xml:space="preserve"><value>Bewertung: {0} von 5</value></data>
+	<data name="ReviewCityName" xml:space="preserve"><value>Wien</value></data>
+	<data name="ReviewGuestFallback" xml:space="preserve"><value>Gast</value></data>
+	<data name="NoApprovedReviews" xml:space="preserve"><value>Es sind noch keine freigegebenen Gästebewertungen vorhanden.</value></data>
+
+	<data name="FaqEyebrow" xml:space="preserve"><value>Hilfe</value></data>
+	<data name="FaqTitle" xml:space="preserve"><value>Häufig gestellte Fragen</value></data>
+	<data name="FaqDescription" xml:space="preserve"><value>Hier finden Sie Antworten auf häufige Fragen zur Unterkunftssuche, Verfügbarkeitsprüfung und Erstellung von Buchungsanfragen bei Stayora.</value></data>
+
+	<data name="FaqQuestion1" xml:space="preserve"><value>Wie kann ich über Stayora eine Reservierung vornehmen?</value></data>
+	<data name="FaqAnswer1" xml:space="preserve"><value>Wählen Sie die gewünschte Unterkunft aus, um zur Detailseite zu gelangen. Nachdem Sie Ihre An- und Abreisedaten sowie die Gästeanzahl festgelegt haben, können Sie über die Schaltfläche Mit der Reservierung fortfahren Ihre Reservierungsdaten eingeben. Nach dem Absenden wird Ihre Reservierungsanfrage gespeichert und zur Genehmigung weitergeleitet.</value></data>
+
+	<data name="FaqQuestion2" xml:space="preserve"><value>Muss ich bei der Erstellung einer Reservierung bezahlen?</value></data>
+	<data name="FaqAnswer2" xml:space="preserve"><value>Nein. Im aktuellen Reservierungsablauf werden keine Zahlungen entgegengenommen. Ihre Reservierungsanfrage wird im System gespeichert und der Zahlungsstatus wird auf Ausstehend gesetzt. Eine Online-Zahlungsintegration ist derzeit nicht aktiv.</value></data>
+
+	<data name="FaqQuestion3" xml:space="preserve"><value>Wird meine Reservierungsanfrage sofort genehmigt?</value></data>
+	<data name="FaqAnswer3" xml:space="preserve"><value>Nach dem Absenden wird Ihre Reservierungsanfrage zunächst mit dem Status Ausstehend erstellt. Die Genehmigung der Anfrage und die Aktualisierung des Reservierungsstatus erfolgen durch die Verwaltung. Das Erstellen eines Reservierungseintrags bedeutet nicht, dass die Anfrage automatisch genehmigt wurde.</value></data>
+
+	<data name="FaqQuestion4" xml:space="preserve"><value>Wie kann ich die Verfügbarkeit einer Unterkunft prüfen?</value></data>
+	<data name="FaqAnswer4" xml:space="preserve"><value>Sie können den Verfügbarkeitskalender auf der Detailseite der gewünschten Unterkunft verwenden. Dort sehen Sie belegte und verfügbare Termine und können Ihre An- und Abreise entsprechend auswählen. Beim Absenden einer Reservierungsanfrage wird die Verfügbarkeit erneut serverseitig geprüft.</value></data>
+
+	<data name="FaqQuestion5" xml:space="preserve"><value>Wie wird der Unterkunftspreis berechnet?</value></data>
+	<data name="FaqAnswer5" xml:space="preserve"><value>Die Preise der Unterkünfte werden pro Nacht in Euro (€) angezeigt. Nach der Auswahl Ihrer An- und Abreisedaten wird die Aufenthaltsdauer berechnet. Der geschätzte Gesamtbetrag ergibt sich aus dem Übernachtungspreis multipliziert mit der Anzahl der Nächte.</value></data>
+
+	<data name="FaqQuestion6" xml:space="preserve"><value>Kann ich meine Reservierung selbst stornieren?</value></data>
+	<data name="FaqAnswer6" xml:space="preserve"><value>Derzeit können Besucher ihre eigenen Reservierungen nicht über die Besucheroberfläche stornieren. Die Reservierungsstatus werden über das Verwaltungsportal überwacht und aktualisiert.</value></data>
+
+	<data name="FaqQuestion7" xml:space="preserve"><value>Wo finde ich die Unterkünfte, die ich zu meinen Favoriten hinzugefügt habe?</value></data>
+	<data name="FaqAnswer7" xml:space="preserve"><value>Über das Herzsymbol auf den Unterkunftskarten können Sie Unterkünfte zu Ihren Favoriten hinzufügen. Ihre Favoriten finden Sie im Favoritenbereich der Hauptnavigation. Die Favoriten werden derzeit im lokalen Speicher Ihres Browsers gespeichert und daher nicht automatisch zwischen verschiedenen Geräten synchronisiert.</value></data>
+
+	<data name="NoApprovedReviewsFaq" xml:space="preserve"><value>Es sind noch keine freigegebenen Gästebewertungen vorhanden.</value></data>
+
+	<data name="QuickViewSummary" xml:space="preserve"><value>Unterkunftsübersicht</value></data>
+	<data name="Close" xml:space="preserve"><value>Schließen</value></data>
+	<data name="ReviewCountFormat" xml:space="preserve"><value>{0} Bewertungen</value></data>
+	<data name="BathroomCountFormat" xml:space="preserve"><value>{0} Badezimmer</value></data>
+	<data name="StayDatesTitle" xml:space="preserve"><value>Aufenthaltsdaten</value></data>
+	<data name="StayDatesHint" xml:space="preserve"><value>Wählen Sie Ihre Aufenthaltsdaten, um den geschätzten Gesamtpreis zu berechnen.</value></data>
+	<data name="AmenitiesTitle" xml:space="preserve"><value>Ausstattung</value></data>
+	<data name="LivingAreaFormat" xml:space="preserve"><value>Wohnfläche: {0} m²</value></data>
+	<data name="DrawerTotalHint" xml:space="preserve"><value>Wählen Sie Daten für den Gesamtpreis</value></data>
+	<data name="DrawerTotalFormat" xml:space="preserve"><value>{0} Nächte · Gesamt {1} €</value></data>
+	<data name="RemoveFromFavorites" xml:space="preserve"><value>Aus Favoriten entfernen</value></data>
+	<data name="CreateReservation" xml:space="preserve"><value>Reservierung erstellen</value></data>
+
+	<data name="DrawerDatesRequired" xml:space="preserve"><value>Bitte wählen Sie sowohl Anreise- als auch Abreisedatum.</value></data>
+	<data name="DrawerCheckInPast" xml:space="preserve"><value>Das Anreisedatum darf nicht vor heute liegen.</value></data>
+	<data name="DrawerCheckOutInvalid" xml:space="preserve"><value>Das Abreisedatum muss nach der Anreise liegen.</value></data>
+	<data name="DrawerMaxNights" xml:space="preserve"><value>Sie können maximal 90 Nächte auswählen.</value></data>
+	<data name="DrawerTotalHint" xml:space="preserve"><value>Wähle Daten aus, um den Gesamtpreis zu sehen.</value></data>
+	<data name="AddToFavorites" xml:space="preserve"><value>Zu Favoriten hinzufügen</value></data>
+	<data name="RemoveFromFavorites" xml:space="preserve"><value>Aus den Favoriten entfernen</value></data>
+	<data name="InFavorites" xml:space="preserve"><value>In Favoriten</value></data>
+
+	
+	<data name="FooterDescription" xml:space="preserve"><value>Von Stadtwohnungen bis Berghäusern – entdecke sorgfältig ausgewählte Unterkünfte in ganz Türkiye.</value></data>
+	<data name="FooterSocialNotConnected" xml:space="preserve"><value>Die Social-Media-Konten sind noch nicht verknüpft.</value></data>
+	<data name="FooterExplore" xml:space="preserve"><value>Entdecken</value></data>
+	<data name="FooterStays" xml:space="preserve"><value>Unterkünfte</value></data>
+	<data name="FooterDestinations" xml:space="preserve"><value>Reiseziele</value></data>
+	<data name="FooterCollections" xml:space="preserve"><value>Besondere Kollektionen</value></data>
+	<data name="FooterSupport" xml:space="preserve"><value>Hilfe</value></data>
+	<data name="FooterHelpCenter" xml:space="preserve"><value>Hilfe-Center</value></data>
+	<data name="FooterHelpCenterUnavailable" xml:space="preserve"><value>Das Hilfe-Center ist noch nicht verfügbar.</value></data>
+	<data name="FooterFaq" xml:space="preserve"><value>Häufig gestellte Fragen</value></data>
+	<data name="FooterContact" xml:space="preserve"><value>Kontakt</value></data>
+	<data name="FooterContactUnavailable" xml:space="preserve"><value>Die Kontaktseite ist noch nicht verfügbar.</value></data>
+	<data name="FooterCorporate" xml:space="preserve"><value>Unternehmen</value></data>
+	<data name="FooterAbout" xml:space="preserve"><value>Über uns</value></data>
+	<data name="FooterPrivacyPolicy" xml:space="preserve"><value>Datenschutzerklärung</value></data>
+	<data name="FooterPrivacyUnavailable" xml:space="preserve"><value>Die Datenschutzerklärung wurde noch nicht veröffentlicht.</value></data>
+	<data name="FooterTerms" xml:space="preserve"><value>Nutzungsbedingungen</value></data>
+	<data name="FooterTermsUnavailable" xml:space="preserve"><value>Die Nutzungsbedingungen wurden noch nicht veröffentlicht.</value></data>
+	<data name="FooterCopyright" xml:space="preserve"><value>Stayora. Alle Rechte vorbehalten.</value></data>
+	<data name="FooterPrototypeNotice" xml:space="preserve"><value>Diese Seite ist ein Designprototyp; Unterkünfte, Bewertungen und Rezensionen sind Beispieldaten.</value></data>
+
+	<data name="ExploreSearchAllDestinations" xml:space="preserve">
+  <value>Alle Reiseziele</value>
+</data>
+	<data name="ExploreSearchAddDates" xml:space="preserve">
+  <value>Daten hinzufügen</value>
+</data>
+	<data name="ExploreSearchAddGuests" xml:space="preserve">
+  <value>Gäste hinzufügen</value>
+</data>
+	<data name="ExploreSearchDestinationLabel" xml:space="preserve">
+  <value>Reiseziel</value>
+</data>
+	<data name="ExploreSearchGuestCountLabel" xml:space="preserve">
+  <value>Anzahl der Gäste</value>
+</data>
+	<data name="ExploreSearchGuestCountFormat" xml:space="preserve">
+  <value>{0} Gäste</value>
+</data>
+	<data name="ExploreSearchValidationDatesRequired" xml:space="preserve">
+  <value>Bitte wähle sowohl ein Anreise- als auch ein Abreisedatum aus, um die Verfügbarkeit zu prüfen.</value>
+</data>
+	<data name="ExploreSearchValidationCheckOutAfterCheckIn" xml:space="preserve">
+  <value>Das Abreisedatum muss nach dem Anreisedatum liegen.</value>
+</data>
+	<data name="ExploreSearchValidationCheckInPast" xml:space="preserve">
+  <value>Das Anreisedatum darf nicht in der Vergangenheit liegen.</value>
+</data>
+	<data name="ExploreSearchValidationPriceRange" xml:space="preserve">
+  <value>Bitte überprüfe den Preisbereich.</value>
+</data>
+	<data name="ExploreSearchAllDistricts" xml:space="preserve">
+  <value>Alle Bezirke</value>
+</data>
+	<data name="ExploreSearchDistrictLabel" xml:space="preserve">
+  <value>Bezirk</value>
+</data>
+	<data name="ExploreSearchSubmit" xml:space="preserve">
+  <value>Suchen</value>
+</data>
+
+
+	<data name="ExplorePageTitleAll" xml:space="preserve">
+  <value>Entdecke passende Unterkünfte</value>
+</data>
+	<data name="ExplorePageTitleDistrictFormat" xml:space="preserve">
+  <value>Entdecke Unterkünfte in {0}</value>
+</data>
+	<data name="ExplorePageDescriptionAll" xml:space="preserve">
+  <value>Entdecke und filtere Unterkünfte, die zu dir passen.</value>
+</data>
+	<data name="ExplorePageDescriptionDistrictFormat" xml:space="preserve">
+  <value>Entdecke Unterkünfte in {0} und Umgebung.</value>
+</data>
+	<data name="ExplorePageResultCountFormat" xml:space="preserve">
+  <value>{0:N0} Unterkünfte gefunden.</value>
+</data>
+
+
+	<data name="ExploreFiltersTitle" xml:space="preserve">
+  <value>Filter</value>
+</data>
+	<data name="ExploreFiltersClose" xml:space="preserve">
+  <value>Filter schließen</value>
+</data>
+	<data name="ExploreFiltersKeywordTitle" xml:space="preserve">
+  <value>Unterkünfte oder Bezirke suchen</value>
+</data>
+	<data name="ExploreFiltersKeywordAria" xml:space="preserve">
+  <value>Name der Unterkunft oder Bezirk</value>
+</data>
+	<data name="ExploreFiltersKeywordPlaceholder" xml:space="preserve">
+  <value>z. B. Innere Stadt, Loft, Terrasse</value>
+</data>
+	<data name="ExploreFiltersPriceRange" xml:space="preserve">
+  <value>Preisspanne</value>
+</data>
+	<data name="ExploreFiltersPerNight" xml:space="preserve">
+  <value>pro Nacht</value>
+</data>
+	<data name="ExploreFiltersMinimum" xml:space="preserve">
+  <value>Minimum</value>
+</data>
+	<data name="ExploreFiltersMaximum" xml:space="preserve">
+  <value>Maximum</value>
+</data>
+	<data name="ExploreFiltersNoPreference" xml:space="preserve">
+  <value>Egal</value>
+</data>
+	<data name="ExploreFiltersAccommodationType" xml:space="preserve">
+  <value>Unterkunftsart</value>
+</data>
+	<data name="ExploreFiltersNoActiveCategories" xml:space="preserve">
+  <value>Derzeit sind keine aktiven Kategorien vorhanden.</value>
+</data>
+	<data name="ExploreFiltersMinGuestCapacity" xml:space="preserve">
+  <value>Mindestgästekapazität</value>
+</data>
+	<data name="ExploreFiltersBedrooms" xml:space="preserve">
+  <value>Schlafzimmer</value>
+</data>
+	<data name="ExploreFiltersAmenities" xml:space="preserve">
+  <value>Ausstattung</value>
+</data>
+	<data name="ExploreFiltersGuestRating" xml:space="preserve">
+  <value>Gästebewertung</value>
+</data>
+	<data name="ExploreFiltersAllRatings" xml:space="preserve">
+  <value>Alle Bewertungen</value>
+</data>
+	<data name="ExploreFiltersDistricts" xml:space="preserve">
+  <value>Bezirke</value>
+</data>
+	<data name="ExploreFiltersNoActiveDistricts" xml:space="preserve">
+  <value>In diesem Reiseziel sind keine aktiven Bezirke verfügbar.</value>
+</data>
+	<data name="ExploreFiltersClearAll" xml:space="preserve">
+  <value>Alle löschen</value>
+</data>
+	<data name="ExploreFiltersShowResults" xml:space="preserve">
+  <value>Ergebnisse anzeigen</value>
+</data>
+
+
+	<data name="ExploreResultsShownRangeFormat" xml:space="preserve">
+  <value>{0}–{1} werden angezeigt</value>
+</data>
+	<data name="ExploreResultsSortLabel" xml:space="preserve">
+  <value>Sortieren:</value>
+</data>
+	<data name="ExploreResultsSortAria" xml:space="preserve">
+  <value>Sortierung</value>
+</data>
+	<data name="ExploreResultsSortRecommended" xml:space="preserve">
+  <value>Empfohlen</value>
+</data>
+	<data name="ExploreResultsSortPriceAscending" xml:space="preserve">
+  <value>Preis: Aufsteigend</value>
+</data>
+	<data name="ExploreResultsSortPriceDescending" xml:space="preserve">
+  <value>Preis: Absteigend</value>
+</data>
+	<data name="ExploreResultsSortHighestRating" xml:space="preserve">
+  <value>Höchste Bewertung</value>
+</data>
+	<data name="ExploreResultsSortMostReviewed" xml:space="preserve">
+  <value>Meiste Bewertungen</value>
+</data>
+	<data name="ExploreResultsSortNewest" xml:space="preserve">
+  <value>Neueste zuerst</value>
+</data>
+	<data name="ExploreResultsApplySort" xml:space="preserve">
+  <value>Anwenden</value>
+</data>
+	<data name="ExploreResultsActiveFilters" xml:space="preserve">
+  <value>Aktive Filter</value>
+</data>
+	<data name="ExploreResultsPriceChipFormat" xml:space="preserve">
+  <value>Preis: {0}–{1} €</value>
+</data>
+	<data name="ExploreResultsGuestChipFormat" xml:space="preserve">
+  <value>{0}+ Gäste</value>
+</data>
+	<data name="ExploreResultsBedroomChipFormat" xml:space="preserve">
+  <value>{0}+ Schlafzimmer</value>
+</data>
+	<data name="ExploreResultsRatingChipFormat" xml:space="preserve">
+  <value>{0}+ Bewertung</value>
+</data>
+	<data name="ExploreResultsClear" xml:space="preserve">
+  <value>Entfernen</value>
+</data>
+	<data name="ExploreResultsEmptyTitle" xml:space="preserve">
+  <value>Keine Unterkünfte entsprechen deinen Suchkriterien.</value>
+</data>
+	<data name="ExploreResultsEmptyDescription" xml:space="preserve">
+  <value>Ändere deine Filter und starte eine neue Suche.</value>
+</data>
+	<data name="ExploreResultsClearFilters" xml:space="preserve">
+  <value>Filter zurücksetzen</value>
+</data>
+	<data name="ExploreResultsStudioLayout" xml:space="preserve">
+  <value>Studioaufteilung</value>
+</data>
+	<data name="ExploreResultsPerNight" xml:space="preserve">
+  <value>/ Nacht</value>
+</data>
+	<data name="ExploreResultsPagerAria" xml:space="preserve">
+  <value>Seitennavigation</value>
+</data>
+	<data name="ExploreResultsPrevious" xml:space="preserve">
+  <value>Zurück</value>
+</data>
+	<data name="ExploreResultsNext" xml:space="preserve">
+  <value>Weiter</value>
+</data>
+	<data name="ExploreResultsPagerInfoFormat" xml:space="preserve">
+  <value>{1}–{2} von {0} Unterkünften · Seite {3} von {4}</value>
+</data>
+	<data name="ExploreResultsDemoNotice" xml:space="preserve">
+  <value>Diese Liste zeigt nur aktive und veröffentlichte Unterkünfte. Filterung, Sortierung, Verfügbarkeitsprüfung und Seitennavigation erfolgen serverseitig.</value>
+</data>
+
+	<data name="DetailsNoReviewsYet" xml:space="preserve">
+  <value>Noch keine Bewertungen vorhanden</value>
+</data>
+	<data name="DetailsShare" xml:space="preserve">
+  <value>Teilen</value>
+</data>
+
+
+	<data name="DetailsGalleryEnlargePhoto" xml:space="preserve">
+  <value>Foto vergrößern</value>
+</data>
+	<data name="DetailsGalleryPhotoAltFormat" xml:space="preserve">
+  <value>{0} - Foto {1}</value>
+</data>
+	<data name="DetailsGalleryShowAll" xml:space="preserve">
+  <value>Alle Fotos anzeigen</value>
+</data>
+	<data name="DetailsGalleryNoImages" xml:space="preserve">
+  <value>Für diese Unterkunft sind keine Bilder verfügbar.</value>
+</data>
+
+	<data name="DetailsOverviewTitleFormat" xml:space="preserve">
+  <value>{1} in {0}</value>
+</data>
+	<data name="DetailsBedCountFormat" xml:space="preserve">
+  <value>{0} Betten</value>
+</data>
+
+	<data name="DetailsDescriptionTitle" xml:space="preserve">
+  <value>Über diese Unterkunft</value>
+</data>
+	<data name="DetailsDescriptionShowMore" xml:space="preserve">
+  <value>Mehr anzeigen</value>
+</data>
+	<data name="DetailsDescriptionShowLess" xml:space="preserve">
+  <value>Weniger anzeigen</value>
+</data>
+
+
+	<data name="DetailsAmenitiesTitle" xml:space="preserve">
+  <value>Das bietet diese Unterkunft</value>
+</data>
+	<data name="DetailsAmenitiesShowAllFormat" xml:space="preserve">
+  <value>Alle Ausstattungsmerkmale anzeigen ({0})</value>
+</data>
+	<data name="DetailsAmenitiesEmpty" xml:space="preserve">
+  <value>Für diese Unterkunft wurden noch keine Ausstattungsmerkmale hinzugefügt.</value>
+</data>
+
+	<data name="DetailsReviewsTitle" xml:space="preserve">
+  <value>Gästebewertungen</value>
+</data>
+	<data name="DetailsReviewsRatingAriaFormat" xml:space="preserve">
+  <value>{0} von 5 Punkten</value>
+</data>
+	<data name="DetailsReviewsShowAll" xml:space="preserve">
+  <value>Alle Bewertungen anzeigen</value>
+</data>
+	<data name="DetailsReviewsEmpty" xml:space="preserve">
+  <value>Für diese Unterkunft liegen noch keine freigegebenen Bewertungen vor.</value>
+</data>
+
+
+	<data name="DetailsLocationTitle" xml:space="preserve">
+  <value>Wo wirst du übernachten?</value>
+</data>
+	<data name="DetailsMapLoading" xml:space="preserve">
+  <value>Karte wird geladen...</value>
+</data>
+	<data name="DetailsMapApproximateNote" xml:space="preserve">
+  <value>Die Karte zeigt die ungefähre Lage des Bezirks, nicht die genaue Adresse der Unterkunft.</value>
+</data>
+	<data name="DetailsMapCoordinatesUnavailable" xml:space="preserve">
+  <value>Die Kartenkoordinaten wurden noch nicht hinzugefügt.</value>
+</data>
+
+
+	<data name="DetailsBookingAria" xml:space="preserve">
+  <value>Reservierung</value>
+</data>
+	<data name="DetailsBookingNightUnit" xml:space="preserve">
+  <value>Nacht</value>
+</data>
+	<data name="DetailsBookingCheckIn" xml:space="preserve">
+  <value>Anreisedatum</value>
+</data>
+	<data name="DetailsBookingCheckOut" xml:space="preserve">
+  <value>Abreisedatum</value>
+</data>
+	<data name="DetailsBookingGuestCount" xml:space="preserve">
+  <value>Anzahl der Gäste</value>
+</data>
+	<data name="DetailsBookingMaxGuestsFormat" xml:space="preserve">
+  <value>Maximal {0} Gäste</value>
+</data>
+	<data name="DetailsBookingDecreaseGuest" xml:space="preserve">
+  <value>Gäste reduzieren</value>
+</data>
+	<data name="DetailsBookingIncreaseGuest" xml:space="preserve">
+  <value>Gäste erhöhen</value>
+</data>
+	<data name="DetailsBookingContinue" xml:space="preserve">
+  <value>Mit der Reservierung fortfahren</value>
+</data>
+	<data name="DetailsBookingTotalPriceHint" xml:space="preserve">
+  <value>Wähle deine Reisedaten aus, um den Gesamtpreis zu sehen.</value>
+</data>
+	<data name="DetailsBookingNotice" xml:space="preserve">
+  <value>Es wird eine Reservierungsanfrage erstellt. In diesem Schritt erfolgt keine Zahlung.</value>
+</data>
+	<data name="DetailsBookingNightCountFormat" xml:space="preserve">
+  <value>{0} Nächte</value>
+</data>
+	<data name="DetailsBookingTotalLabel" xml:space="preserve">
+  <value>Gesamt</value>
+</data>
+	<data name="DetailsBookingPriceCalculating" xml:space="preserve">
+  <value>Preis wird berechnet...</value>
+</data>
+	<data name="DetailsBookingPriceUnavailable" xml:space="preserve">
+  <value>Preisinformationen sind nicht verfügbar.</value>
+</data>
+
+
+	<data name="DetailsCalendarTitle" xml:space="preserve">
+  <value>Verfügbarkeit prüfen</value>
+</data>
+	<data name="DetailsCalendarDescription" xml:space="preserve">
+  <value>Wähle dein An- und Abreisedatum aus.</value>
+</data>
+	<data name="DetailsCalendarPreviousMonth" xml:space="preserve">
+  <value>Vorheriger Monat</value>
+</data>
+	<data name="DetailsCalendarNextMonth" xml:space="preserve">
+  <value>Nächster Monat</value>
+</data>
+	<data name="DetailsCalendarAvailable" xml:space="preserve">
+  <value>Verfügbar</value>
+</data>
+	<data name="DetailsCalendarBooked" xml:space="preserve">
+  <value>Belegt</value>
+</data>
+	<data name="DetailsCalendarCheckInOut" xml:space="preserve">
+  <value>An- und Abreise</value>
+</data>
+	<data name="DetailsCalendarSelectedRange" xml:space="preserve">
+  <value>Ausgewählter Zeitraum</value>
+</data>
+	<data name="DetailsCalendarClear" xml:space="preserve">
+  <value>Daten löschen</value>
+</data>
+	<data name="DetailsCalendarLoading" xml:space="preserve">
+  <value>Verfügbarkeit wird geladen...</value>
+</data>
+	<data name="DetailsCalendarLoadError" xml:space="preserve">
+  <value>Verfügbarkeitsinformationen konnten nicht abgerufen werden. Bitte versuche es erneut.</value>
+</data>
+	<data name="DetailsCalendarSelectCheckIn" xml:space="preserve">
+  <value>Wähle dein Anreisedatum aus.</value>
+</data>
+	<data name="DetailsCalendarSelectCheckOutFormat" xml:space="preserve">
+  <value>Anreise: {0}. Wähle jetzt dein Abreisedatum aus.</value>
+</data>
+	<data name="DetailsCalendarSelectedDatesFormat" xml:space="preserve">
+  <value>{0} Nächte · {1} – {2}</value>
+</data>
+
+	<data name="DetailsSimilarTitleFormat" xml:space="preserve">
+  <value>Weitere Unterkünfte in {0}, die Ihnen gefallen könnten</value>
+</data>
+
+	<data name="DetailsSimilarPerNight" xml:space="preserve">
+  <value>Nacht</value>
+</data>
+	<data name="DetailsSimilarViewAll" xml:space="preserve">
+  <value>Alle ansehen</value>
+</data>
+
+	<data name="DetailsModalClose" xml:space="preserve">
+  <value>Schließen</value>
+</data>
+	<data name="DetailsReservationModalTitle" xml:space="preserve">
+  <value>Reservierungsdetails</value>
+</data>
+	<data name="DetailsReservationFirstName" xml:space="preserve">
+  <value>Vorname</value>
+</data>
+	<data name="DetailsReservationLastName" xml:space="preserve">
+  <value>Nachname</value>
+</data>
+	<data name="DetailsReservationEmail" xml:space="preserve">
+  <value>E-Mail</value>
+</data>
+	<data name="DetailsReservationPhone" xml:space="preserve">
+  <value>Telefon</value>
+</data>
+	<data name="DetailsReservationCountry" xml:space="preserve">
+  <value>Land</value>
+</data>
+	<data name="DetailsReservationSubmit" xml:space="preserve">
+  <value>Reservierungsanfrage senden</value>
+</data>
+	<data name="DetailsReservationSending" xml:space="preserve">
+  <value>Wird gesendet...</value>
+</data>
+	<data name="DetailsReservationTokenMissing" xml:space="preserve">
+  <value>Das Sicherheits-Token wurde nicht gefunden.</value>
+</data>
+	<data name="DetailsReservationCreateFailed" xml:space="preserve">
+  <value>Die Reservierung konnte nicht erstellt werden. Bitte versuchen Sie es erneut.</value>
+</data>
+	<data name="DetailsReservationSuccess" xml:space="preserve">
+  <value>Ihre Reservierungsanfrage wurde erstellt.</value>
+</data>
+	<data name="DetailsReservationSuccessWithIdFormat" xml:space="preserve">
+  <value>Ihre Reservierungsanfrage wurde erstellt. Referenz: {0}</value>
+</data>
+	<data name="DetailsGalleryClose" xml:space="preserve">
+  <value>Galerie schließen</value>
+</data>
+	<data name="DetailsGalleryPrevious" xml:space="preserve">
+  <value>Vorheriges Foto</value>
+</data>
+	<data name="DetailsGalleryNext" xml:space="preserve">
+  <value>Nächstes Foto</value>
+</data>
+	<data name="DetailsGalleryPhotoAriaFormat" xml:space="preserve">
+  <value>Foto {0}</value>
+</data>
+	<data name="DetailsGalleryImageLoadFailed" xml:space="preserve">
+  <value>Bild konnte nicht geladen werden</value>
+</data>
+	<data name="DetailsAmenitiesModalTitle" xml:space="preserve">
+  <value>Das bietet diese Unterkunft</value>
+</data>
+	<data name="DetailsAmenitiesEmpty" xml:space="preserve">
+  <value>Für diese Unterkunft sind keine Ausstattungsmerkmale aufgeführt.</value>
+</data>
+	<data name="DetailsReviewsModalTitle" xml:space="preserve">
+  <value>Gästebewertungen</value>
+</data>
+	<data name="DetailsReviewGuestFallback" xml:space="preserve">
+  <value>Gast</value>
+</data>
+	<data name="DetailsReviewsEmpty" xml:space="preserve">
+  <value>Noch keine Bewertungen vorhanden.</value>
+</data>
+
+	<data name="ExploreNavbar" xml:space="preserve"><value>Erkunden</value></data>
+
+
+	<data name="AdminAccessDeniedPageTitle" xml:space="preserve">
+  <value>Zugriff verweigert</value>
+</data>
+	<data name="AdminAccessDeniedEyebrow" xml:space="preserve">
+  <value>ZUGRIFFSKONTROLLE</value>
+</data>
+	<data name="AdminAccessDeniedHeading" xml:space="preserve">
+  <value>Zugriff verweigert.</value>
+</data>
+	<data name="AdminAccessDeniedDescription" xml:space="preserve">
+  <value>Sie verfügen nicht über die erforderlichen Administratorrechte, um auf diese Seite zuzugreifen.</value>
+</data>
+	<data name="AdminAccessDeniedBackToLogin" xml:space="preserve">
+  <value>Zurück zur Anmeldung</value>
+</data>
+
+
+	<data name="AdminLoginPageTitle" xml:space="preserve">
+  <value>Admin-Anmeldung</value>
+</data>
+	<data name="AdminLoginBrandLabel" xml:space="preserve">
+  <value>ADMINISTRATION</value>
+</data>
+	<data name="AdminLoginEyebrow" xml:space="preserve">
+  <value>ADMINISTRATIONSBEREICH</value>
+</data>
+	<data name="AdminLoginWelcomeHeading" xml:space="preserve">
+  <value>Willkommen zurück.</value>
+</data>
+	<data name="AdminLoginDescription" xml:space="preserve">
+  <value>Melden Sie sich mit Ihrem Administratorkonto an, um fortzufahren.</value>
+</data>
+	<data name="AdminLoginEmailLabel" xml:space="preserve">
+  <value>E-Mail-Adresse</value>
+</data>
+	<data name="AdminLoginEmailPlaceholder" xml:space="preserve">
+  <value>Geben Sie Ihre Administrator-E-Mail-Adresse ein</value>
+</data>
+	<data name="AdminLoginPasswordLabel" xml:space="preserve">
+  <value>Passwort</value>
+</data>
+	<data name="AdminLoginPasswordPlaceholder" xml:space="preserve">
+  <value>Geben Sie Ihr Passwort ein</value>
+</data>
+	<data name="AdminLoginRememberMe" xml:space="preserve">
+  <value>Angemeldet bleiben</value>
+</data>
+	<data name="AdminLoginSubmit" xml:space="preserve">
+  <value>Anmelden</value>
+</data>
+	<data name="AdminLoginFooterPlatform" xml:space="preserve">
+  <value>Stayora Unterkunftsplattform</value>
+</data>
+	<data name="AdminLoginFooterLocation" xml:space="preserve">
+  <value>Wien, Österreich</value>
+</data>
+	<data name="AdminLoginCopyright" xml:space="preserve">
+  <value>Alle Rechte vorbehalten.</value>
+</data>
+	<data name="AdminLoginInvalidCredentials" xml:space="preserve">
+  <value>E-Mail-Adresse oder Passwort ist falsch oder das Konto ist nicht aktiv.</value>
+</data>
+
+	<data name="AdminSidebarAriaLabel" xml:space="preserve">
+  <value>Verwaltungsmenü</value>
+</data>
+	<data name="AdminSidebarBrandAdmin" xml:space="preserve">
+  <value>Admin</value>
+</data>
+	<data name="AdminSidebarBrandSubtitle" xml:space="preserve">
+  <value>Verwaltungsbereich</value>
+</data>
+	<data name="AdminSidebarGeneral" xml:space="preserve">
+  <value>Allgemein</value>
+</data>
+	<data name="AdminSidebarDashboard" xml:space="preserve">
+  <value>Dashboard</value>
+</data>
+	<data name="AdminSidebarReservationManagement" xml:space="preserve">
+  <value>Reservierungsverwaltung</value>
+</data>
+	<data name="AdminSidebarReservationList" xml:space="preserve">
+  <value>Reservierungsliste</value>
+</data>
+	<data name="AdminSidebarReservationCalendar" xml:space="preserve">
+  <value>Reservierungskalender</value>
+</data>
+	<data name="AdminSidebarCancellationRequests" xml:space="preserve">
+  <value>Stornierungsanfragen</value>
+</data>
+	<data name="AdminSidebarAccommodationManagement" xml:space="preserve">
+  <value>Unterkunftsverwaltung</value>
+</data>
+	<data name="AdminSidebarAccommodations" xml:space="preserve">
+  <value>Unterkünfte</value>
+</data>
+	<data name="AdminSidebarFeaturedManagement" xml:space="preserve">
+  <value>Schaufensterverwaltung</value>
+</data>
+	<data name="AdminSidebarDistricts" xml:space="preserve">
+  <value>Stadtteile</value>
+</data>
+	<data name="AdminSidebarRegionalPerformance" xml:space="preserve">
+  <value>Regionale Leistung</value>
+</data>
+	<data name="AdminSidebarAmenities" xml:space="preserve">
+  <value>Ausstattung</value>
+</data>
+	<data name="AdminSidebarCustomerManagement" xml:space="preserve">
+  <value>Kundenverwaltung</value>
+</data>
+	<data name="AdminSidebarCustomers" xml:space="preserve">
+  <value>Kunden</value>
+</data>
+	<data name="AdminSidebarReviewManagement" xml:space="preserve">
+  <value>Bewertungsverwaltung</value>
+</data>
+	<data name="AdminSidebarSystem" xml:space="preserve">
+  <value>System</value>
+</data>
+	<data name="AdminSidebarSettings" xml:space="preserve">
+  <value>Einstellungen</value>
+</data>
+	<data name="AdminSidebarLogout" xml:space="preserve">
+  <value>Abmelden</value>
+</data>
+	<data name="AdminSidebarAdministratorFallback" xml:space="preserve">
+  <value>Administrator</value>
+</data>
+	<data name="AdminSidebarSystemAdministrator" xml:space="preserve">
+  <value>Systemadministrator</value>
+</data>
+
+
+
+	<data name="AdminAmenityListPageTitle" xml:space="preserve">
+  <value>Ausstattungsverwaltung</value>
+</data>
+	<data name="AdminAmenityListHeading" xml:space="preserve">
+  <value>Ausstattung</value>
+</data>
+	<data name="AdminAmenityListDescription" xml:space="preserve">
+  <value>Verwalten Sie die Ausstattungsmerkmale Ihrer Unterkünfte.</value>
+</data>
+	<data name="AdminAmenityListCreateButton" xml:space="preserve">
+  <value>Neue Ausstattung</value>
+</data>
+	<data name="AdminAmenityListTableTitle" xml:space="preserve">
+  <value>Alle Ausstattungsmerkmale</value>
+</data>
+	<data name="AdminAmenityListRecordCountFormat" xml:space="preserve">
+  <value>{0} Einträge</value>
+</data>
+	<data name="AdminAmenityListIcon" xml:space="preserve">
+  <value>Symbol</value>
+</data>
+	<data name="AdminAmenityListName" xml:space="preserve">
+  <value>Name der Ausstattung</value>
+</data>
+	<data name="AdminAmenityListUsage" xml:space="preserve">
+  <value>Verwendung</value>
+</data>
+	<data name="AdminAmenityListDescription" xml:space="preserve">
+  <value>Beschreibung</value>
+</data>
+	<data name="AdminAmenityListStatus" xml:space="preserve">
+  <value>Status</value>
+</data>
+	<data name="AdminAmenityListActions" xml:space="preserve">
+  <value>Aktionen</value>
+</data>
+	<data name="AdminAmenityListPublishedCountFormat" xml:space="preserve">
+  <value>{0} veröffentlicht</value>
+</data>
+	<data name="AdminAmenityListActive" xml:space="preserve">
+  <value>Aktiv</value>
+</data>
+	<data name="AdminAmenityListPassive" xml:space="preserve">
+  <value>Inaktiv</value>
+</data>
+	<data name="AdminAmenityListEmpty" xml:space="preserve">
+  <value>Es wurden noch keine Ausstattungsmerkmale hinzugefügt.</value>
+</data>
+	<data name="AdminAmenityListEdit" xml:space="preserve">
+  <value>Bearbeiten</value>
+</data>
+	<data name="AdminAmenityListDelete" xml:space="preserve">
+  <value>Löschen</value>
+</data>
+	<data name="AdminAmenityListDeleteConfirm" xml:space="preserve">
+  <value>Möchten Sie dieses Ausstattungsmerkmal wirklich löschen?</value>
+</data>
+	<data name="AdminAmenityCreatedSuccess" xml:space="preserve">
+  <value>Ausstattungsmerkmal erfolgreich erstellt.</value>
+</data>
+	<data name="AdminAmenityUpdatedSuccess" xml:space="preserve">
+  <value>Ausstattungsmerkmal erfolgreich aktualisiert.</value>
+</data>
+	<data name="AdminAmenityDeletedSuccess" xml:space="preserve">
+  <value>Ausstattungsmerkmal erfolgreich gelöscht.</value>
+</data>
+	<data name="AdminAmenityDeleteFailed" xml:space="preserve">
+  <value>Das Ausstattungsmerkmal konnte nicht gelöscht werden. Bitte überprüfen Sie die Verwendung und versuchen Sie es erneut.</value>
+</data>
+
+
+	<data name="AdminAmenityCreatePageTitle" xml:space="preserve">
+  <value>Neue Ausstattung</value>
+</data>
+	<data name="AdminAmenityCreateDescription" xml:space="preserve">
+  <value>Fügen Sie dem System eine neue Ausstattung für Unterkünfte hinzu.</value>
+</data>
+	<data name="AdminAmenityCreateBackToList" xml:space="preserve">
+  <value>Ausstattungsliste</value>
+</data>
+	<data name="AdminAmenityCreateFormTitle" xml:space="preserve">
+  <value>Angaben zur Ausstattung</value>
+</data>
+	<data name="AdminAmenityCreateNameLabel" xml:space="preserve">
+  <value>Name der Ausstattung</value>
+</data>
+	<data name="AdminAmenityCreateNamePlaceholder" xml:space="preserve">
+  <value>z. B. Kostenloses WLAN</value>
+</data>
+	<data name="AdminAmenityCreateDescriptionLabel" xml:space="preserve">
+  <value>Beschreibung</value>
+</data>
+	<data name="AdminAmenityCreateDescriptionPlaceholder" xml:space="preserve">
+  <value>Beschreibung der Ausstattung eingeben...</value>
+</data>
+	<data name="AdminAmenityCreateIconLabel" xml:space="preserve">
+  <value>Symbol</value>
+</data>
+	<data name="AdminAmenityCreateIconPlaceholder" xml:space="preserve">
+  <value>z. B. wifi oder 🛜</value>
+</data>
+	<data name="AdminAmenityCreateIconHint" xml:space="preserve">
+  <value>Sie können einen Symbolnamen oder ein Emoji eingeben.</value>
+</data>
+	<data name="AdminAmenityCreateActiveStatus" xml:space="preserve">
+  <value>Aktive Ausstattung</value>
+</data>
+	<data name="AdminAmenityCreateCancel" xml:space="preserve">
+  <value>Abbrechen</value>
+</data>
+	<data name="AdminAmenityCreateSubmit" xml:space="preserve">
+  <value>Ausstattung speichern</value>
+</data>
+
+
+	<data name="AdminAmenityCreateNameTrLabel" xml:space="preserve">
+  <value>Türkischer Name der Ausstattung</value>
+</data>
+	<data name="AdminAmenityCreateNameEnLabel" xml:space="preserve">
+  <value>Englischer Name der Ausstattung</value>
+</data>
+	<data name="AdminAmenityCreateNameDeLabel" xml:space="preserve">
+  <value>Deutscher Name der Ausstattung</value>
+</data>
+	<data name="AdminAmenityCreateDescriptionTrLabel" xml:space="preserve">
+  <value>Türkische Beschreibung</value>
+</data>
+	<data name="AdminAmenityCreateDescriptionEnLabel" xml:space="preserve">
+  <value>Englische Beschreibung</value>
+</data>
+	<data name="AdminAmenityCreateDescriptionDeLabel" xml:space="preserve">
+  <value>Deutsche Beschreibung</value>
+</data>
+	<data name="AdminAmenityCreateNameTrPlaceholder" xml:space="preserve">
+  <value>Ausstattungsname auf Türkisch eingeben</value>
+</data>
+	<data name="AdminAmenityCreateNameEnPlaceholder" xml:space="preserve">
+  <value>Ausstattungsname auf Englisch eingeben</value>
+</data>
+	<data name="AdminAmenityCreateNameDePlaceholder" xml:space="preserve">
+  <value>Ausstattungsname auf Deutsch eingeben</value>
+</data>
+	<data name="AdminAmenityCreateDescriptionTrPlaceholder" xml:space="preserve">
+  <value>Beschreibung auf Türkisch eingeben</value>
+</data>
+	<data name="AdminAmenityCreateDescriptionEnPlaceholder" xml:space="preserve">
+  <value>Beschreibung auf Englisch eingeben</value>
+</data>
+	<data name="AdminAmenityCreateDescriptionDePlaceholder" xml:space="preserve">
+  <value>Beschreibung auf Deutsch eingeben</value>
+</data>
+
+	<data name="AdminAmenityUpdatePageTitle" xml:space="preserve"><value>Ausstattung bearbeiten</value></data>
+	<data name="AdminAmenityUpdateDescription" xml:space="preserve"><value>Ausstattungsinformationen und Übersetzungen aktualisieren.</value></data>
+	<data name="AdminAmenityUpdateBackToList" xml:space="preserve"><value>Ausstattungsliste</value></data>
+	<data name="AdminAmenityUpdateFormTitle" xml:space="preserve"><value>Ausstattungsinformationen</value></data>
+	<data name="AdminAmenityUpdateNameLabel" xml:space="preserve"><value>Übersetzungen des Ausstattungsnamens</value></data>
+	<data name="AdminAmenityUpdateNameTrLabel" xml:space="preserve"><value>Türkischer Ausstattungsname</value></data>
+	<data name="AdminAmenityUpdateNameEnLabel" xml:space="preserve"><value>Englischer Ausstattungsname</value></data>
+	<data name="AdminAmenityUpdateNameDeLabel" xml:space="preserve"><value>Deutscher Ausstattungsname</value></data>
+	<data name="AdminAmenityUpdateDescriptionLabel" xml:space="preserve"><value>Beschreibung Übersetzungen</value></data>
+	<data name="AdminAmenityUpdateDescriptionTrLabel" xml:space="preserve"><value>Türkische Beschreibung</value></data>
+	<data name="AdminAmenityUpdateDescriptionEnLabel" xml:space="preserve"><value>Englische Beschreibung</value></data>
+	<data name="AdminAmenityUpdateDescriptionDeLabel" xml:space="preserve"><value>Deutsche Beschreibung</value></data>
+	<data name="AdminAmenityUpdateIconLabel" xml:space="preserve"><value>Symbol</value></data>
+	<data name="AdminAmenityUpdateActiveStatus" xml:space="preserve"><value>Aktive Ausstattung</value></data>
+	<data name="AdminAmenityUpdateCancel" xml:space="preserve"><value>Abbrechen</value></data>
+	<data name="AdminAmenityUpdateSubmit" xml:space="preserve"><value>Änderungen speichern</value></data>
+
+	<data name="AdminCustomerListPageTitle" xml:space="preserve"><value>Kundenverwaltung</value></data>
+	<data name="AdminCustomerListDescription" xml:space="preserve"><value>Registrierte Kunden anzeigen, Reservierungsverläufe prüfen und Konten verwalten.</value></data>
+	<data name="AdminCustomerListExport" xml:space="preserve"><value>Exportieren</value></data>
+	<data name="AdminCustomerListNewCustomer" xml:space="preserve"><value>Neuer Kunde</value></data>
+	<data name="AdminCustomerListSummary" xml:space="preserve"><value>Kundenübersicht</value></data>
+	<data name="AdminCustomerListTotal" xml:space="preserve"><value>Kunden insgesamt</value></data>
+	<data name="AdminCustomerListRegistered" xml:space="preserve"><value>Registrierte Kunden</value></data>
+	<data name="AdminCustomerListActive" xml:space="preserve"><value>Aktive Kunden</value></data>
+	<data name="AdminCustomerListCanReserve" xml:space="preserve"><value>Kann Reservierungen vornehmen</value></data>
+	<data name="AdminCustomerListInactive" xml:space="preserve"><value>Inaktive Kunden</value></data>
+	<data name="AdminCustomerListInactiveAccount" xml:space="preserve"><value>Konto ist inaktiv</value></data>
+	<data name="AdminCustomerListVip" xml:space="preserve"><value>VIP-Kunden</value></data>
+	<data name="AdminCustomerListVipSegment" xml:space="preserve"><value>VIP-Kundensegment</value></data>
+	<data name="AdminCustomerListTotalSpending" xml:space="preserve"><value>Gesamtausgaben</value></data>
+	<data name="AdminCustomerListSpendingNote" xml:space="preserve"><value>Gesamtausgaben der Kunden</value></data>
+	<data name="AdminCustomerListAllCustomers" xml:space="preserve"><value>Alle Kunden</value></data>
+	<data name="AdminCustomerListNewestFirst" xml:space="preserve"><value>Nach Registrierungsdatum sortiert, neueste zuerst</value></data>
+	<data name="AdminCustomerListSearch" xml:space="preserve"><value>Suchen</value></data>
+	<data name="AdminCustomerListSearchPlaceholder" xml:space="preserve"><value>Name, E-Mail, Telefon oder Kunden-ID</value></data>
+	<data name="AdminCustomerListAccountStatus" xml:space="preserve"><value>Kontostatus</value></data>
+	<data name="AdminCustomerListAll" xml:space="preserve"><value>Alle</value></data>
+	<data name="AdminCustomerListAllCountries" xml:space="preserve"><value>Alle Länder</value></data>
+	<data name="AdminCustomerListSegment" xml:space="preserve"><value>Segment</value></data>
+	<data name="AdminCustomerListPremium" xml:space="preserve"><value>Premium</value></data>
+	<data name="AdminCustomerListRegular" xml:space="preserve"><value>Standard</value></data>
+	<data name="AdminCustomerListCountry" xml:space="preserve"><value>Land</value></data>
+	<data name="AdminCustomerListSort" xml:space="preserve"><value>Sortierung</value></data>
+	<data name="AdminCustomerListSortNewest" xml:space="preserve"><value>Registrierungsdatum (neueste zuerst)</value></data>
+	<data name="AdminCustomerListSortSpending" xml:space="preserve"><value>Ausgaben (absteigend)</value></data>
+	<data name="AdminCustomerListSortBookings" xml:space="preserve"><value>Anzahl der Reservierungen</value></data>
+	<data name="AdminCustomerListSortName" xml:space="preserve"><value>Name (A–Z)</value></data>
+	<data name="AdminCustomerListClear" xml:space="preserve"><value>Leeren</value></data>
+	<data name="AdminCustomerListCustomer" xml:space="preserve"><value>Kunde</value></data>
+	<data name="AdminCustomerListContact" xml:space="preserve"><value>Kontakt</value></data>
+	<data name="AdminCustomerListReservations" xml:space="preserve"><value>Reservierungen</value></data>
+	<data name="AdminCustomerListTotalSpent" xml:space="preserve"><value>Gesamtausgaben</value></data>
+	<data name="AdminCustomerListLastStay" xml:space="preserve"><value>Letzter Aufenthalt</value></data>
+	<data name="AdminCustomerListStatus" xml:space="preserve"><value>Status</value></data>
+	<data name="AdminCustomerListRegistrationDate" xml:space="preserve"><value>Registrierungsdatum</value></data>
+	<data name="AdminCustomerListActions" xml:space="preserve"><value>Aktionen</value></data>
+	<data name="AdminCustomerListCompleted" xml:space="preserve"><value>abgeschlossen</value></data>
+	<data name="AdminCustomerListNoStay" xml:space="preserve"><value>Noch kein Aufenthalt</value></data>
+	<data name="AdminCustomerListNotFound" xml:space="preserve"><value>Keine Kunden gefunden</value></data>
+	<data name="AdminCustomerListEmptyDescription" xml:space="preserve"><value>Ändern Sie Ihre Such- oder Filterkriterien und versuchen Sie es erneut.</value></data>
+	<data name="AdminCustomerListClearFilters" xml:space="preserve"><value>Filter zurücksetzen</value></data>
+	<data name="AdminCustomerListPagerShowing" xml:space="preserve"><value>werden angezeigt</value></data>
+	<data name="AdminCustomerListPagerTotal" xml:space="preserve"><value>insgesamt</value></data>
+	<data name="AdminCustomerListPages" xml:space="preserve"><value>Kundenseiten</value></data>
+	<data name="AdminCustomerListViewProfile" xml:space="preserve"><value>Profil anzeigen</value></data>
+	<data name="AdminCustomerListUpdateStatus" xml:space="preserve"><value>Status aktualisieren</value></data>
+	<data name="AdminCustomerListAddNote" xml:space="preserve"><value>Notiz hinzufügen</value></data>
+	<data name="AdminCustomerListCopyEmail" xml:space="preserve"><value>E-Mail kopieren</value></data>
+	<data name="AdminCustomerListBlockAccount" xml:space="preserve"><value>Konto sperren</value></data>
+	<data name="AdminCustomerListUnblockAccount" xml:space="preserve"><value>Sperre aufheben</value></data>
+	<data name="AdminCustomerListCustomerProfile" xml:space="preserve"><value>Kundenprofil</value></data>
+	<data name="AdminCustomerListClose" xml:space="preserve"><value>Schließen</value></data>
+	<data name="AdminCustomerListBookings" xml:space="preserve"><value>Reservierungen</value></data>
+	<data name="AdminCustomerListLastStayInfoMissing" xml:space="preserve"><value>Keine Aufenthaltsinformationen vorhanden</value></data>
+	<data name="AdminCustomerListEmail" xml:space="preserve"><value>E-Mail</value></data>
+	<data name="AdminCustomerListPhone" xml:space="preserve"><value>Telefon</value></data>
+	<data name="AdminCustomerListCountryLabel" xml:space="preserve"><value>Land</value></data>
+	<data name="AdminCustomerListNotSpecified" xml:space="preserve"><value>Nicht angegeben</value></data>
+	<data name="AdminCustomerListCustomerNumber" xml:space="preserve"><value>Kundennummer</value></data>
+	<data name="AdminCustomerListAdminNotes" xml:space="preserve"><value>Administratornotizen</value></data>
+	<data name="AdminCustomerListNoNotes" xml:space="preserve"><value>Noch keine Administratornotizen vorhanden.</value></data>
+	<data name="AdminCustomerListRegisteredAt" xml:space="preserve"><value>registriert am</value></data>
+	<data name="AdminCustomerListUpdateAccountStatus" xml:space="preserve"><value>Kontostatus aktualisieren</value></data>
+	<data name="AdminCustomerListActiveAccountHint" xml:space="preserve"><value>Ein aktives Konto ermöglicht dem Kunden die Anmeldung und das Erstellen von Reservierungen.</value></data>
+	<data name="AdminCustomerListInactiveAccountHint" xml:space="preserve"><value>Ein inaktives Konto verhindert die Anmeldung und das Erstellen von Reservierungen.</value></data>
+	<data name="AdminCustomerListBlockTitle" xml:space="preserve"><value>Konto sperren</value></data>
+	<data name="AdminCustomerListUnblockTitle" xml:space="preserve"><value>Konto aktivieren</value></data>
+	<data name="AdminCustomerListBlockWarning" xml:space="preserve"><value>Durch diese Aktion wird das Kundenkonto deaktiviert. Der Kunde kann nicht mehr auf sein Konto zugreifen oder neue Reservierungen erstellen.</value></data>
+	<data name="AdminCustomerListCancel" xml:space="preserve"><value>Abbrechen</value></data>
+	<data name="AdminCustomerListSave" xml:space="preserve"><value>Speichern</value></data>
+	<data name="AdminCustomerListAdminNote" xml:space="preserve"><value>Administratornotiz</value></data>
+	<data name="AdminCustomerListNotePlaceholder" xml:space="preserve"><value>Schreiben Sie eine Administratornotiz zu diesem Kunden.</value></data>
+	<data name="AdminCustomerListNoteSessionInfo" xml:space="preserve"><value>Diese Notiz ist während dieser Seitensitzung sichtbar.</value></data>
+	<data name="AdminCustomerListNoteAdded" xml:space="preserve"><value>Notiz hinzufügen</value></data>
+	<data name="AdminCustomerListExportCustomer" xml:space="preserve"><value>Kunde</value></data>
+	<data name="AdminCustomerListExportEmail" xml:space="preserve"><value>E-Mail</value></data>
+	<data name="AdminCustomerListExportPhone" xml:space="preserve"><value>Telefon</value></data>
+	<data name="AdminCustomerListExportCountry" xml:space="preserve"><value>Land</value></data>
+	<data name="AdminCustomerListExportReservations" xml:space="preserve"><value>Reservierungen</value></data>
+	<data name="AdminCustomerListExportSpending" xml:space="preserve"><value>Gesamtausgaben (EUR)</value></data>
+	<data name="AdminCustomerListExportSegment" xml:space="preserve"><value>Segment</value></data>
+	<data name="AdminCustomerListExportStatus" xml:space="preserve"><value>Status</value></data>
+	<data name="AdminCustomerListExportDate" xml:space="preserve"><value>Registrierungsdatum</value></data>
+	<data name="AdminCustomerListEmailCopied" xml:space="preserve"><value>E-Mail-Adresse kopiert.</value></data>
+	<data name="AdminCustomerListEmailPrompt" xml:space="preserve"><value>E-Mail-Adresse:</value></data>
+	<data name="AdminCustomerListNoteSessionAlert" xml:space="preserve"><value>Die Notiz wurde für diese Sitzung hinzugefügt. Für eine dauerhafte Speicherung ist eine Backend-Unterstützung erforderlich.</value></data>
+	<data name="AdminCustomerListStatusActivated" xml:space="preserve"><value>Kundenkonto wurde aktiviert.</value></data>
+	<data name="AdminCustomerListStatusDeactivated" xml:space="preserve"><value>Kundenkonto wurde deaktiviert.</value></data>
+	<data name="AdminCustomerListStatusUpdateError" xml:space="preserve"><value>Beim Aktualisieren des Kundenkontostatus ist ein Fehler aufgetreten.</value></data>
+	<data name="AdminCustomerListUnblockAccountWarning" xml:space="preserve"><value>Konto entsperren</value></data>
+
+	<data name="AdminCustomerListCompletedFormat" xml:space="preserve">
+  <value>Abgeschlossen: {0}</value>
+</data>
+<data name="AdminCustomerListSegmentLabel" xml:space="preserve">
+  <value>Segment</value>
+</data>
+<data name="AdminCustomerListSegmentRegular" xml:space="preserve">
+  <value>Standard</value>
+</data>
+<data name="AdminCustomerListSegmentPremium" xml:space="preserve">
+  <value>Premium</value>
+</data>
+	<data name="AdminCustomerListBlockAccountWarning" xml:space="preserve">
+  <value>Durch diese Aktion wird das Kundenkonto deaktiviert. Der Kunde kann nicht mehr auf sein Konto zugreifen oder neue Reservierungen erstellen.</value>
+</data>
+
+
+	<data name="AdminCustomerListManagerNotes" xml:space="preserve">
+  <value>Admin-Notizen</value>
+</data>
+	<data name="AdminCustomerListNoManagerNotes" xml:space="preserve">
+  <value>Bisher wurden keine Admin-Notizen hinzugefügt.</value>
+</data>
+	<data name="AdminCustomerListStatusLabel" xml:space="preserve">
+  <value>Status</value>
+</data>
+	<data name="AdminCustomerListSearchLabel" xml:space="preserve">
+  <value>Kunden suchen</value>
+</data>
+	<data name="AdminCustomerListSortLabel" xml:space="preserve">
+  <value>Sortieren nach</value>
+</data>
+	<data name="AdminCustomerListTotalRecords" xml:space="preserve">
+  <value>Einträge insgesamt:</value>
+</data>
+	<data name="AdminCustomerListShowingResults" xml:space="preserve">
+  <value>werden angezeigt</value>
+</data>
+	<data name="AdminCustomerListTotalSpendingNote" xml:space="preserve">
+  <value>Gesamtausgaben aller Kunden</value>
+</data>
+
+	<data name="AdminCustomerListCurrentStatus" xml:space="preserve">
+  <value>Aktueller Status</value>
+</data>
+	<data name="AdminCustomerListActiveHint" xml:space="preserve">
+  <value>Ein aktives Konto ermöglicht dem Kunden, sich anzumelden und Reservierungen zu erstellen.</value>
+</data>
+	<data name="AdminCustomerListManagerNote" xml:space="preserve">
+  <value>Admin-Notiz</value>
+</data>
+	<data name="AdminCustomerListRegisteredOn" xml:space="preserve">
+  <value>registriert am</value>
+</data>
+
+	<data name="AdminCreateAppUserTitle" xml:space="preserve"><value>Anwendungsbenutzer erstellen</value></data>
+	<data name="AdminCreateAppUserFirstName" xml:space="preserve"><value>Vorname</value></data>
+	<data name="AdminCreateAppUserFirstNamePlaceholder" xml:space="preserve"><value>Vornamen eingeben</value></data>
+	<data name="AdminCreateAppUserLastName" xml:space="preserve"><value>Nachname</value></data>
+	<data name="AdminCreateAppUserLastNamePlaceholder" xml:space="preserve"><value>Nachnamen eingeben</value></data>
+	<data name="AdminCreateAppUserEmail" xml:space="preserve"><value>E-Mail</value></data>
+	<data name="AdminCreateAppUserEmailPlaceholder" xml:space="preserve"><value>E-Mail-Adresse eingeben</value></data>
+	<data name="AdminCreateAppUserPassword" xml:space="preserve"><value>Passwort</value></data>
+	<data name="AdminCreateAppUserPasswordPlaceholder" xml:space="preserve"><value>Passwort eingeben</value></data>
+	<data name="AdminCreateAppUserPhoneNumber" xml:space="preserve"><value>Telefonnummer</value></data>
+	<data name="AdminCreateAppUserPhoneNumberPlaceholder" xml:space="preserve"><value>Telefonnummer eingeben</value></data>
+	<data name="AdminCreateAppUserBack" xml:space="preserve"><value>Zurück</value></data>
+	<data name="AdminCreateAppUserSave" xml:space="preserve"><value>Speichern</value></data>
+
+	<data name="AdminCategoryListPageTitle" xml:space="preserve"><value>Kategorienliste</value></data>
+	<data name="AdminCategoryListBreadcrumb" xml:space="preserve"><value>Kategorien</value></data>
+	<data name="AdminCategoryListHeading" xml:space="preserve"><value>Unterkunftskategorien</value></data>
+	<data name="AdminCategoryListDescription" xml:space="preserve"><value>Alle für Inserate verwendeten Kategorien anzeigen, verwalten und bearbeiten.</value></data>
+	<data name="AdminCategoryListCreate" xml:space="preserve"><value>Kategorie erstellen</value></data>
+	<data name="AdminCategoryListAll" xml:space="preserve"><value>Alle</value></data>
+	<data name="AdminCategoryListSortMeta" xml:space="preserve"><value>Sortierkriterium</value></data>
+	<data name="AdminCategoryListCategory" xml:space="preserve"><value>Kategorie</value></data>
+	<data name="AdminCategoryListAccommodation" xml:space="preserve"><value>Unterkunft</value></data>
+	<data name="AdminCategoryListDescriptionColumn" xml:space="preserve"><value>Beschreibung</value></data>
+	<data name="AdminCategoryListStatus" xml:space="preserve"><value>Status</value></data>
+	<data name="AdminCategoryListActions" xml:space="preserve"><value>Aktionen</value></data>
+	<data name="AdminCategoryListEmptyMessage" xml:space="preserve"><value>Es wurden noch keine Kategorien gefunden.</value></data>
+	<data name="AdminCategoryListCreateFirst" xml:space="preserve"><value>Erste Kategorie erstellen</value></data>
+	<data name="AdminCategoryListPublishedCount" xml:space="preserve"><value>Veröffentlichte Anzahl</value></data>
+	<data name="AdminCategoryListActive" xml:space="preserve"><value>Aktiv</value></data>
+	<data name="AdminCategoryListInactive" xml:space="preserve"><value>Inaktiv</value></data>
+	<data name="AdminCategoryListEdit" xml:space="preserve"><value>Bearbeiten</value></data>
+	<data name="AdminCategoryListDelete" xml:space="preserve"><value>Löschen</value></data>
+	<data name="AdminCategoryListDeleteConfirm" xml:space="preserve"><value>Möchten Sie diese Kategorie wirklich löschen?</value></data>
+	<data name="AdminCategoryListTotalCategories" xml:space="preserve"><value>Kategorien gesamt</value></data>
+
+
+	<data name="AdminCategoryCreateTitle" xml:space="preserve"><value>Neue Kategorie erstellen</value></data>
+	<data name="AdminCategoryCreateDescription" xml:space="preserve"><value>Definieren Sie eine neue Unterkunftskategorie für Inserate.</value></data>
+	<data name="AdminCategoryCreateBackToList" xml:space="preserve"><value>Zurück zur Liste</value></data>
+
+
+	<data name="AdminCategoryCreateBasicInformation" xml:space="preserve"><value>Grundlegende Informationen</value></data>
+	<data name="AdminCategoryCreateBasicInformationDescription" xml:space="preserve"><value>Geben Sie den Namen und die Beschreibung der Kategorie ein.</value></data>
+	<data name="AdminCategoryCreateCategoryName" xml:space="preserve"><value>Kategoriename</value></data>
+	<data name="AdminCategoryCreateCategoryNamePlaceholder" xml:space="preserve"><value>z. B. Villa, Chalet, Bungalow</value></data>
+	<data name="AdminCategoryCreateDescription" xml:space="preserve"><value>Beschreibung</value></data>
+	<data name="AdminCategoryCreateDescriptionPlaceholder" xml:space="preserve"><value>Schreiben Sie eine kurze Beschreibung der Kategorie...</value></data>
+	<data name="AdminCategoryCreateIcon" xml:space="preserve"><value>Symbol</value></data>
+	<data name="AdminCategoryCreateIconDescription" xml:space="preserve"><value>Wählen Sie ein passendes Symbol für die Kategorie.</value></data>
+	<data name="AdminCategoryCreateCategoryIcon" xml:space="preserve"><value>Kategoriesymbol</value></data>
+	<data name="AdminCategoryCreatePublicationStatus" xml:space="preserve"><value>Veröffentlichungsstatus</value></data>
+	<data name="AdminCategoryCreateActive" xml:space="preserve"><value>Aktiv</value></data>
+	<data name="AdminCategoryCreateInactive" xml:space="preserve"><value>Inaktiv</value></data>
+	<data name="AdminCategoryCreateActiveHint" xml:space="preserve"><value>Die Kategorie ist auf der Website sichtbar und für Inserate auswählbar.</value></data>
+	<data name="AdminCategoryCreateInactiveHint" xml:space="preserve"><value>Die Kategorie ist ausgeblendet und kann für neue Inserate nicht ausgewählt werden.</value></data>
+	<data name="AdminCategoryCreateCancel" xml:space="preserve"><value>Abbrechen</value></data>
+	<data name="AdminCategoryCreateSave" xml:space="preserve"><value>Speichern</value></data>
+
+
+	<data name="AdminCategoryCreatePreview" xml:space="preserve"><value>Vorschau</value></data>
+	<data name="AdminCategoryCreateGuestView" xml:space="preserve"><value>Gästeansicht</value></data>
+	<data name="AdminCategoryCreateAll" xml:space="preserve"><value>Alle</value></data>
+	<data name="AdminCategoryCreateMountain" xml:space="preserve"><value>Berge</value></data>
+	<data name="AdminCategoryCreateTips" xml:space="preserve"><value>Tipps</value></data>
+	<data name="AdminCategoryCreateTipName" xml:space="preserve"><value>Wählen Sie einen kurzen, klaren Kategorienamen, nach dem Gäste leicht suchen können.</value></data>
+	<data name="AdminCategoryCreateTipDescription" xml:space="preserve"><value>Fassen Sie im Beschreibungsfeld kurz zusammen, welche Unterkunftsarten zu dieser Kategorie gehören.</value></data>
+	<data name="AdminCategoryCreateTipInactive" xml:space="preserve"><value>Wenn Sie eine Kategorie auf inaktiv setzen, werden bestehende Inserate nicht gelöscht, die Kategorie wird jedoch in den Filtern ausgeblendet.</value></data>
+
+
+	<data name="AdminCategoryCreateNamePlaceholder" xml:space="preserve"><value>Kategoriename wird hier angezeigt</value></data>
+	<data name="AdminCategoryCreateDescriptionNotAdded" xml:space="preserve"><value>Noch keine Beschreibung hinzugefügt.</value></data>
+	<data name="AdminCategoryCreateActive" xml:space="preserve"><value>Aktiv</value></data>
+	<data name="AdminCategoryCreateInactive" xml:space="preserve"><value>Inaktiv</value></data>
+	<data name="AdminCategoryCreateActiveHint" xml:space="preserve"><value>Die Kategorie ist auf der Website sichtbar und für Inserate auswählbar.</value></data>
+	<data name="AdminCategoryCreateInactiveHint" xml:space="preserve"><value>Die Kategorie ist ausgeblendet und kann für neue Inserate nicht ausgewählt werden.</value></data>
+
+
+	<data name="AdminCategoryIconHome" xml:space="preserve"><value>Haus</value></data>
+	<data name="AdminCategoryIconBeach" xml:space="preserve"><value>Strand</value></data>
+	<data name="AdminCategoryIconMountain" xml:space="preserve"><value>Berge</value></data>
+	<data name="AdminCategoryIconCity" xml:space="preserve"><value>Stadt</value></data>
+	<data name="AdminCategoryIconPool" xml:space="preserve"><value>Pool</value></data>
+	<data name="AdminCategoryIconLake" xml:space="preserve"><value>See</value></data>
+	<data name="AdminCategoryIconForest" xml:space="preserve"><value>Wald</value></data>
+	<data name="AdminCategoryIconHistoric" xml:space="preserve"><value>Historisch</value></data>
+	<data name="AdminCategoryIconLuxury" xml:space="preserve"><value>Luxus</value></data>
+	<data name="AdminCategoryIconFamily" xml:space="preserve"><value>Familie</value></data>
+	<data name="AdminCategoryIconSki" xml:space="preserve"><value>Ski</value></data>
+	<data name="AdminCategoryIconCamping" xml:space="preserve"><value>Camping</value></data>
+
+
+	<data name="AdminCategoryCreateNameRequired" xml:space="preserve"><value>Der Kategoriename ist erforderlich.</value></data>
+	<data name="AdminCategoryCreateIconRequired" xml:space="preserve"><value>Ein Kategoriesymbol ist erforderlich.</value></data>
+	<data name="AdminCategoryCreateSaving" xml:space="preserve"><value>Wird gespeichert...</value></data>
+
+
+	<data name="AdminCreateCategoryPageTitle" xml:space="preserve"><value>Neue Kategorie erstellen</value></data>
+
+
+	<data name="AdminCategoryUpdatePageTitle" xml:space="preserve"><value>Kategorie aktualisieren</value></data>
+	<data name="AdminCategoryUpdateHeading" xml:space="preserve"><value>Kategorie bearbeiten</value></data>
+	<data name="AdminCategoryUpdateDescription" xml:space="preserve"><value>Aktualisieren Sie die Angaben und den Status einer bestehenden Unterkunftskategorie.</value></data>
+	<data name="AdminCategoryUpdateBackToList" xml:space="preserve"><value>Zurück zur Liste</value></data>
+	<data name="AdminCategoryUpdateInformation" xml:space="preserve"><value>Kategorieinformationen</value></data>
+	<data name="AdminCategoryUpdateCategoryName" xml:space="preserve"><value>Kategoriename</value></data>
+	<data name="AdminCategoryUpdateDescriptionLabel" xml:space="preserve"><value>Beschreibung</value></data>
+	<data name="AdminCategoryUpdateIconKey" xml:space="preserve"><value>Symbolschlüssel</value></data>
+	<data name="AdminCategoryUpdateIconPlaceholder" xml:space="preserve"><value>z. B. fa-home, bi-house, villa</value></data>
+	<data name="AdminCategoryUpdateActiveCategory" xml:space="preserve"><value>Aktive Kategorie</value></data>
+	<data name="AdminCategoryUpdateCancel" xml:space="preserve"><value>Abbrechen</value></data>
+	<data name="AdminCategoryUpdateSaveChanges" xml:space="preserve"><value>Änderungen speichern</value></data>
+
+
+	<data name="AdminCityListPageTitle" xml:space="preserve"><value>Städteliste</value></data>
+	<data name="AdminCityListHeading" xml:space="preserve"><value>Städte</value></data>
+	<data name="AdminCityListDescription" xml:space="preserve"><value>Alle im System registrierten Städte anzeigen, verwalten und bearbeiten.</value></data>
+	<data name="AdminCityListCreate" xml:space="preserve"><value>Neue Stadt erstellen</value></data>
+
+
+	<data name="AdminCityListAllCities" xml:space="preserve"><value>Alle Städte</value></data>
+	<data name="AdminCityListSortByRegistration" xml:space="preserve"><value>Nach Registrierung sortieren</value></data>
+	<data name="AdminCityListSearchPlaceholder" xml:space="preserve"><value>Stadt oder Land suchen...</value></data>
+	<data name="AdminCityListSearchAriaLabel" xml:space="preserve"><value>Stadt suchen</value></data>
+	<data name="AdminCityListActive" xml:space="preserve"><value>Aktiv</value></data>
+	<data name="AdminCityListCountry" xml:space="preserve"><value>Land</value></data>
+	<data name="AdminCityListCity" xml:space="preserve"><value>Stadt</value></data>
+	<data name="AdminCityListDescriptionColumn" xml:space="preserve"><value>Beschreibung</value></data>
+	<data name="AdminCityListStatus" xml:space="preserve"><value>Status</value></data>
+	<data name="AdminCityListActions" xml:space="preserve"><value>Aktionen</value></data>
+	<data name="AdminCityListEmptyMessage" xml:space="preserve"><value>Es wurden noch keine Städte gefunden.</value></data>
+	<data name="AdminCityListCreateFirst" xml:space="preserve"><value>Erste Stadt erstellen</value></data>
+	<data name="AdminCityListInactive" xml:space="preserve"><value>Inaktiv</value></data>
+	<data name="AdminCityListEdit" xml:space="preserve"><value>Bearbeiten</value></data>
+	<data name="AdminCityListDelete" xml:space="preserve"><value>Löschen</value></data>
+	<data name="AdminCityListNoSearchResults" xml:space="preserve"><value>Keine Städte entsprechen Ihren Suchkriterien.</value></data>
+	<data name="AdminCityListTotal" xml:space="preserve"><value>Gesamt</value></data>
+
+
+	<data name="AdminCityListDeleteConfirm" xml:space="preserve"><value>Möchten Sie diese Stadt wirklich löschen?</value></data>
+
+
+	<data name="AdminCityCreatePageTitle" xml:space="preserve"><value>Neue Stadt erstellen</value></data>
+	<data name="AdminCityCreateHeading" xml:space="preserve"><value>Stadt hinzufügen</value></data>
+	<data name="AdminCityCreateDescription" xml:space="preserve"><value>Definieren Sie eine neue Stadt im System für Inserate.</value></data>
+	<data name="AdminCityCreateBackToList" xml:space="preserve"><value>Zurück zur Liste</value></data>
+
+
+	<data name="AdminCityCreateInformation" xml:space="preserve"><value>Stadtinformationen</value></data>
+	<data name="AdminCityCreateRequiredField" xml:space="preserve"><value>Pflichtfeld</value></data>
+	<data name="AdminCityCreateCityName" xml:space="preserve"><value>Stadtname</value></data>
+	<data name="AdminCityCreateCityNamePlaceholder" xml:space="preserve"><value>z. B. Istanbul, Antalya, Izmir</value></data>
+	<data name="AdminCityCreateCountry" xml:space="preserve"><value>Land</value></data>
+	<data name="AdminCityCreateCountryPlaceholder" xml:space="preserve"><value>z. B. Türkei, Deutschland, Frankreich</value></data>
+	<data name="AdminCityCreateDescriptionLabel" xml:space="preserve"><value>Beschreibung</value></data>
+	<data name="AdminCityCreateDescriptionPlaceholder" xml:space="preserve"><value>Schreiben Sie eine kurze Beschreibung über die Stadt...</value></data>
+	<data name="AdminCityCreateDescriptionHint" xml:space="preserve"><value>Hilft Gästen dabei, die Stadt und ihre Besonderheiten kennenzulernen.</value></data>
+	<data name="AdminCityCreateImageUrl" xml:space="preserve"><value>Bild-URL</value></data>
+	<data name="AdminCityCreateImageUrlPlaceholder" xml:space="preserve"><value>https://beispiel.de/stadtbild.jpg</value></data>
+	<data name="AdminCityCreateImageHint" xml:space="preserve"><value>Titelbild-URL, die auf Stadtkarten und in Listen angezeigt wird.</value></data>
+	<data name="AdminCityCreatePublished" xml:space="preserve"><value>Veröffentlicht</value></data>
+	<data name="AdminCityCreatePublishedHint" xml:space="preserve"><value>Die Stadt ist aktiv veröffentlicht und erscheint bei der Inseratserstellung sowie in Filtern.</value></data>
+	<data name="AdminCityCreateCancel" xml:space="preserve"><value>Abbrechen</value></data>
+	<data name="AdminCityCreateSave" xml:space="preserve"><value>Speichern</value></data>
+	<data name="AdminCityCreatePreview" xml:space="preserve"><value>Vorschau</value></data>
+	<data name="AdminCityCreateImagePreviewPlaceholder" xml:space="preserve"><value>Bildvorschau wird hier angezeigt</value></data>
+	<data name="AdminCityCreateCityNamePreview" xml:space="preserve"><value>Stadtname wird hier angezeigt</value></data>
+	<data name="AdminCityCreateCountryPreview" xml:space="preserve"><value>Länderangabe</value></data>
+	<data name="AdminCityCreateDescriptionPreview" xml:space="preserve"><value>Stadtbeschreibung wird hier angezeigt.</value></data>
+
+
+	<data name="AdminCityListDeleteConfirm" xml:space="preserve"><value>Möchten Sie diese Stadt wirklich löschen?</value></data>
+
+
+	<data name="AdminCityCreateCityNamePreview" xml:space="preserve"><value>Stadtname wird hier angezeigt</value></data>
+	<data name="AdminCityCreateCountryPreview" xml:space="preserve"><value>Länderangabe</value></data>
+	<data name="AdminCityCreateDescriptionPreview" xml:space="preserve"><value>Stadtbeschreibung wird hier angezeigt.</value></data>
+	<data name="AdminCityCreateInvalidImageUrl" xml:space="preserve"><value>Ungültige Bild-URL.</value></data>
+	<data name="AdminCityCreateImageUrlEmpty" xml:space="preserve"><value>Die Bild-URL darf nicht leer sein.</value></data>
+	<data name="AdminCityCreateImageLoading" xml:space="preserve"><value>Bild wird geladen...</value></data>
+	<data name="AdminCityCreateImageLoadError" xml:space="preserve"><value>Bild konnte nicht geladen werden.</value></data>
+	<data name="AdminCityCreateActive" xml:space="preserve"><value>Aktiv</value></data>
+	<data name="AdminCityCreateInactive" xml:space="preserve"><value>Inaktiv</value></data>
+
+
+	<data name="AdminCityUpdatePageTitle" xml:space="preserve"><value>Stadt aktualisieren</value></data>
+	<data name="AdminCityUpdateHeading" xml:space="preserve"><value>Stadt bearbeiten</value></data>
+	<data name="AdminCityUpdateDescription" xml:space="preserve"><value>Aktualisieren Sie die vorhandenen Stadtangaben, das Bild und den Veröffentlichungsstatus.</value></data>
+	<data name="AdminCityUpdateBackToList" xml:space="preserve"><value>Zurück zur Liste</value></data>
+	<data name="AdminCityUpdateInformation" xml:space="preserve"><value>Stadtinformationen</value></data>
+	<data name="AdminCityUpdateRequiredField" xml:space="preserve"><value>Pflichtfeld</value></data>
+	<data name="AdminCityUpdateCityName" xml:space="preserve"><value>Stadtname</value></data>
+	<data name="AdminCityUpdateCityNamePlaceholder" xml:space="preserve"><value>z. B. Istanbul, Antalya, Izmir</value></data>
+	<data name="AdminCityUpdateCountry" xml:space="preserve"><value>Land</value></data>
+	<data name="AdminCityUpdateCountryPlaceholder" xml:space="preserve"><value>z. B. Türkei, Deutschland, Frankreich</value></data>
+	<data name="AdminCityUpdateDescriptionLabel" xml:space="preserve"><value>Beschreibung</value></data>
+	<data name="AdminCityUpdateDescriptionPlaceholder" xml:space="preserve"><value>Schreiben Sie eine kurze Beschreibung über die Stadt...</value></data>
+	<data name="AdminCityUpdateDescriptionHint" xml:space="preserve"><value>Hilft Gästen dabei, die Stadt und ihre Besonderheiten kennenzulernen.</value></data>
+	<data name="AdminCityUpdateImageUrl" xml:space="preserve"><value>Bild-URL</value></data>
+	<data name="AdminCityUpdateImageUrlPlaceholder" xml:space="preserve"><value>https://beispiel.de/stadtbild.jpg</value></data>
+	<data name="AdminCityUpdateImageHint" xml:space="preserve"><value>Titelbild-URL, die auf Stadtkarten und in Listen angezeigt wird.</value></data>
+	<data name="AdminCityUpdatePublished" xml:space="preserve"><value>Veröffentlicht</value></data>
+	<data name="AdminCityUpdatePublishedHint" xml:space="preserve"><value>Die Stadt ist aktiv veröffentlicht und erscheint bei der Inseratserstellung sowie in Filtern.</value></data>
+	<data name="AdminCityUpdateUnsavedChanges" xml:space="preserve"><value>Es gibt ungespeicherte Änderungen.</value></data>
+	<data name="AdminCityUpdateReset" xml:space="preserve"><value>Zurücksetzen</value></data>
+	<data name="AdminCityUpdateSaveChanges" xml:space="preserve"><value>Änderungen speichern</value></data>
+	<data name="AdminCityUpdatePreview" xml:space="preserve"><value>Vorschau</value></data>
+	<data name="AdminCityUpdateImageUrlEmpty" xml:space="preserve"><value>Die Bild-URL darf nicht leer sein.</value></data>
+	<data name="AdminCityUpdateCityNamePreview" xml:space="preserve"><value>Stadtname wird hier angezeigt</value></data>
+	<data name="AdminCityUpdateCountryPreview" xml:space="preserve"><value>Länderangabe</value></data>
+	<data name="AdminCityUpdateDescriptionPreview" xml:space="preserve"><value>Stadtbeschreibung wird hier angezeigt.</value></data>
+	<data name="AdminCityUpdateDeleteCity" xml:space="preserve"><value>Stadt löschen</value></data>
+	<data name="AdminCityUpdateDeleteWarning" xml:space="preserve"><value>Das Löschen dieser Stadt ist endgültig und kann zugehörige Inserate oder Filter beeinflussen.</value></data>
+	<data name="AdminCityUpdateDeleteButton" xml:space="preserve"><value>Löschen</value></data>
+	<data name="AdminCityUpdateInvalidImageUrl" xml:space="preserve"><value>Ungültige Bild-URL.</value></data>
+	<data name="AdminCityUpdateImageLoading" xml:space="preserve"><value>Bild wird geladen...</value></data>
+	<data name="AdminCityUpdateImageLoadError" xml:space="preserve"><value>Bild konnte nicht geladen werden.</value></data>
+	<data name="AdminCityUpdateActive" xml:space="preserve"><value>Aktiv</value></data>
+	<data name="AdminCityUpdateInactive" xml:space="preserve"><value>Inaktiv</value></data>
+	<data name="AdminCityUpdateDeleteConfirm" xml:space="preserve"><value>Möchten Sie diese Stadt wirklich löschen?</value></data>
+
+
+	<data name="AdminCityUpdateLanguageSelection" xml:space="preserve"><value>Sprachauswahl</value></data>
+	<data name="AdminCityUpdateTurkish" xml:space="preserve"><value>Türkisch</value></data>
+	<data name="AdminCityUpdateEnglish" xml:space="preserve"><value>Englisch</value></data>
+	<data name="AdminCityUpdateGerman" xml:space="preserve"><value>Deutsch</value></data>
+
+	<data name="AdminCityUpdateOptionalField" xml:space="preserve"><value>Optionales Feld</value></data>
+	<data name="AdminCityUpdateRequiredError" xml:space="preserve"><value>Dieses Feld ist erforderlich.</value></data>
+	<data name="AdminCityUpdateCommonSettings" xml:space="preserve"><value>Allgemeine Einstellungen</value></data>
+	<data name="AdminCityUpdateTranslationsHint" xml:space="preserve"><value>Geben Sie den Stadtnamen und die Beschreibung für die ausgewählte Sprache ein oder aktualisieren Sie sie.</value></data>
+
+
+
+	<data name="AdminDashboardPageTitle" xml:space="preserve"><value>Admin-Dashboard</value></data>
+	<data name="AdminDashboardBreadcrumb" xml:space="preserve"><value>Admin</value></data>
+	<data name="AdminDashboardHeading" xml:space="preserve"><value>Übersicht</value></data>
+	<data name="AdminDashboardDescription" xml:space="preserve"><value>Leistungsübersicht für Inserate, Buchungen, Umsätze und Gästebewertungen.</value></data>
+	<data name="AdminDashboardGeneralPerformance" xml:space="preserve"><value>Allgemeine Leistung</value></data>
+
+	<data name="AdminDashboardTotalHouses" xml:space="preserve"><value>Häuser gesamt</value></data>
+	<data name="AdminDashboardTotalHousesNote" xml:space="preserve"><value>Alle Unterkünfte im System</value></data>
+	<data name="AdminDashboardPublishedHouses" xml:space="preserve"><value>Veröffentlichte Häuser</value></data>
+	<data name="AdminDashboardPublishedHousesNote" xml:space="preserve"><value>Für Gäste sichtbare und aktive Inserate</value></data>
+	<data name="AdminDashboardTotalCustomers" xml:space="preserve"><value>Kunden gesamt</value></data>
+	<data name="AdminDashboardTotalCustomersNote" xml:space="preserve"><value>Registrierte Gäste- und Benutzerkonten</value></data>
+	<data name="AdminDashboardTotalReservations" xml:space="preserve"><value>Buchungen gesamt</value></data>
+	<data name="AdminDashboardTotalReservationsNote" xml:space="preserve"><value>Alle erstellten Buchungsanfragen</value></data>
+	<data name="AdminDashboardPendingReservations" xml:space="preserve"><value>Ausstehende Buchungen</value></data>
+	<data name="AdminDashboardPendingReservationsNote" xml:space="preserve"><value>Buchungen, die auf Bestätigung warten</value></data>
+	<data name="AdminDashboardApprovedReservations" xml:space="preserve"><value>Bestätigte Buchungen</value></data>
+	<data name="AdminDashboardApprovedReservationsNote" xml:space="preserve"><value>Bestätigte aktive Buchungen</value></data>
+	<data name="AdminDashboardCompletedReservations" xml:space="preserve"><value>Abgeschlossene Buchungen</value></data>
+	<data name="AdminDashboardCompletedReservationsNote" xml:space="preserve"><value>Erfolgreich abgeschlossene Aufenthalte</value></data>
+	<data name="AdminDashboardTotalRevenue" xml:space="preserve"><value>Gesamtumsatz</value></data>
+	<data name="AdminDashboardTotalRevenueNote" xml:space="preserve"><value>Einnahmen aus bestätigten und abgeschlossenen Buchungen</value></data>
+	<data name="AdminDashboardAverageRating" xml:space="preserve"><value>Durchschnittsbewertung</value></data>
+	<data name="AdminDashboardApprovedReviewsNote" xml:space="preserve"><value>Durchschnittswert genehmigter Bewertungen</value></data>
+	<data name="AdminDashboardMonthlyOccupancyRate" xml:space="preserve"><value>Monatliche Auslastung</value></data>
+	<data name="AdminDashboardMonthlyOccupancyRateNote" xml:space="preserve"><value>Durchschnittliche Aufenthaltsauslastung in diesem Monat</value></data>
+
+	<data name="AdminDashboardRevenueChartTitle" xml:space="preserve"><value>Umsatzentwicklung</value></data>
+	<data name="AdminDashboardRevenueChartSubtitle" xml:space="preserve"><value>Periodische Verteilung der Buchungsumsätze</value></data>
+	<data name="AdminDashboardOccupancyChartTitle" xml:space="preserve"><value>Auslastungsentwicklung</value></data>
+	<data name="AdminDashboardOccupancyChartSubtitle" xml:space="preserve"><value>Periodische Veränderung der Auslastungsrate</value></data>
+	<data name="AdminDashboardSixMonths" xml:space="preserve"><value>Letzte 6 Monate</value></data>
+	<data name="AdminDashboardRevenueLabel" xml:space="preserve"><value>Umsatz</value></data>
+	<data name="AdminDashboardOccupancyLabel" xml:space="preserve"><value>Auslastung</value></data>
+
+	<data name="AdminDashboardReviewSummaryTitle" xml:space="preserve"><value>Bewertungsübersicht</value></data>
+	<data name="AdminDashboardReviewSummaryDescription" xml:space="preserve"><value>Kurzübersicht über Gästebewertungen und Freigabestatus.</value></data>
+	<data name="AdminDashboardTotalReviews" xml:space="preserve"><value>Bewertungen gesamt</value></data>
+	<data name="AdminDashboardApprovedReviews" xml:space="preserve"><value>Genehmigte Bewertungen</value></data>
+	<data name="AdminDashboardLast30DaysReviews" xml:space="preserve"><value>Letzte 30 Tage</value></data>
+	<data name="AdminDashboardViewReviews" xml:space="preserve"><value>Bewertungen ansehen</value></data>
+
+
+	<data name="AdminDistrictListPageTitle" xml:space="preserve"><value>Bezirksliste</value></data>
+	<data name="AdminDistrictListHeading" xml:space="preserve"><value>Bezirke</value></data>
+	<data name="AdminDistrictListDescription" xml:space="preserve"><value>Alle im System registrierten Bezirke anzeigen, verwalten und bearbeiten.</value></data>
+	<data name="AdminDistrictListPerformanceReport" xml:space="preserve"><value>Leistungsbericht</value></data>
+	<data name="AdminDistrictListCreate" xml:space="preserve"><value>Neuen Bezirk erstellen</value></data>
+
+
+	<data name="AdminDistrictListSummary" xml:space="preserve"><value>Bezirksübersicht</value></data>
+	<data name="AdminDistrictListTotalDistricts" xml:space="preserve"><value>Bezirke gesamt</value></data>
+	<data name="AdminDistrictListActive" xml:space="preserve"><value>Aktiv</value></data>
+	<data name="AdminDistrictListPassive" xml:space="preserve"><value>Inaktiv</value></data>
+	<data name="AdminDistrictListPublishedAccommodations" xml:space="preserve"><value>Veröffentlichte Unterkünfte</value></data>
+	<data name="AdminDistrictListFeatured" xml:space="preserve"><value>Hervorgehoben</value></data>
+	<data name="AdminDistrictListTotal" xml:space="preserve"><value>Gesamt</value></data>
+	<data name="AdminDistrictListTotalRevenue" xml:space="preserve"><value>Gesamtumsatz</value></data>
+	<data name="AdminDistrictListReservations" xml:space="preserve"><value>Buchungen</value></data>
+	<data name="AdminDistrictListExcludingCancellations" xml:space="preserve"><value>Ohne Stornierungen</value></data>
+	<data name="AdminDistrictListAverageRating" xml:space="preserve"><value>Durchschnittsbewertung</value></data>
+	<data name="AdminDistrictListApprovedReviews" xml:space="preserve"><value>Genehmigte Bewertungen</value></data>
+	<data name="AdminDistrictListTopEarningDistrict" xml:space="preserve"><value>Umsatzstärkster Bezirk</value></data>
+	<data name="AdminDistrictListRevenueShare" xml:space="preserve"><value>Umsatzanteil</value></data>
+	<data name="AdminDistrictListNoPaidReservationsYet" xml:space="preserve"><value>Noch keine bezahlten Buchungen vorhanden.</value></data>
+	<data name="AdminDistrictListAnalysis" xml:space="preserve"><value>Analyse</value></data>
+	<data name="AdminDistrictListDistrictMap" xml:space="preserve"><value>Bezirkskarte</value></data>
+	<data name="AdminDistrictListMapClickHint" xml:space="preserve"><value>Klicken Sie auf einen Bezirk auf der Karte, um Details anzuzeigen.</value></data>
+	<data name="AdminDistrictListNoDistrictsToDisplay" xml:space="preserve"><value>Keine Bezirke zum Anzeigen vorhanden.</value></data>
+	<data name="AdminDistrictListViennaDistrictMap" xml:space="preserve"><value>Wiener Bezirkskarte</value></data>
+	<data name="AdminDistrictListAccommodations" xml:space="preserve"><value>Unterkünfte</value></data>
+	<data name="AdminDistrictListRevenueLowToHigh" xml:space="preserve"><value>Umsatz (niedrig bis hoch)</value></data>
+	<data name="AdminDistrictListPassiveDistrict" xml:space="preserve"><value>Inaktiver Bezirk</value></data>
+	<data name="AdminDistrictListUndefinedDistrict" xml:space="preserve"><value>Undefinierter Bezirk</value></data>
+	<data name="AdminDistrictListViennaBezirkNumbers" xml:space="preserve"><value>Wiener Bezirksnummern</value></data>
+	<data name="AdminDistrictListBoundaries" xml:space="preserve"><value>Grenzen</value></data>
+	<data name="AdminDistrictListUnmappedDistricts" xml:space="preserve"><value>Nicht zugeordnete Bezirke</value></data>
+	<data name="AdminDistrictListUnmappedDistrictsReason" xml:space="preserve"><value>Kann aufgrund fehlender Koordinaten oder Grenzdefinitionen nicht auf der Karte angezeigt werden.</value></data>
+	<data name="AdminDistrictListPaidReservations" xml:space="preserve"><value>Bezahlte Buchungen</value></data>
+	<data name="AdminDistrictListTopThreeDistrictsRevenueShare" xml:space="preserve"><value>Umsatzanteil der Top-Drei-Bezirke</value></data>
+	<data name="AdminDistrictListAllDistricts" xml:space="preserve"><value>Alle Bezirke</value></data>
+	<data name="AdminDistrictListView" xml:space="preserve"><value>Ansicht</value></data>
+	<data name="AdminDistrictListCardView" xml:space="preserve"><value>Kartenansicht</value></data>
+	<data name="AdminDistrictListTableView" xml:space="preserve"><value>Tabellenansicht</value></data>
+	<data name="AdminDistrictListSearch" xml:space="preserve"><value>Suchen</value></data>
+	<data name="AdminDistrictListSearchPlaceholder" xml:space="preserve"><value>Bezirk oder Stadt suchen...</value></data>
+	<data name="AdminDistrictListStatus" xml:space="preserve"><value>Status</value></data>
+	<data name="AdminDistrictListAll" xml:space="preserve"><value>Alle</value></data>
+	<data name="AdminDistrictListSort" xml:space="preserve"><value>Sortieren</value></data>
+	<data name="AdminDistrictListSortName" xml:space="preserve"><value>Nach Name</value></data>
+	<data name="AdminDistrictListSortRevenue" xml:space="preserve"><value>Nach Umsatz</value></data>
+	<data name="AdminDistrictListSortRating" xml:space="preserve"><value>Nach Bewertung</value></data>
+	<data name="AdminDistrictListSortAccommodations" xml:space="preserve"><value>Nach Unterkünften</value></data>
+	<data name="AdminDistrictListSortReservations" xml:space="preserve"><value>Nach Buchungen</value></data>
+	<data name="AdminDistrictListFilter" xml:space="preserve"><value>Filtern</value></data>
+	<data name="AdminDistrictListClear" xml:space="preserve"><value>Zurücksetzen</value></data>
+	<data name="AdminDistrictListNoDistrictFound" xml:space="preserve"><value>Kein Bezirk gefunden.</value></data>
+	<data name="AdminDistrictListNoDistrictAddedYet" xml:space="preserve"><value>Es wurden noch keine Bezirke hinzugefügt.</value></data>
+	<data name="AdminDistrictListChangeSearchCriteria" xml:space="preserve"><value>Versuchen Sie, Ihre Such- oder Filterkriterien zu ändern.</value></data>
+	<data name="AdminDistrictListAddFirstDistrict" xml:space="preserve"><value>Ersten Bezirk hinzufügen</value></data>
+	<data name="AdminDistrictListClearFilters" xml:space="preserve"><value>Filter zurücksetzen</value></data>
+	<data name="AdminDistrictListCreate" xml:space="preserve"><value>Neuen Bezirk erstellen</value></data>
+	<data name="AdminDistrictListNoDescription" xml:space="preserve"><value>Keine Beschreibung</value></data>
+	<data name="AdminDistrictListRevenue" xml:space="preserve"><value>Umsatz</value></data>
+	<data name="AdminDistrictListRating" xml:space="preserve"><value>Bewertung</value></data>
+	<data name="AdminDistrictListAverageNightlyPrice" xml:space="preserve"><value>Durchschnittlicher Nachtpreis</value></data>
+	<data name="AdminDistrictListDetails" xml:space="preserve"><value>Details</value></data>
+	<data name="AdminDistrictListEdit" xml:space="preserve"><value>Bearbeiten</value></data>
+	<data name="AdminDistrictListDeactivate" xml:space="preserve"><value>Deaktivieren</value></data>
+	<data name="AdminDistrictListPublish" xml:space="preserve"><value>Veröffentlichen</value></data>
+	<data name="AdminDistrictListDelete" xml:space="preserve"><value>Löschen</value></data>
+	<data name="AdminDistrictListCannotDeleteDistrictWithAccommodations" xml:space="preserve"><value>Ein Bezirk mit vorhandenen Unterkünften kann nicht gelöscht werden.</value></data>
+	<data name="AdminDistrictListDistrict" xml:space="preserve"><value>Bezirk</value></data>
+	<data name="AdminDistrictListCity" xml:space="preserve"><value>Stadt</value></data>
+	<data name="AdminDistrictListActions" xml:space="preserve"><value>Aktionen</value></data>
+	<data name="AdminDistrictListCannotDeleteDistrictWithAccommodationsShort" xml:space="preserve"><value>Löschen mit Unterkünften nicht möglich</value></data>
+	<data name="AdminDistrictListClose" xml:space="preserve"><value>Schließen</value></data>
+	<data name="AdminDistrictListDistrictDetailsFor" xml:space="preserve"><value>Bezirksdetails für</value></data>
+	<data name="AdminDistrictListDistrictDetails" xml:space="preserve"><value>Bezirksdetails</value></data>
+	<data name="AdminDistrictListCreatedDate" xml:space="preserve"><value>Erstellungsdatum</value></data>
+	<data name="AdminDistrictListLocation" xml:space="preserve"><value>Standort</value></data>
+	<data name="AdminDistrictListApproximate" xml:space="preserve"><value>Ungefähr</value></data>
+	<data name="AdminDistrictListNotEntered" xml:space="preserve"><value>Nicht angegeben</value></data>
+	<data name="AdminDistrictListDeleteDistrict" xml:space="preserve"><value>Bezirk löschen</value></data>
+	<data name="AdminDistrictListDeleteWarning" xml:space="preserve"><value>Das Löschen dieses Bezirks ist endgültig und kann verknüpfte Einträge oder Filter beeinflussen.</value></data>
+	<data name="AdminDistrictListCancel" xml:space="preserve"><value>Abbrechen</value></data>
+	<data name="AdminDistrictListDeleteDistrictButton" xml:space="preserve"><value>Bezirk löschen</value></data>
+
+
+	<data name="AdminDistrictCreatePageTitle" xml:space="preserve"><value>Neuen Bezirk erstellen</value></data>
+	<data name="AdminDistrictCreateHeading" xml:space="preserve"><value>Bezirk hinzufügen</value></data>
+	<data name="AdminDistrictCreateDescription" xml:space="preserve"><value>Legen Sie einen neuen Bezirk unter einer Stadt an und fügen Sie Übersetzungen hinzu.</value></data>
+	<data name="AdminDistrictCreateDistrictList" xml:space="preserve"><value>Bezirksliste</value></data>
+	<data name="AdminDistrictCreateInformation" xml:space="preserve"><value>Bezirksinformationen</value></data>
+	<data name="AdminDistrictCreateCity" xml:space="preserve"><value>Stadt</value></data>
+	<data name="AdminDistrictCreateSelectCity" xml:space="preserve"><value>Stadt auswählen</value></data>
+	<data name="AdminDistrictCreateNameTranslations" xml:space="preserve"><value>Übersetzungen des Bezirksnamens</value></data>
+	<data name="AdminDistrictCreateNameTranslationsDescription" xml:space="preserve"><value>Geben Sie den Bezirksnamen für die unterstützten Sprachen ein.</value></data>
+	<data name="AdminDistrictCreateDistrictNameTr" xml:space="preserve"><value>Bezirksname (Türkisch)</value></data>
+	<data name="AdminDistrictCreateDistrictNameEn" xml:space="preserve"><value>Bezirksname (Englisch)</value></data>
+	<data name="AdminDistrictCreateDistrictNameDe" xml:space="preserve"><value>Bezirksname (Deutsch)</value></data>
+	<data name="AdminDistrictCreateDescriptionTranslations" xml:space="preserve"><value>Beschreibungsübersetzungen</value></data>
+	<data name="AdminDistrictCreateDescriptionTranslationsDescription" xml:space="preserve"><value>Geben Sie die Bezirksbeschreibung für die unterstützten Sprachen ein.</value></data>
+	<data name="AdminDistrictCreateDescriptionTr" xml:space="preserve"><value>Beschreibung (Türkisch)</value></data>
+	<data name="AdminDistrictCreateDescriptionEn" xml:space="preserve"><value>Beschreibung (Englisch)</value></data>
+	<data name="AdminDistrictCreateDescriptionDe" xml:space="preserve"><value>Beschreibung (Deutsch)</value></data>
+	<data name="AdminDistrictCreateDescriptionPlaceholderTr" xml:space="preserve"><value>İlçe hakkında kısa bir Türkçe açıklama yazın...</value></data>
+	<data name="AdminDistrictCreateDescriptionPlaceholderEn" xml:space="preserve"><value>Write a short English description about the district...</value></data>
+	<data name="AdminDistrictCreateDescriptionPlaceholderDe" xml:space="preserve"><value>Schreiben Sie eine kurze deutsche Beschreibung über den Bezirk...</value></data>
+	<data name="AdminDistrictCreateImageUrl" xml:space="preserve"><value>Bild-URL</value></data>
+	<data name="AdminDistrictCreateLatitude" xml:space="preserve"><value>Breitengrad (Latitude)</value></data>
+	<data name="AdminDistrictCreateLongitude" xml:space="preserve"><value>Längengrad (Longitude)</value></data>
+	<data name="AdminDistrictCreateOptional" xml:space="preserve"><value>Optional</value></data>
+	<data name="AdminDistrictCreateCoordinateHint" xml:space="preserve"><value>Geben Sie Koordinaten in Dezimalgrad für die Kartenansicht ein (z. B. 41.0082).</value></data>
+	<data name="AdminDistrictCreateActiveDistrict" xml:space="preserve"><value>Aktiver Bezirk</value></data>
+	<data name="AdminDistrictCreateCancel" xml:space="preserve"><value>Abbrechen</value></data>
+	<data name="AdminDistrictCreateSave" xml:space="preserve"><value>Speichern</value></data>
+
+
+	<data name="AdminDistrictUpdatePageTitle" xml:space="preserve"><value>Bezirk aktualisieren</value></data>
+	<data name="AdminDistrictUpdateHeading" xml:space="preserve"><value>Bezirk bearbeiten</value></data>
+	<data name="AdminDistrictUpdateDescription" xml:space="preserve"><value>Aktualisieren Sie bestehende Bezirksdaten, Sprachübersetzungen, Koordinaten und den Status.</value></data>
+	<data name="AdminDistrictUpdateDistrictList" xml:space="preserve"><value>Bezirksliste</value></data>
+	<data name="AdminDistrictUpdateInformation" xml:space="preserve"><value>Bezirksinformationen</value></data>
+	<data name="AdminDistrictUpdateCity" xml:space="preserve"><value>Stadt</value></data>
+	<data name="AdminDistrictUpdateSelectCity" xml:space="preserve"><value>Stadt auswählen</value></data>
+	<data name="AdminDistrictUpdateNameTranslations" xml:space="preserve"><value>Übersetzungen des Bezirksnamens</value></data>
+	<data name="AdminDistrictUpdateNameTranslationsDescription" xml:space="preserve"><value>Aktualisieren Sie den Bezirksnamen für die unterstützten Sprachen.</value></data>
+	<data name="AdminDistrictUpdateDistrictNameTr" xml:space="preserve"><value>Bezirksname (Türkisch)</value></data>
+	<data name="AdminDistrictUpdateDistrictNameEn" xml:space="preserve"><value>Bezirksname (Englisch)</value></data>
+	<data name="AdminDistrictUpdateDistrictNameDe" xml:space="preserve"><value>Bezirksname (Deutsch)</value></data>
+	<data name="AdminDistrictUpdateDescriptionTranslations" xml:space="preserve"><value>Beschreibungsübersetzungen</value></data>
+	<data name="AdminDistrictUpdateDescriptionTranslationsDescription" xml:space="preserve"><value>Aktualisieren Sie die Bezirksbeschreibung für die unterstützten Sprachen.</value></data>
+	<data name="AdminDistrictUpdateDescriptionTr" xml:space="preserve"><value>Beschreibung (Türkisch)</value></data>
+	<data name="AdminDistrictUpdateDescriptionEn" xml:space="preserve"><value>Beschreibung (Englisch)</value></data>
+	<data name="AdminDistrictUpdateDescriptionDe" xml:space="preserve"><value>Beschreibung (Deutsch)</value></data>
+	<data name="AdminDistrictUpdateImageUrl" xml:space="preserve"><value>Bild-URL</value></data>
+	<data name="AdminDistrictUpdateLatitude" xml:space="preserve"><value>Breitengrad (Latitude)</value></data>
+	<data name="AdminDistrictUpdateLongitude" xml:space="preserve"><value>Längengrad (Longitude)</value></data>
+	<data name="AdminDistrictUpdateOptional" xml:space="preserve"><value>Optional</value></data>
+	<data name="AdminDistrictUpdateCoordinateHint" xml:space="preserve"><value>Geben Sie Koordinaten in Dezimalgrad für die Kartenansicht ein (z. B. 41.0082).</value></data>
+	<data name="AdminDistrictUpdateActiveDistrict" xml:space="preserve"><value>Aktiver Bezirk</value></data>
+	<data name="AdminDistrictUpdateCancel" xml:space="preserve"><value>Abbrechen</value></data>
+	<data name="AdminDistrictUpdateSave" xml:space="preserve"><value>Änderungen speichern</value></data>
+
+
+	<data name="AdminDistrictReportPageTitle" xml:space="preserve"><value>Bezirks-Leistungsbericht</value></data>
+	<data name="AdminDistrictReportHeading" xml:space="preserve"><value>Bezirksbericht</value></data>
+	<data name="AdminDistrictReportDescription" xml:space="preserve"><value>Analysieren Sie Unterkunftsanzahl, Buchungsvolumen und Umsatzverteilung nach Bezirk.</value></data>
+	<data name="AdminDistrictReportDistrictManagement" xml:space="preserve"><value>Bezirksverwaltung</value></data>
+	<data name="AdminDistrictReportTotalDistricts" xml:space="preserve"><value>Bezirke gesamt</value></data>
+	<data name="AdminDistrictReportTotalAccommodations" xml:space="preserve"><value>Unterkünfte gesamt</value></data>
+	<data name="AdminDistrictReportPublishedAccommodations" xml:space="preserve"><value>Veröffentlichte Unterkünfte</value></data>
+	<data name="AdminDistrictReportAverageNightlyPrice" xml:space="preserve"><value>Durchschnittlicher Nachtpreis</value></data>
+	<data name="AdminDistrictReportTotalRevenue" xml:space="preserve"><value>Gesamtumsatz</value></data>
+	<data name="AdminDistrictReportSectionTitle" xml:space="preserve"><value>Leistungsdetails auf Bezirksebene</value></data>
+	<data name="AdminDistrictReportSectionDescription" xml:space="preserve"><value>Status, Inseratsanzahl, Buchungsanzahl und Gesamteinnahmen für jeden Bezirk.</value></data>
+	<data name="AdminDistrictReportDistrict" xml:space="preserve"><value>Bezirk</value></data>
+	<data name="AdminDistrictReportStatus" xml:space="preserve"><value>Status</value></data>
+	<data name="AdminDistrictReportAccommodations" xml:space="preserve"><value>Unterkünfte</value></data>
+	<data name="AdminDistrictReportPublished" xml:space="preserve"><value>Veröffentlicht</value></data>
+	<data name="AdminDistrictReportReservations" xml:space="preserve"><value>Buchungen</value></data>
+	<data name="AdminDistrictReportRevenue" xml:space="preserve"><value>Umsatz</value></data>
+	<data name="AdminDistrictReportActive" xml:space="preserve"><value>Aktiv</value></data>
+	<data name="AdminDistrictReportPassive" xml:space="preserve"><value>Inaktiv</value></data>
+	<data name="AdminDistrictReportGrandTotal" xml:space="preserve"><value>Gesamtsumme</value></data>
+
+
+	<data name="AdminHouseListPageTitle" xml:space="preserve"><value>Unterkunftsliste</value></data>
+	<data name="AdminHouseListHeading" xml:space="preserve"><value>Häuser &amp; Inserate</value></data>
+	<data name="AdminHouseListDescription" xml:space="preserve"><value>Alle Unterkunftsinserate im System anzeigen, verwalten und deren Status aktualisieren.</value></data>
+	<data name="AdminHouseListCreate" xml:space="preserve"><value>Neues Inserat erstellen</value></data>
+	<data name="AdminHouseListAllHouses" xml:space="preserve"><value>Alle Inserate</value></data>
+	<data name="AdminHouseListRecords" xml:space="preserve"><value>Einträge</value></data>
+	<data name="AdminHouseListImage" xml:space="preserve"><value>Bild</value></data>
+	<data name="AdminHouseListAccommodation" xml:space="preserve"><value>Unterkunft</value></data>
+	<data name="AdminHouseListDistrict" xml:space="preserve"><value>Bezirk</value></data>
+	<data name="AdminHouseListCategory" xml:space="preserve"><value>Kategorie</value></data>
+	<data name="AdminHouseListPrice" xml:space="preserve"><value>Preis</value></data>
+	<data name="AdminHouseListCapacity" xml:space="preserve"><value>Kapazität</value></data>
+	<data name="AdminHouseListStatus" xml:space="preserve"><value>Status</value></data>
+	<data name="AdminHouseListActions" xml:space="preserve"><value>Aktionen</value></data>
+	<data name="AdminHouseListPerson" xml:space="preserve"><value>Person</value></data>
+	<data name="AdminHouseListPublished" xml:space="preserve"><value>Veröffentlicht</value></data>
+	<data name="AdminHouseListNotPublished" xml:space="preserve"><value>Nicht veröffentlicht</value></data>
+	<data name="AdminHouseListEdit" xml:space="preserve"><value>Bearbeiten</value></data>
+	<data name="AdminHouseListDelete" xml:space="preserve"><value>Löschen</value></data>
+	<data name="AdminHouseListDeleteConfirmation" xml:space="preserve"><value>Möchten Sie dieses Inserat wirklich löschen?</value></data>
+	<data name="AdminHouseListAmenities" xml:space="preserve"><value>Ausstattung</value></data>
+
+
+	<data name="AdminHouseCreatePageTitle" xml:space="preserve"><value>Neues Inserat erstellen</value></data>
+	<data name="AdminHouseCreateHeading" xml:space="preserve"><value>Inserat hinzufügen</value></data>
+	<data name="AdminHouseCreateDescription" xml:space="preserve"><value>Erstellen Sie ein neues Unterkunftsinserat im System und geben Sie Details sowie Übersetzungen ein.</value></data>
+	<data name="AdminHouseCreateHouseList" xml:space="preserve"><value>Inseratsliste</value></data>
+	<data name="AdminHouseCreateInformation" xml:space="preserve"><value>Inseratsinformationen</value></data>
+	<data name="AdminHouseCreateTitleTranslations" xml:space="preserve"><value>Titelübersetzungen</value></data>
+	<data name="AdminHouseCreateTitleTranslationsDescription" xml:space="preserve"><value>Geben Sie den Inseratstitel für die unterstützten Sprachen ein.</value></data>
+	<data name="AdminHouseCreateTitleTr" xml:space="preserve"><value>Titel (Türkisch)</value></data>
+	<data name="AdminHouseCreateTitleEn" xml:space="preserve"><value>Titel (Englisch)</value></data>
+	<data name="AdminHouseCreateTitleDe" xml:space="preserve"><value>Titel (Deutsch)</value></data>
+	<data name="AdminHouseCreateTitlePlaceholderTr" xml:space="preserve"><value>z. B. Boğaz Manzaralı Lüks Daire</value></data>
+	<data name="AdminHouseCreateTitlePlaceholderEn" xml:space="preserve"><value>z. B. Luxury Apartment with Bosphorus View</value></data>
+	<data name="AdminHouseCreateTitlePlaceholderDe" xml:space="preserve"><value>z. B. Luxuswohnung mit Bosporusblick</value></data>
+	<data name="AdminHouseCreateDescriptionTranslations" xml:space="preserve"><value>Beschreibungsübersetzungen</value></data>
+	<data name="AdminHouseCreateDescriptionTranslationsDescription" xml:space="preserve"><value>Geben Sie die Inseratsbeschreibung für die unterstützten Sprachen ein.</value></data>
+	<data name="AdminHouseCreateDescriptionTr" xml:space="preserve"><value>Beschreibung (Türkisch)</value></data>
+	<data name="AdminHouseCreateDescriptionEn" xml:space="preserve"><value>Beschreibung (Englisch)</value></data>
+	<data name="AdminHouseCreateDescriptionDe" xml:space="preserve"><value>Beschreibung (Deutsch)</value></data>
+	<data name="AdminHouseCreateCity" xml:space="preserve"><value>Stadt</value></data>
+	<data name="AdminHouseCreateSelectCity" xml:space="preserve"><value>Stadt auswählen</value></data>
+	<data name="AdminHouseCreateCategory" xml:space="preserve"><value>Kategorie</value></data>
+	<data name="AdminHouseCreateSelectCategory" xml:space="preserve"><value>Kategorie auswählen</value></data>
+	<data name="AdminHouseCreateDistrict" xml:space="preserve"><value>Bezirk</value></data>
+	<data name="AdminHouseCreateSelectDistrict" xml:space="preserve"><value>Bezirk auswählen</value></data>
+	<data name="AdminHouseCreateAddress" xml:space="preserve"><value>Adresse</value></data>
+	<data name="AdminHouseCreatePricePerNight" xml:space="preserve"><value>Preis pro Nacht</value></data>
+	<data name="AdminHouseCreateGuestCapacity" xml:space="preserve"><value>Gästekapazität</value></data>
+	<data name="AdminHouseCreateBedroomCount" xml:space="preserve"><value>Anzahl Schlafzimmer</value></data>
+	<data name="AdminHouseCreateBedCount" xml:space="preserve"><value>Anzahl Betten</value></data>
+	<data name="AdminHouseCreateBathroomCount" xml:space="preserve"><value>Anzahl Badezimmer</value></data>
+	<data name="AdminHouseCreateSquareMeters" xml:space="preserve"><value>Quadratmeter (m²)</value></data>
+	<data name="AdminHouseCreateCoverImageUrl" xml:space="preserve"><value>Titelbild-URL</value></data>
+	<data name="AdminHouseCreateOtherImages" xml:space="preserve"><value>Weitere Bilder</value></data>
+	<data name="AdminHouseCreateImagePlaceholder1" xml:space="preserve"><value>https://beispiel.de/bild-1.jpg</value></data>
+	<data name="AdminHouseCreateImagePlaceholder2" xml:space="preserve"><value>https://beispiel.de/bild-2.jpg</value></data>
+	<data name="AdminHouseCreateImagePlaceholder3" xml:space="preserve"><value>https://beispiel.de/bild-3.jpg</value></data>
+	<data name="AdminHouseCreateAmenities" xml:space="preserve"><value>Ausstattung</value></data>
+	<data name="AdminHouseCreateAmenitiesHint" xml:space="preserve"><value>Wählen Sie die verfügbare Ausstattung der Unterkunft aus.</value></data>
+	<data name="AdminHouseCreateActive" xml:space="preserve"><value>Aktiv</value></data>
+	<data name="AdminHouseCreatePublished" xml:space="preserve"><value>Veröffentlicht</value></data>
+	<data name="AdminHouseCreateFeatured" xml:space="preserve"><value>Hervorgehoben</value></data>
+	<data name="AdminHouseCreateCancel" xml:space="preserve"><value>Abbrechen</value></data>
+	<data name="AdminHouseCreateSave" xml:space="preserve"><value>Speichern</value></data>
+
+
+	<data name="AdminHouseUpdatePageTitle" xml:space="preserve"><value>Inserat aktualisieren</value></data>
+	<data name="AdminHouseUpdateHeading" xml:space="preserve"><value>Inserat bearbeiten</value></data>
+	<data name="AdminHouseUpdateDescription" xml:space="preserve"><value>Aktualisieren Sie Details, Übersetzungen, Bilder und Status des bestehenden Unterkunftsinserats.</value></data>
+	<data name="AdminHouseUpdateHouseList" xml:space="preserve"><value>Inseratsliste</value></data>
+	<data name="AdminHouseUpdateInformation" xml:space="preserve"><value>Inseratsinformationen</value></data>
+	<data name="AdminHouseUpdateTitleTranslations" xml:space="preserve"><value>Titelübersetzungen</value></data>
+	<data name="AdminHouseUpdateTitleTranslationsDescription" xml:space="preserve"><value>Aktualisieren Sie den Inseratstitel für die unterstützten Sprachen.</value></data>
+	<data name="AdminHouseUpdateTitleTr" xml:space="preserve"><value>Titel (Türkisch)</value></data>
+	<data name="AdminHouseUpdateTitleEn" xml:space="preserve"><value>Titel (Englisch)</value></data>
+	<data name="AdminHouseUpdateTitleDe" xml:space="preserve"><value>Titel (Deutsch)</value></data>
+	<data name="AdminHouseUpdateTitlePlaceholderTr" xml:space="preserve"><value>z. B. Boğaz Manzaralı Lüks Daire</value></data>
+	<data name="AdminHouseUpdateTitlePlaceholderEn" xml:space="preserve"><value>z. B. Luxury Apartment with Bosphorus View</value></data>
+	<data name="AdminHouseUpdateTitlePlaceholderDe" xml:space="preserve"><value>z. B. Luxuswohnung mit Bosporusblick</value></data>
+	<data name="AdminHouseUpdateDescriptionTranslations" xml:space="preserve"><value>Beschreibungsübersetzungen</value></data>
+	<data name="AdminHouseUpdateDescriptionTranslationsDescription" xml:space="preserve"><value>Aktualisieren Sie die Inseratsbeschreibung für die unterstützten Sprachen.</value></data>
+	<data name="AdminHouseUpdateDescriptionTr" xml:space="preserve"><value>Beschreibung (Türkisch)</value></data>
+	<data name="AdminHouseUpdateDescriptionEn" xml:space="preserve"><value>Beschreibung (Englisch)</value></data>
+	<data name="AdminHouseUpdateDescriptionDe" xml:space="preserve"><value>Beschreibung (Deutsch)</value></data>
+	<data name="AdminHouseUpdateCity" xml:space="preserve"><value>Stadt</value></data>
+	<data name="AdminHouseUpdateSelectCity" xml:space="preserve"><value>Stadt auswählen</value></data>
+	<data name="AdminHouseUpdateCategory" xml:space="preserve"><value>Kategorie</value></data>
+	<data name="AdminHouseUpdateSelectCategory" xml:space="preserve"><value>Kategorie auswählen</value></data>
+	<data name="AdminHouseUpdateDistrict" xml:space="preserve"><value>Bezirk</value></data>
+	<data name="AdminHouseUpdateSelectDistrict" xml:space="preserve"><value>Bezirk auswählen</value></data>
+	<data name="AdminHouseUpdateAddress" xml:space="preserve"><value>Adresse</value></data>
+	<data name="AdminHouseUpdatePricePerNight" xml:space="preserve"><value>Preis pro Nacht</value></data>
+	<data name="AdminHouseUpdateGuestCapacity" xml:space="preserve"><value>Gästekapazität</value></data>
+	<data name="AdminHouseUpdateBedroomCount" xml:space="preserve"><value>Anzahl Schlafzimmer</value></data>
+	<data name="AdminHouseUpdateBedCount" xml:space="preserve"><value>Anzahl Betten</value></data>
+	<data name="AdminHouseUpdateBathroomCount" xml:space="preserve"><value>Anzahl Badezimmer</value></data>
+	<data name="AdminHouseUpdateSquareMeters" xml:space="preserve"><value>Quadratmeter (m²)</value></data>
+	<data name="AdminHouseUpdateCoverImageUrl" xml:space="preserve"><value>Titelbild-URL</value></data>
+	<data name="AdminHouseUpdateOtherImages" xml:space="preserve"><value>Weitere Bilder</value></data>
+	<data name="AdminHouseUpdateImagePlaceholder1" xml:space="preserve"><value>https://beispiel.de/bild-1.jpg</value></data>
+	<data name="AdminHouseUpdateImagePlaceholder2" xml:space="preserve"><value>https://beispiel.de/bild-2.jpg</value></data>
+	<data name="AdminHouseUpdateImagePlaceholder3" xml:space="preserve"><value>https://beispiel.de/bild-3.jpg</value></data>
+	<data name="AdminHouseUpdateAmenities" xml:space="preserve"><value>Ausstattung</value></data>
+	<data name="AdminHouseUpdateAmenitiesHint" xml:space="preserve"><value>Wählen Sie die verfügbare Ausstattung der Unterkunft aus oder aktualisieren Sie sie.</value></data>
+	<data name="AdminHouseUpdateActive" xml:space="preserve"><value>Aktiv</value></data>
+	<data name="AdminHouseUpdatePublished" xml:space="preserve"><value>Veröffentlicht</value></data>
+	<data name="AdminHouseUpdateFeatured" xml:space="preserve"><value>Hervorgehoben</value></data>
+	<data name="AdminHouseUpdateCancel" xml:space="preserve"><value>Abbrechen</value></data>
+	<data name="AdminHouseUpdateSave" xml:space="preserve"><value>Änderungen speichern</value></data>
+
+
+	<data name="AdminShowcasePageTitle" xml:space="preserve"><value>Schaufensterverwaltung</value></data>
+	<data name="AdminShowcaseHeading" xml:space="preserve"><value>Schaufenster &amp; Veröffentlichungsstatus</value></data>
+	<data name="AdminShowcaseDescription" xml:space="preserve"><value>Verwalten Sie Schaufenster-Sichtbarkeit und Veröffentlichungsstatus für Unterkunftsinserate.</value></data>
+	<data name="AdminShowcaseHouseManagement" xml:space="preserve"><value>Inseratsverwaltung</value></data>
+	<data name="AdminShowcaseTotalAccommodations" xml:space="preserve"><value>Unterkünfte gesamt</value></data>
+	<data name="AdminShowcaseAllListingsInSystem" xml:space="preserve"><value>Alle Inserate im System</value></data>
+	<data name="AdminShowcasePublished" xml:space="preserve"><value>Veröffentlicht</value></data>
+	<data name="AdminShowcaseListingsVisibleToVisitors" xml:space="preserve"><value>Für Besucher sichtbare Inserate</value></data>
+	<data name="AdminShowcaseFeatured" xml:space="preserve"><value>Hervorgehoben</value></data>
+	<data name="AdminShowcaseListingsDisplayedOnShowcase" xml:space="preserve"><value>Im Schaufenster angezeigte Inserate</value></data>
+	<data name="AdminShowcaseDraft" xml:space="preserve"><value>Entwurf</value></data>
+	<data name="AdminShowcaseNotYetPublished" xml:space="preserve"><value>Noch nicht veröffentlicht</value></data>
+	<data name="AdminShowcaseAccommodationListings" xml:space="preserve"><value>Unterkunftsinserate</value></data>
+	<data name="AdminShowcaseManageShowcaseAndPublicationStatus" xml:space="preserve"><value>Verwalten Sie hier Schaufenster- und Veröffentlichungsstatus für jedes Inserat.</value></data>
+	<data name="AdminShowcaseOnShowcase" xml:space="preserve"><value>Im Schaufenster</value></data>
+	<data name="AdminShowcaseNight" xml:space="preserve"><value>Nacht</value></data>
+	<data name="AdminShowcaseGuests" xml:space="preserve"><value>Gäste</value></data>
+	<data name="AdminShowcaseActive" xml:space="preserve"><value>Aktiv</value></data>
+	<data name="AdminShowcasePassive" xml:space="preserve"><value>Inaktiv</value></data>
+	<data name="AdminShowcaseActivateAccommodationFirst" xml:space="preserve"><value>Inserat zuerst aktivieren</value></data>
+	<data name="AdminShowcasePublishAccommodationFirst" xml:space="preserve"><value>Inserat zuerst veröffentlichen</value></data>
+	<data name="AdminShowcaseRemoveFromShowcase" xml:space="preserve"><value>Aus Schaufenster entfernen</value></data>
+	<data name="AdminShowcaseAddToShowcase" xml:space="preserve"><value>Zum Schaufenster hinzufügen</value></data>
+	<data name="AdminShowcaseUnpublish" xml:space="preserve"><value>Zurückziehen</value></data>
+	<data name="AdminShowcasePublish" xml:space="preserve"><value>Veröffentlichen</value></data>
+	<data name="AdminShowcaseNoAccommodationListingsYet" xml:space="preserve"><value>Noch keine Unterkunftsinserate vorhanden.</value></data>
+
+
+	<data name="AdminShowcaseHouseAddedToShowcase" xml:space="preserve"><value>Inserat zum Schaufenster hinzugefügt.</value></data>
+	<data name="AdminShowcaseHouseRemovedFromShowcase" xml:space="preserve"><value>Inserat aus dem Schaufenster entfernt.</value></data>
+
+
+	<data name="AdminHouseListStatsAria" xml:space="preserve"><value>Unterkunftsstatistiken</value></data>
+	<data name="AdminHouseListStatTotal" xml:space="preserve"><value>Unterkünfte gesamt</value></data>
+	<data name="AdminHouseListStatTotalNote" xml:space="preserve"><value>Alle im System registrierten Inserate</value></data>
+	<data name="AdminHouseListStatPublished" xml:space="preserve"><value>Veröffentlicht</value></data>
+	<data name="AdminHouseListStatPublishedNote" xml:space="preserve"><value>Für Gästebuchungen geöffnet</value></data>
+	<data name="AdminHouseListStatUnpublished" xml:space="preserve"><value>Nicht veröffentlicht</value></data>
+	<data name="AdminHouseListStatUnpublishedNote" xml:space="preserve"><value>Entwürfe oder inaktive Inserate</value></data>
+	<data name="AdminHouseListStatActive" xml:space="preserve"><value>Aktive Einträge</value></data>
+	<data name="AdminHouseListStatActiveNote" xml:space="preserve"><value>Im System als aktiv markiert</value></data>
+	<data name="AdminHouseListFilterTitleLabel" xml:space="preserve"><value>Unterkunft suchen</value></data>
+	<data name="AdminHouseListFilterTitlePlaceholder" xml:space="preserve"><value>Nach Inseratstitel suchen...</value></data>
+	<data name="AdminHouseListFilterLocationLabel" xml:space="preserve"><value>Stadt / Bezirk</value></data>
+	<data name="AdminHouseListFilterLocationPlaceholder" xml:space="preserve"><value>Stadt oder Bezirk eingeben...</value></data>
+	<data name="AdminHouseListFilterStatusLabel" xml:space="preserve"><value>Veröffentlichungsstatus</value></data>
+	<data name="AdminHouseListFilterStatusAll" xml:space="preserve"><value>Alle Status</value></data>
+	<data name="AdminHouseListFilterCategoryLabel" xml:space="preserve"><value>Kategorie</value></data>
+	<data name="AdminHouseListFilterCategoryAll" xml:space="preserve"><value>Alle Kategorien</value></data>
+	<data name="AdminHouseListClearFilters" xml:space="preserve"><value>Filter zurücksetzen</value></data>
+	<data name="AdminHouseListPerNight" xml:space="preserve"><value>Nacht</value></data>
+	<data name="AdminHouseListFilterEmptyTitle" xml:space="preserve"><value>Keine passenden Unterkünfte gefunden</value></data>
+	<data name="AdminHouseListFilterEmptyDescription" xml:space="preserve"><value>Versuchen Sie, Ihre Suchkriterien anzupassen oder die Filter zurückzusetzen.</value></data>
+	<data name="AdminHouseListEmptyTitle" xml:space="preserve"><value>Noch keine Unterkünfte hinzugefügt</value></data>
+	<data name="AdminHouseListEmptyDescription" xml:space="preserve"><value>Beginnen Sie damit, Ihr erstes Unterkunftsinserat für die Plattform zu erstellen.</value></data>
+
+
+	<data name="AdminCreateHousePageTitle" xml:space="preserve"><value>Neues Inserat erstellen</value></data>
+	<data name="AdminCreateHouseHeading" xml:space="preserve"><value>Inserat hinzufügen</value></data>
+	<data name="AdminCreateHouseDescription" xml:space="preserve"><value>Fügen Sie ein neues Unterkunftsinserat hinzu und legen Sie Details sowie Übersetzungen fest.</value></data>
+	<data name="AdminCreateHouseBackToList" xml:space="preserve"><value>Zurück zur Liste</value></data>
+	<data name="AdminCreateHouseSectionBasic" xml:space="preserve"><value>Basisinformationen</value></data>
+	<data name="AdminCreateHouseSectionBasicDesc" xml:space="preserve"><value>Geben Sie Titel- und Beschreibungsübersetzungen für das Inserat ein.</value></data>
+	<data name="AdminCreateHouseTitleTranslations" xml:space="preserve"><value>Titelübersetzungen</value></data>
+	<data name="AdminCreateHouseMultiLangHint" xml:space="preserve"><value>Hinterlegen Sie Inhalte in allen unterstützten Sprachen für ein besseres Gästeerlebnis.</value></data>
+	<data name="AdminCreateHouseTitleTr" xml:space="preserve"><value>Titel (Türkisch)</value></data>
+	<data name="AdminCreateHouseTitleTrPlaceholder" xml:space="preserve"><value>z. B. Boğaz Manzaralı Lüks Daire</value></data>
+	<data name="AdminCreateHouseTitleEn" xml:space="preserve"><value>Titel (Englisch)</value></data>
+	<data name="AdminCreateHouseTitleEnPlaceholder" xml:space="preserve"><value>z. B. Luxury Apartment with Bosphorus View</value></data>
+	<data name="AdminCreateHouseTitleDe" xml:space="preserve"><value>Titel (Deutsch)</value></data>
+	<data name="AdminCreateHouseTitleDePlaceholder" xml:space="preserve"><value>z. B. Luxuswohnung mit Bosporusblick</value></data>
+	<data name="AdminCreateHouseDescriptionTranslations" xml:space="preserve"><value>Beschreibungsübersetzungen</value></data>
+	<data name="AdminCreateHouseDescriptionHint" xml:space="preserve"><value>Beschreiben Sie die Highlights und Atmosphäre der Unterkunft.</value></data>
+	<data name="AdminCreateHouseDescriptionTr" xml:space="preserve"><value>Beschreibung (Türkisch)</value></data>
+	<data name="AdminCreateHouseDescriptionTrPlaceholder" xml:space="preserve"><value>İlan hakkında kısa bir Türkçe açıklama yazın...</value></data>
+	<data name="AdminCreateHouseDescriptionEn" xml:space="preserve"><value>Beschreibung (Englisch)</value></data>
+	<data name="AdminCreateHouseDescriptionEnPlaceholder" xml:space="preserve"><value>Write a short English description about the listing...</value></data>
+	<data name="AdminCreateHouseDescriptionDe" xml:space="preserve"><value>Beschreibung (Deutsch)</value></data>
+	<data name="AdminCreateHouseDescriptionDePlaceholder" xml:space="preserve"><value>Schreiben Sie eine kurze deutsche Beschreibung über das Inserat...</value></data>
+	<data name="AdminCreateHouseSectionLocation" xml:space="preserve"><value>Standort &amp; Kategorie</value></data>
+	<data name="AdminCreateHouseSectionLocationDesc" xml:space="preserve"><value>Wählen Sie Stadt, Bezirk, Kategorie und die vollständige Adresse.</value></data>
+	<data name="AdminCreateHouseCity" xml:space="preserve"><value>Stadt</value></data>
+	<data name="AdminCreateHouseSelectCity" xml:space="preserve"><value>Stadt auswählen</value></data>
+	<data name="AdminCreateHouseDistrict" xml:space="preserve"><value>Bezirk</value></data>
+	<data name="AdminCreateHouseSelectDistrict" xml:space="preserve"><value>Bezirk auswählen</value></data>
+	<data name="AdminCreateHouseCategory" xml:space="preserve"><value>Kategorie</value></data>
+	<data name="AdminCreateHouseSelectCategory" xml:space="preserve"><value>Kategorie auswählen</value></data>
+	<data name="AdminCreateHouseAddress" xml:space="preserve"><value>Adresse</value></data>
+	<data name="AdminCreateHouseAddressPlaceholder" xml:space="preserve"><value>Straße, Hausnummer und Postleitzahl...</value></data>
+	<data name="AdminCreateHouseSectionSpecs" xml:space="preserve"><value>Ausstattungsdaten &amp; Preis</value></data>
+	<data name="AdminCreateHouseSectionSpecsDesc" xml:space="preserve"><value>Geben Sie Nachtpreis, Kapazität, Zimmeranzahl und Fläche an.</value></data>
+	<data name="AdminCreateHousePricePerNight" xml:space="preserve"><value>Preis pro Nacht</value></data>
+	<data name="AdminCreateHouseGuestCapacity" xml:space="preserve"><value>Gästekapazität</value></data>
+	<data name="AdminCreateHouseBedroomCount" xml:space="preserve"><value>Anzahl Schlafzimmer</value></data>
+	<data name="AdminCreateHouseBedCount" xml:space="preserve"><value>Anzahl Betten</value></data>
+	<data name="AdminCreateHouseBathroomCount" xml:space="preserve"><value>Anzahl Badezimmer</value></data>
+	<data name="AdminCreateHouseAreaSquareMeters" xml:space="preserve"><value>Fläche (m²)</value></data>
+	<data name="AdminCreateHouseSectionMedia" xml:space="preserve"><value>Medien &amp; Galerie</value></data>
+	<data name="AdminCreateHouseSectionMediaDesc" xml:space="preserve"><value>Fügen Sie URLs für das Titelbild und weitere Galeriebilder hinzu.</value></data>
+	<data name="AdminCreateHouseCoverImageUrl" xml:space="preserve"><value>Titelbild-URL</value></data>
+	<data name="AdminCreateHouseCoverBadge" xml:space="preserve"><value>Titelbild</value></data>
+	<data name="AdminCreateHouseImageUrlPlaceholder" xml:space="preserve"><value>https://beispiel.de/bild.jpg</value></data>
+	<data name="AdminCreateHouseAdditionalImages" xml:space="preserve"><value>Weitere Bilder</value></data>
+	<data name="AdminCreateHouseAdditionalImagesHint" xml:space="preserve"><value>Zusätzliche Galeriebild-URLs für die Inseratsdetailseite.</value></data>
+	<data name="AdminCreateHouseGalleryImage1" xml:space="preserve"><value>Galeriebild 1</value></data>
+	<data name="AdminCreateHouseGalleryImage2" xml:space="preserve"><value>Galeriebild 2</value></data>
+	<data name="AdminCreateHouseGalleryImage3" xml:space="preserve"><value>Galeriebild 3</value></data>
+	<data name="AdminCreateHousePreviewEmpty" xml:space="preserve"><value>Geben Sie eine Bild-URL ein, um eine Vorschau anzuzeigen.</value></data>
+	<data name="AdminCreateHousePreviewLoading" xml:space="preserve"><value>Bildvorschau wird geladen...</value></data>
+	<data name="AdminCreateHousePreviewError" xml:space="preserve"><value>Bildvorschau konnte nicht geladen werden. Prüfen Sie die URL.</value></data>
+	<data name="AdminCreateHousePreviewReady" xml:space="preserve"><value>Bildvorschau bereit.</value></data>
+	<data name="AdminCreateHouseSectionAmenities" xml:space="preserve"><value>Ausstattung</value></data>
+	<data name="AdminCreateHouseSectionAmenitiesDesc" xml:space="preserve"><value>Wählen Sie die verfügbare Ausstattung der Unterkunft aus.</value></data>
+	<data name="AdminCreateHouseAmenities" xml:space="preserve"><value>Ausstattung</value></data>
+	<data name="AdminCreateHouseAmenitiesSelected" xml:space="preserve"><value>ausgewählt</value></data>
+	<data name="AdminCreateHouseAmenitiesHelpText" xml:space="preserve"><value>Wählen Sie Ausstattungsmerkmale aus, nach denen Gäste filtern können.</value></data>
+	<data name="AdminCreateHouseSectionStatus" xml:space="preserve"><value>Status &amp; Sichtbarkeit</value></data>
+	<data name="AdminCreateHouseSectionStatusDesc" xml:space="preserve"><value>Legen Sie Aktiv-, Veröffentlichungs- und Schaufensterstatus fest.</value></data>
+	<data name="AdminCreateHouseIsActive" xml:space="preserve"><value>Aktiv</value></data>
+	<data name="AdminCreateHouseIsActiveDesc" xml:space="preserve"><value>Das Inserat bleibt als aktiver Datensatz im System erhalten.</value></data>
+	<data name="AdminCreateHouseIsPublished" xml:space="preserve"><value>Veröffentlicht</value></data>
+	<data name="AdminCreateHouseIsPublishedDesc" xml:space="preserve"><value>Das Inserat wird in Such- und Inseratsseiten für Gäste angezeigt.</value></data>
+	<data name="AdminCreateHouseIsFeatured" xml:space="preserve"><value>Hervorgehoben (Schaufenster)</value></data>
+	<data name="AdminCreateHouseIsFeaturedDesc" xml:space="preserve"><value>Das Inserat wird im Schaufenster und in hervorgehobenen Bereichen gezeigt.</value></data>
+	<data name="AdminCreateHouseFooterHint" xml:space="preserve"><value>Prüfen Sie Pflichtfelder und Übersetzungen vor dem Speichern.</value></data>
+	<data name="AdminCreateHouseCancel" xml:space="preserve"><value>Abbrechen</value></data>
+	<data name="AdminCreateHouseSubmit" xml:space="preserve"><value>Inserat erstellen</value></data>
+
+
+	<data name="AdminReservationListPageTitle" xml:space="preserve"><value>Reservierungsliste</value></data>
+	<data name="AdminReservationListBreadcrumb" xml:space="preserve"><value>Reservierungen</value></data>
+	<data name="AdminReservationListHeading" xml:space="preserve"><value>Reservierungen</value></data>
+	<data name="AdminReservationListDescription" xml:space="preserve"><value>Alle Unterkunftsreservierungen anzeigen, filtern und deren Status verwalten.</value></data>
+	<data name="AdminReservationListCalendarView" xml:space="preserve"><value>Kalenderansicht</value></data>
+	<data name="AdminReservationListNewReservation" xml:space="preserve"><value>Neue Reservierung</value></data>
+	<data name="AdminReservationListSummary" xml:space="preserve"><value>Reservierungsübersicht</value></data>
+	<data name="AdminReservationListTotalReservations" xml:space="preserve"><value>Reservierungen gesamt</value></data>
+	<data name="AdminReservationListConfirmed" xml:space="preserve"><value>Bestätigt</value></data>
+	<data name="AdminReservationListPending" xml:space="preserve"><value>Ausstehend</value></data>
+	<data name="AdminReservationListCancelled" xml:space="preserve"><value>Storniert</value></data>
+	<data name="AdminReservationListTotalRevenue" xml:space="preserve"><value>Gesamtumsatz</value></data>
+	<data name="AdminReservationListUpcomingReservations" xml:space="preserve"><value>Anstehende Reservierungen</value></data>
+	<data name="AdminReservationListNext7Days" xml:space="preserve"><value>Nächste 7 Tage</value></data>
+	<data name="AdminReservationListCustomer" xml:space="preserve"><value>Gast</value></data>
+	<data name="AdminReservationListAccommodation" xml:space="preserve"><value>Unterkunft</value></data>
+	<data name="AdminReservationListDates" xml:space="preserve"><value>Zeiträume</value></data>
+	<data name="AdminReservationListStatus" xml:space="preserve"><value>Status</value></data>
+	<data name="AdminReservationListNoUpcomingReservations" xml:space="preserve"><value>Keine anstehenden Reservierungen vorhanden.</value></data>
+	<data name="AdminReservationListNights" xml:space="preserve"><value>Nächte</value></data>
+	<data name="AdminReservationListAllReservations" xml:space="preserve"><value>Alle Reservierungen</value></data>
+	<data name="AdminReservationListNewestFirst" xml:space="preserve"><value>Neueste zuerst</value></data>
+	<data name="AdminReservationListSearch" xml:space="preserve"><value>Suchen</value></data>
+	<data name="AdminReservationListSearchPlaceholder" xml:space="preserve"><value>Reservierungsnr., Gast oder Inserat suchen...</value></data>
+	<data name="AdminReservationListReservationStatus" xml:space="preserve"><value>Reservierungsstatus</value></data>
+	<data name="AdminReservationListAll" xml:space="preserve"><value>Alle</value></data>
+	<data name="AdminReservationListPaymentStatus" xml:space="preserve"><value>Zahlungsstatus</value></data>
+	<data name="AdminReservationListDistrict" xml:space="preserve"><value>Bezirk</value></data>
+	<data name="AdminReservationListAllDistricts" xml:space="preserve"><value>Alle Bezirke</value></data>
+	<data name="AdminReservationListAccommodationDates" xml:space="preserve"><value>Aufenthaltsdaten</value></data>
+	<data name="AdminReservationListStartDate" xml:space="preserve"><value>Startdatum</value></data>
+	<data name="AdminReservationListEndDate" xml:space="preserve"><value>Enddatum</value></data>
+	<data name="AdminReservationListClear" xml:space="preserve"><value>Zurücksetzen</value></data>
+	<data name="AdminReservationListReservationNumber" xml:space="preserve"><value>Reservierungsnr.</value></data>
+	<data name="AdminReservationListGuestCount" xml:space="preserve"><value>Gästeanzahl</value></data>
+	<data name="AdminReservationListTotalAmount" xml:space="preserve"><value>Gesamtbetrag</value></data>
+	<data name="AdminReservationListPayment" xml:space="preserve"><value>Zahlung</value></data>
+	<data name="AdminReservationListCreatedDate" xml:space="preserve"><value>Erstellungsdatum</value></data>
+	<data name="AdminReservationListActions" xml:space="preserve"><value>Aktionen</value></data>
+	<data name="AdminReservationListActionsFor" xml:space="preserve"><value>Aktionen für</value></data>
+	<data name="AdminReservationListNoReservationsFound" xml:space="preserve"><value>Keine Reservierungen gefunden.</value></data>
+	<data name="AdminReservationListChangeSearchAndFilters" xml:space="preserve"><value>Versuchen Sie, Ihre Such- und Filteroptionen anzupassen.</value></data>
+	<data name="AdminReservationListClearFilters" xml:space="preserve"><value>Filter zurücksetzen</value></data>
+	<data name="AdminReservationListPagination" xml:space="preserve"><value>Seitennavigation</value></data>
+	<data name="AdminReservationListReservationActions" xml:space="preserve"><value>Reservierungsaktionen</value></data>
+	<data name="AdminReservationListViewDetails" xml:space="preserve"><value>Details anzeigen</value></data>
+	<data name="AdminReservationListUpdateStatus" xml:space="preserve"><value>Status aktualisieren</value></data>
+	<data name="AdminReservationListCancel" xml:space="preserve"><value>Abbrechen</value></data>
+	<data name="AdminReservationListReservationDetails" xml:space="preserve"><value>Reservierungsdetails</value></data>
+	<data name="AdminReservationListClose" xml:space="preserve"><value>Schließen</value></data>
+	<data name="AdminReservationListDetailPage" xml:space="preserve"><value>Detailseite</value></data>
+	<data name="AdminReservationListUpdateStatusDescription" xml:space="preserve"><value>Reservierungs- und Zahlungsstatus aktualisieren.</value></data>
+	<data name="AdminReservationListSave" xml:space="preserve"><value>Speichern</value></data>
+	<data name="AdminReservationListCancelReservation" xml:space="preserve"><value>Reservierung stornieren</value></data>
+	<data name="AdminReservationListConfirmCancelReservation" xml:space="preserve"><value>Möchten Sie diese Reservierung wirklich stornieren?</value></data>
+	<data name="AdminReservationListReservation" xml:space="preserve"><value>Reservierung</value></data>
+	<data name="AdminReservationListCreatedAt" xml:space="preserve"><value>Erstellt am</value></data>
+	<data name="AdminReservationListCompletedStay" xml:space="preserve"><value>Abgeschlossener Aufenthalt</value></data>
+	<data name="AdminReservationListAllRecords" xml:space="preserve"><value>Alle Einträge</value></data>
+	<data name="AdminReservationListRecordsShown" xml:space="preserve"><value>Angezeigte Einträge</value></data>
+	<data name="AdminReservationListPrevious" xml:space="preserve"><value>Zurück</value></data>
+	<data name="AdminReservationListNext" xml:space="preserve"><value>Weiter</value></data>
+	<data name="AdminReservationListPage" xml:space="preserve"><value>Seite</value></data>
+	<data name="AdminReservationListCancelUnavailable" xml:space="preserve"><value>Stornierung nicht möglich</value></data>
+	<data name="AdminReservationListEmail" xml:space="preserve"><value>E-Mail</value></data>
+	<data name="AdminReservationListCheckin" xml:space="preserve"><value>Check-in</value></data>
+	<data name="AdminReservationListCheckout" xml:space="preserve"><value>Check-out</value></data>
+	<data name="AdminReservationListNight" xml:space="preserve"><value>Nacht</value></data>
+	<data name="AdminReservationListOtherCharges" xml:space="preserve"><value>Weitere Gebühren</value></data>
+	<data name="AdminReservationListPendingPayment" xml:space="preserve"><value>Zahlung ausstehend</value></data>
+	<data name="AdminReservationListRefunded" xml:space="preserve"><value>Erstattet</value></data>
+	<data name="AdminReservationListPaidReservations" xml:space="preserve"><value>Bezahlte Reservierungen</value></data>
+	<data name="AdminReservationListCancelPaidWarning" xml:space="preserve"><value>Für diese Reservierung wurde bereits eine Zahlung erfasst. Prüfen Sie vor dem Stornieren den Erstattungsprozess.</value></data>
+	<data name="AdminReservationListCancelUnpaidWarning" xml:space="preserve"><value>Möchten Sie diese Reservierung wirklich stornieren? Diese Aktion kann nicht rückgängig gemacht werden.</value></data>
+	<data name="AdminReservationListUpdateFailed" xml:space="preserve"><value>Reservierungsstatus konnte nicht aktualisiert werden.</value></data>
+	<data name="AdminReservationListNoChanges" xml:space="preserve"><value>Keine Änderungen zum Speichern vorhanden.</value></data>
+	<data name="AdminReservationListUpdated" xml:space="preserve"><value>Reservierungsstatus wurde aktualisiert.</value></data>
+	<data name="AdminReservationListCancelled" xml:space="preserve"><value>Reservierung wurde storniert.</value></data>
+	<data name="AdminReservationListAllBookings" xml:space="preserve"><value>Alle Buchungen</value></data>
+	<data name="AdminReservationDistrictNotFound" xml:space="preserve"><value>Der ausgewählte Bezirk wurde nicht gefunden.</value></data>
+	<data name="AdminReservationInvalidForm" xml:space="preserve"><value>Die Formulardaten sind ungültig. Bitte überprüfen Sie alle Pflichtfelder.</value></data>
+	<data name="AdminReservationUpdatedSuccessfully" xml:space="preserve"><value>Reservierung erfolgreich aktualisiert.</value></data>
+	<data name="AdminReservationCreatedSuccessfully" xml:space="preserve"><value>Reservierung erfolgreich erstellt.</value></data>
+	<data name="AdminReservationInvalidCalendarDate" xml:space="preserve"><value>Es wurde ein ungültiges Kalenderdatum ausgewählt.</value></data>
+
+
+	<data name="ReservationStatusPending" xml:space="preserve"><value>Ausstehend</value></data>
+	<data name="ReservationStatusApproved" xml:space="preserve"><value>Genehmigt</value></data>
+	<data name="ReservationStatusCompleted" xml:space="preserve"><value>Abgeschlossen</value></data>
+	<data name="ReservationStatusCancelled" xml:space="preserve"><value>Storniert</value></data>
+	<data name="PaymentStatusPending" xml:space="preserve"><value>Ausstehend</value></data>
+	<data name="PaymentStatusPaid" xml:space="preserve"><value>Bezahlt</value></data>
+	<data name="PaymentStatusRefunded" xml:space="preserve"><value>Erstattet</value></data>
+	<data name="AdminReservationListCancelledMessage" xml:space="preserve"><value>Reservierung {0} wurde storniert.</value></data>
+	<data name="AdminReservationListTotal" xml:space="preserve"><value>Gesamt</value></data>
+
+
+	<data name="AdminReservationCreatePageTitle" xml:space="preserve"><value>Neue Reservierung</value></data>
+	<data name="AdminReservationCreateDescription" xml:space="preserve"><value>Erstellen Sie eine neue Reservierung für Unterkünfte in Wien.</value></data>
+	<data name="AdminReservationCreateBackToList" xml:space="preserve"><value>Reservierungsliste</value></data>
+	<data name="AdminReservationCreateFormTitle" xml:space="preserve"><value>Reservierungsdetails</value></data>
+	<data name="AdminReservationCreateCustomer" xml:space="preserve"><value>Kundenauswahl</value></data>
+	<data name="AdminReservationCreateSelectCustomer" xml:space="preserve"><value>Kunden auswählen</value></data>
+	<data name="AdminReservationCreateAccommodation" xml:space="preserve"><value>Unterkunft auswählen</value></data>
+	<data name="AdminReservationCreateSelectAccommodation" xml:space="preserve"><value>Unterkunft auswählen</value></data>
+	<data name="AdminReservationCreatePerNight" xml:space="preserve"><value>pro Nacht</value></data>
+	<data name="AdminReservationCreateCheckIn" xml:space="preserve"><value>Anreisedatum</value></data>
+	<data name="AdminReservationCreateCheckOut" xml:space="preserve"><value>Abreisedatum</value></data>
+	<data name="AdminReservationCreateGuestCount" xml:space="preserve"><value>Anzahl der Gäste</value></data>
+	<data name="AdminReservationCreateSummary" xml:space="preserve"><value>Reservierungsübersicht</value></data>
+	<data name="AdminReservationCreateNightlyPrice" xml:space="preserve"><value>Preis pro Nacht</value></data>
+	<data name="AdminReservationCreateDuration" xml:space="preserve"><value>Aufenthaltsdauer</value></data>
+	<data name="AdminReservationCreateNight" xml:space="preserve"><value>Nächte</value></data>
+	<data name="AdminReservationCreateEstimatedTotal" xml:space="preserve"><value>Geschätzter Gesamtbetrag</value></data>
+	<data name="AdminReservationCreatePriceDisclaimer" xml:space="preserve"><value>Der endgültige Betrag wird serverseitig anhand des aktuellen Unterkunftspreises neu berechnet.</value></data>
+	<data name="AdminReservationCreateCancel" xml:space="preserve"><value>Abbrechen</value></data>
+	<data name="AdminReservationCreateSubmit" xml:space="preserve"><value>Reservierung erstellen</value></data>
+	<data name="AdminReservationCreateCheckOutValidation" xml:space="preserve"><value>Das Abreisedatum muss nach dem Anreisedatum liegen.</value></data>
+	<data name="AdminReservationCreateCapacityValidation" xml:space="preserve"><value>Die Kapazität der ausgewählten Unterkunft darf nicht überschritten werden.</value></data>
+
+
+	<data name="AdminReservationDetailPageTitle" xml:space="preserve"><value>Reservierungsdetails</value></data>
+	<data name="AdminReservationDetailDescription" xml:space="preserve"><value>Reservierungs- und zugehörige Kundeninformationen anzeigen.</value></data>
+	<data name="AdminReservationDetailBackToList" xml:space="preserve"><value>Reservierungsliste</value></data>
+	<data name="AdminReservationDetailNumber" xml:space="preserve"><value>RESERVIERUNGSNUMMER</value></data>
+	<data name="AdminReservationDetailCreated" xml:space="preserve"><value>Erstellt:</value></data>
+	<data name="AdminReservationDetailAccommodationInfo" xml:space="preserve"><value>Unterkunftsinformationen</value></data>
+	<data name="AdminReservationDetailProperty" xml:space="preserve"><value>Gebuchte Unterkunft</value></data>
+	<data name="AdminReservationDetailCustomerInfo" xml:space="preserve"><value>Kundeninformationen</value></data>
+	<data name="AdminReservationDetailCustomerDescription" xml:space="preserve"><value>Kunde, der die Reservierung erstellt hat</value></data>
+	<data name="AdminReservationDetailGuestCapacity" xml:space="preserve"><value>Gästekapazität</value></data>
+	<data name="AdminReservationDetailBedroom" xml:space="preserve"><value>Schlafzimmer</value></data>
+	<data name="AdminReservationDetailBed" xml:space="preserve"><value>Betten</value></data>
+	<data name="AdminReservationDetailBathroom" xml:space="preserve"><value>Badezimmer</value></data>
+	<data name="AdminReservationDetailAmenities" xml:space="preserve"><value>Ausstattung der Unterkunft</value></data>
+	<data name="AdminReservationDetailNoAmenities" xml:space="preserve"><value>Keine Ausstattungsinformationen gefunden.</value></data>
+	<data name="AdminReservationDetailNoAccommodation" xml:space="preserve"><value>Unterkunft nicht gefunden.</value></data>
+	<data name="AdminReservationDetailEmail" xml:space="preserve"><value>E-Mail</value></data>
+	<data name="AdminReservationDetailPhone" xml:space="preserve"><value>Telefon</value></data>
+	<data name="AdminReservationDetailNotSpecified" xml:space="preserve"><value>Nicht angegeben</value></data>
+	<data name="AdminReservationDetailCustomerId" xml:space="preserve"><value>Kunden-ID</value></data>
+	<data name="AdminReservationDetailCalendar" xml:space="preserve"><value>Aufenthaltskalender</value></data>
+	<data name="AdminReservationDetailCheckIn" xml:space="preserve"><value>ANREISEDATUM</value></data>
+	<data name="AdminReservationDetailCheckOut" xml:space="preserve"><value>ABREISEDATUM</value></data>
+	<data name="AdminReservationDetailNightStay" xml:space="preserve"><value>Übernachtung</value></data>
+	<data name="AdminReservationDetailGuest" xml:space="preserve"><value>Gäste</value></data>
+	<data name="AdminReservationDetailPaymentSummary" xml:space="preserve"><value>Zahlungsübersicht</value></data>
+	<data name="AdminReservationDetailNightlyPrice" xml:space="preserve"><value>Preis pro Nacht</value></data>
+	<data name="AdminReservationDetailStayDuration" xml:space="preserve"><value>Aufenthaltsdauer</value></data>
+	<data name="AdminReservationDetailSubtotal" xml:space="preserve"><value>Zwischensumme</value></data>
+	<data name="AdminReservationDetailTotal" xml:space="preserve"><value>Gesamtbetrag</value></data>
+	<data name="AdminReservationDetailPaymentStatus" xml:space="preserve"><value>Zahlungsstatus</value></data>
+	<data name="AdminReservationDetailActions" xml:space="preserve"><value>Reservierungsaktionen</value></data>
+	<data name="AdminReservationDetailReturnToList" xml:space="preserve"><value>Zurück zur Reservierungsliste</value></data>
+	<data name="AdminReservationDetailViewCalendar" xml:space="preserve"><value>Im Kalender anzeigen</value></data>
+	<data name="AdminReservationDetailNights" xml:space="preserve"><value>Nächte</value></data>
+	<data name="AdminReservationDetailSquareMeters" xml:space="preserve"><value>m²</value></data>
+
+	<data name="AdminReservationCalendarPageTitle" xml:space="preserve"><value>Reservierungskalender</value></data>
+	<data name="AdminReservationCalendarDescription" xml:space="preserve"><value>Verfolgen Sie An- und Abreisedaten der Unterkünfte in Wien.</value></data>
+	<data name="AdminReservationCalendarListView" xml:space="preserve"><value>Listenansicht</value></data>
+	<data name="AdminReservationCalendarCreateReservation" xml:space="preserve"><value>Neue Reservierung</value></data>
+	<data name="AdminReservationCalendarSummary" xml:space="preserve"><value>Kalenderübersicht</value></data>
+	<data name="AdminReservationCalendarTodayCheckIns" xml:space="preserve"><value>Heutige Anreisen</value></data>
+	<data name="AdminReservationCalendarTodayCheckOuts" xml:space="preserve"><value>Heutige Abreisen</value></data>
+	<data name="AdminReservationCalendarTonightStays" xml:space="preserve"><value>Übernachtende Gäste</value></data>
+	<data name="AdminReservationCalendarMonthCheckIns" xml:space="preserve"><value>Anreisen</value></data>
+	<data name="AdminReservationCalendarFullStays" xml:space="preserve"><value>belegte Unterkünfte</value></data>
+	<data name="AdminReservationCalendarTodayNotInMonth" xml:space="preserve"><value>Heute liegt außerhalb dieses Monats</value></data>
+	<data name="AdminReservationCalendarNoCheckInToday" xml:space="preserve"><value>Heute keine Anreisen</value></data>
+	<data name="AdminReservationCalendarNoCheckOutToday" xml:space="preserve"><value>Heute keine Abreisen</value></data>
+	<data name="AdminReservationCalendarPreviousMonth" xml:space="preserve"><value>Vorheriger Monat</value></data>
+	<data name="AdminReservationCalendarNextMonth" xml:space="preserve"><value>Nächster Monat</value></data>
+	<data name="AdminReservationCalendarToday" xml:space="preserve"><value>Heute</value></data>
+	<data name="AdminReservationCalendarHighlight" xml:space="preserve"><value>Hervorheben</value></data>
+	<data name="AdminReservationCalendarSearchPlaceholder" xml:space="preserve"><value>Gast, Unterkunft oder Reservierungsnummer</value></data>
+	<data name="AdminReservationCalendarStatus" xml:space="preserve"><value>Status</value></data>
+	<data name="AdminReservationCalendarAll" xml:space="preserve"><value>Alle</value></data>
+	<data name="AdminReservationCalendarMonday" xml:space="preserve"><value>Mo</value></data>
+	<data name="AdminReservationCalendarTuesday" xml:space="preserve"><value>Di</value></data>
+	<data name="AdminReservationCalendarWednesday" xml:space="preserve"><value>Mi</value></data>
+	<data name="AdminReservationCalendarThursday" xml:space="preserve"><value>Do</value></data>
+	<data name="AdminReservationCalendarFriday" xml:space="preserve"><value>Fr</value></data>
+	<data name="AdminReservationCalendarSaturday" xml:space="preserve"><value>Sa</value></data>
+	<data name="AdminReservationCalendarSunday" xml:space="preserve"><value>So</value></data>
+	<data name="AdminReservationCalendarCheckIn" xml:space="preserve"><value>Anreise</value></data>
+	<data name="AdminReservationCalendarCheckOut" xml:space="preserve"><value>Abreise</value></data>
+	<data name="AdminReservationCalendarNoEvents" xml:space="preserve"><value>Keine An- oder Abreisen für {0} gefunden.</value></data>
+	<data name="AdminReservationCalendarEntries" xml:space="preserve"><value>Anreisen</value></data>
+	<data name="AdminReservationCalendarExits" xml:space="preserve"><value>Abreisen</value></data>
+	<data name="AdminReservationCalendarStayingGuests" xml:space="preserve"><value>Übernachtende Gäste</value></data>
+	<data name="AdminReservationCalendarNone" xml:space="preserve"><value>Keine</value></data>
+	<data name="AdminReservationCalendarLegendHint" xml:space="preserve"><value>Die Balken beginnen am Anreisetag nachmittags und enden am Abreisetag vormittags.</value></data>
+	<data name="AdminReservationCalendarTodayPanel" xml:space="preserve"><value>Heute</value></data>
+	<data name="AdminReservationCalendarPendingApproval" xml:space="preserve"><value>ausstehende Bestätigung</value></data>
+
+
+	<data name="AdminReviewListPageTitle" xml:space="preserve"><value>Bewertungen</value></data>
+	<data name="AdminReviewListDescription" xml:space="preserve"><value>Gästebewertungen prüfen, veröffentlichen oder ausblenden.</value></data>
+	<data name="AdminReviewListPendingReviews" xml:space="preserve"><value>Ausstehende Bewertungen (0)</value></data>
+	<data name="AdminReviewListCreateReview" xml:space="preserve"><value>Neue Bewertung</value></data>
+	<data name="AdminReviewListSummary" xml:space="preserve"><value>Bewertungsübersicht</value></data>
+	<data name="AdminReviewListAverageRating" xml:space="preserve"><value>Durchschnittliche Bewertung</value></data>
+	<data name="AdminReviewListAverageRatingNote" xml:space="preserve"><value>Durchschnitt aller Bewertungen</value></data>
+	<data name="AdminReviewListTotalReviews" xml:space="preserve"><value>Bewertungen insgesamt</value></data>
+	<data name="AdminReviewListTotalReviewsNote" xml:space="preserve"><value>Gesamtzahl der Bewertungen im System</value></data>
+	<data name="AdminReviewListLast30Days" xml:space="preserve"><value>Letzte 30 Tage</value></data>
+	<data name="AdminReviewListLast30DaysNote" xml:space="preserve"><value>Bewertungen der letzten 30 Tage</value></data>
+	<data name="AdminReviewListHiddenReviews" xml:space="preserve"><value>Ausgeblendete Bewertungen</value></data>
+	<data name="AdminReviewListHiddenReviewsNote" xml:space="preserve"><value>Derzeit nicht veröffentlichte Bewertungen</value></data>
+	<data name="AdminReviewListPositiveRate" xml:space="preserve"><value>Anteil positiver Bewertungen</value></data>
+	<data name="AdminReviewListPublished" xml:space="preserve"><value>Veröffentlicht</value></data>
+
+	<data name="AdminReviewListPositiveRateNote" xml:space="preserve"><value>Bewertungen mit 4 und 5 Sternen</value></data>
+	<data name="AdminReviewListRatingAnalysis" xml:space="preserve"><value>Bewertungsanalyse</value></data>
+	<data name="AdminReviewListRatingDistribution" xml:space="preserve"><value>Bewertungsverteilung</value></data>
+	<data name="AdminReviewListRealReviews" xml:space="preserve"><value>Tatsächliche Bewertungen</value></data>
+	<data name="AdminReviewListOutOfFive" xml:space="preserve"><value>0 von 5</value></data>
+	<data name="AdminReviewListBasedOnReviews" xml:space="preserve"><value>Basierend auf 0 Bewertungen</value></data>
+	<data name="AdminReviewListCommentAnalysis" xml:space="preserve"><value>Bewertungsanalyse</value></data>
+	<data name="AdminReviewListOverallSatisfaction" xml:space="preserve"><value>Allgemeine Zufriedenheit</value></data>
+	<data name="AdminReviewListPositive" xml:space="preserve"><value>Positiv</value></data>
+	<data name="AdminReviewListNeutral" xml:space="preserve"><value>Neutral</value></data>
+	<data name="AdminReviewListNegative" xml:space="preserve"><value>Negativ</value></data>
+	<data name="AdminReviewListRatingCategoryDetail" xml:space="preserve"><value>0 Bewertungen · 1 Sterne</value></data>
+	<data name="AdminReviewListPositiveSummary" xml:space="preserve"><value>0% der Bewertungen sind positiv.</value></data>
+	<data name="AdminReviewListNoActiveReviews" xml:space="preserve"><value>Es gibt noch keine aktiven Bewertungen zur Analyse.</value></data>
+	<data name="AdminReviewListTopAccommodations" xml:space="preserve"><value>Am besten bewertete Unterkünfte</value></data>
+	<data name="AdminReviewListMinimumThreeReviews" xml:space="preserve"><value>Mindestens 3 Bewertungen</value></data>
+	<data name="AdminReviewListReviewCount" xml:space="preserve"><value>0 Bewertungen</value></data>
+	<data name="AdminReviewListNotEnoughReviewsForTopHouses" xml:space="preserve"><value>Es gibt noch nicht genügend Bewertungen, um die am besten bewerteten Unterkünfte zu bestimmen.</value></data>
+	<data name="AdminReviewListUnknownAccommodation" xml:space="preserve"><value>Unbekannte Unterkunft</value></data>
+	<data name="AdminReviewListAddressUnavailable" xml:space="preserve"><value>Keine Adressinformationen verfügbar</value></data>
+	<data name="AdminReviewListRatingAnalysis" xml:space="preserve"><value>Bewertungsanalyse</value></data>
+	<data name="AdminReviewListRatingDistribution" xml:space="preserve"><value>Bewertungsverteilung</value></data>
+	<data name="AdminReviewListRealReviews" xml:space="preserve"><value>Echte Bewertungen</value></data>
+	<data name="AdminReviewListOutOfFive" xml:space="preserve"><value>0 von 5</value></data>
+	<data name="AdminReviewListBasedOnReviews" xml:space="preserve"><value>Basierend auf 0 Bewertungen</value></data>
+	<data name="AdminReviewListCommentAnalysis" xml:space="preserve"><value>Bewertungsanalyse</value></data>
+	<data name="AdminReviewListOverallSatisfaction" xml:space="preserve"><value>Gesamtzufriedenheit</value></data>
+	<data name="AdminReviewListPositive" xml:space="preserve"><value>Positiv</value></data>
+	<data name="AdminReviewListNeutral" xml:space="preserve"><value>Neutral</value></data>
+	<data name="AdminReviewListNegative" xml:space="preserve"><value>Negativ</value></data>
+	<data name="AdminReviewListRatingCategoryDetail" xml:space="preserve"><value>0 Bewertungen · 1 Sterne</value></data>
+	<data name="AdminReviewListPositiveSummary" xml:space="preserve"><value>0% der Bewertungen sind positiv.</value></data>
+	<data name="AdminReviewListNoActiveReviews" xml:space="preserve"><value>Es gibt noch keine aktiven Bewertungen zur Analyse.</value></data>
+	<data name="AdminReviewListTopAccommodations" xml:space="preserve"><value>Am besten bewertete Unterkünfte</value></data>
+	<data name="AdminReviewListMinimumThreeReviews" xml:space="preserve"><value>Mindestens 3 Bewertungen</value></data>
+	<data name="AdminReviewListReviewCount" xml:space="preserve"><value>0 Bewertungen</value></data>
+	<data name="AdminReviewListNotEnoughReviewsForTopHouses" xml:space="preserve"><value>Noch nicht genügend Bewertungen, um die bestbewerteten Unterkünfte anzuzeigen.</value></data>
+	<data name="AdminReviewListUnknownAccommodation" xml:space="preserve"><value>Unbekannte Unterkunft</value></data>
+	<data name="AdminReviewListAddressUnavailable" xml:space="preserve"><value>Keine Adressinformationen verfügbar</value></data>
+	<data name="AdminReviewListDeleteConfirmation" xml:space="preserve"><value>Diese Bewertung wird dauerhaft gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden. Möchten Sie fortfahren?</value></data>
+	<data name="AdminReviewListShowLess" xml:space="preserve"><value>Weniger anzeigen</value></data>
+	<data name="AdminReviewListVisibleReviews" xml:space="preserve"><value>0 Bewertungen werden angezeigt</value></data>
+	<data name="AdminReviewListGuestReviews" xml:space="preserve"><value>Gästebewertungen</value></data>
+	<data name="AdminReviewListNewestFirst" xml:space="preserve"><value>Neueste Bewertungen zuerst</value></data>
+	<data name="AdminReviewListStatusFilter" xml:space="preserve"><value>Bewertungsstatus</value></data>
+	<data name="AdminReviewListAll" xml:space="preserve"><value>Alle</value></data>
+	<data name="AdminReviewListPublished" xml:space="preserve"><value>Veröffentlicht</value></data>
+	<data name="AdminReviewListPending" xml:space="preserve"><value>Ausstehend</value></data>
+	<data name="AdminReviewListHidden" xml:space="preserve"><value>Ausgeblendet</value></data>
+	<data name="AdminReviewListSearchPlaceholder" xml:space="preserve"><value>Kommentar, Unterkunfts-ID oder Benutzer-ID suchen…</value></data>
+	<data name="AdminReviewListSearchAriaLabel" xml:space="preserve"><value>Bewertungen durchsuchen</value></data>
+	<data name="AdminReviewListFilterByRating" xml:space="preserve"><value>Nach Bewertung filtern</value></data>
+	<data name="AdminReviewListAllRatings" xml:space="preserve"><value>Alle Bewertungen</value></data>
+	<data name="AdminReviewListStarOption" xml:space="preserve"><value>0 Sterne</value></data>
+	<data name="AdminReviewListSorting" xml:space="preserve"><value>Sortierung</value></data>
+	<data name="AdminReviewListSortNewest" xml:space="preserve"><value>Neueste zuerst</value></data>
+	<data name="AdminReviewListSortOldest" xml:space="preserve"><value>Älteste zuerst</value></data>
+	<data name="AdminReviewListSortHighestRating" xml:space="preserve"><value>Höchste Bewertung</value></data>
+	<data name="AdminReviewListSortLowestRating" xml:space="preserve"><value>Niedrigste Bewertung</value></data>
+	<data name="AdminReviewListReviewsDisplayed" xml:space="preserve"><value>Bewertungen werden angezeigt</value></data>
+	<data name="AdminReviewListNoReviews" xml:space="preserve"><value>Noch keine Bewertungen</value></data>
+	<data name="AdminReviewListNoReviewsDescription" xml:space="preserve"><value>Bewertungen werden hier angezeigt, sobald Gäste Feedback hinterlassen.</value></data>
+	<data name="AdminReviewListAddFirstReview" xml:space="preserve"><value>Erste Bewertung hinzufügen</value></data>
+	<data name="AdminReviewListAccommodation" xml:space="preserve"><value>Unterkunft</value></data>
+	<data name="AdminReviewListRatingOutOfFive" xml:space="preserve"><value>0 von 5 Sternen</value></data>
+	<data name="AdminReviewListReadMore" xml:space="preserve"><value>Weiterlesen</value></data>
+	<data name="AdminReviewListApprove" xml:space="preserve"><value>Genehmigen</value></data>
+	<data name="AdminReviewListMoveToPending" xml:space="preserve"><value>Zurückstellen</value></data>
+	<data name="AdminReviewListHide" xml:space="preserve"><value>Ausblenden</value></data>
+	<data name="AdminReviewListDelete" xml:space="preserve"><value>Löschen</value></data>
+	<data name="AdminReviewListNoMatchingReviews" xml:space="preserve"><value>Keine passenden Bewertungen gefunden</value></data>
+	<data name="AdminReviewListNoMatchingReviewsDescription" xml:space="preserve"><value>Ändern Sie Ihre Suche, Bewertung oder Registerkartenauswahl und versuchen Sie es erneut.</value></data>
+	<data name="AdminReviewListTotalReviewsLabel" xml:space="preserve"><value>Insgesamt</value></data>
+	<data name="AdminReviewListReviewCountSuffix" xml:space="preserve"><value>Bewertungen</value></data>
+	<data name="AdminReviewStatusHidden" xml:space="preserve"><value>Ausgeblendet</value></data>
+	<data name="AdminCreateReviewPageTitle" xml:space="preserve"><value>Neue Bewertung</value></data>
+	<data name="AdminCreateReviewStatusApproved" xml:space="preserve"><value>Genehmigt</value></data>
+	<data name="AdminCreateReviewStatusPending" xml:space="preserve"><value>Ausstehend</value></data>
+	<data name="AdminCreateReviewStatusRejected" xml:space="preserve"><value>Abgelehnt</value></data>
+	<data name="AdminCreateReviewDescription" xml:space="preserve"><value>Fügen Sie im Namen eines Gastes eine Bewertung für eine Unterkunft hinzu.</value></data>
+	<data name="AdminCreateReviewBackToList" xml:space="preserve"><value>Zurück zur Liste</value></data>
+	<data name="AdminCreateReviewFormTitle" xml:space="preserve"><value>Bewertungsinformationen</value></data>
+	<data name="AdminCreateReviewRequiredFields" xml:space="preserve"><value>Pflichtfelder</value></data>
+	<data name="AdminCreateReviewHouseId" xml:space="preserve"><value>Unterkunfts-ID</value></data>
+	<data name="AdminCreateReviewHouseIdPlaceholder" xml:space="preserve"><value>Z. B. 665f1c2a9b3e4d0012ab34cd</value></data>
+	<data name="AdminCreateReviewUserId" xml:space="preserve"><value>Benutzer-ID</value></data>
+	<data name="AdminCreateReviewUserIdPlaceholder" xml:space="preserve"><value>Z. B. 665f1d7e9b3e4d0012ab35ef</value></data>
+	<data name="AdminCreateReviewDate" xml:space="preserve"><value>Bewertungsdatum</value></data>
+	<data name="AdminCreateReviewRating" xml:space="preserve"><value>Bewertung</value></data>
+	<data name="AdminCreateReviewRatingStars" xml:space="preserve"><value>0 Sterne</value></data>
+	<data name="AdminCreateReviewApprovalStatus" xml:space="preserve"><value>Freigabestatus</value></data>
+	<data name="AdminCreateReviewVisibility" xml:space="preserve"><value>Sichtbarkeit</value></data>
+	<data name="AdminCreateReviewPublished" xml:space="preserve"><value>Veröffentlicht</value></data>
+	<data name="AdminCreateReviewHidden" xml:space="preserve"><value>Ausgeblendet</value></data>
+	<data name="AdminCreateReviewVisibilityDescription" xml:space="preserve"><value>Wenn aktiviert, ist die Bewertung auf der Website sichtbar.</value></data>
+	<data name="AdminCreateReviewComment" xml:space="preserve"><value>Kommentar</value></data>
+	<data name="AdminCreateReviewCommentPlaceholder" xml:space="preserve"><value>Beschreiben Sie die Unterkunftserfahrung des Gastes…</value></data>
+	<data name="AdminCreateReviewCancel" xml:space="preserve"><value>Abbrechen</value></data>
+	<data name="AdminCreateReviewSave" xml:space="preserve"><value>Bewertung speichern</value></data>
+	<data name="AdminSidebarCreateReservation" xml:space="preserve"><value>Neue Reservierung</value></data>
+	<data name="AdminSidebarCategories" xml:space="preserve"><value>Kategorien</value></data>
+	<data name="AdminSidebarCities" xml:space="preserve"><value>Städte</value></data>
+	<data name="AdminSidebarReviewList" xml:space="preserve"><value>Bewertungsliste</value></data>
+	<data name="AdminSidebarViewSite" xml:space="preserve"><value>Website ansehen</value></data>
+	<data name="TravelAssistantLauncher" xml:space="preserve"><value>Reiseassistent öffnen</value></data>
+	<data name="TravelAssistantLauncherTitle" xml:space="preserve"><value>Reiseassistent</value></data>
+	<data name="TravelAssistantLauncherSubtitle" xml:space="preserve"><value>Bereit, deine Stadt zu entdecken?</value></data>
+	<data name="TravelAssistantPanelAriaLabel" xml:space="preserve"><value>Stayora Reiseassistent</value></data>
+	<data name="TravelAssistantEyebrow" xml:space="preserve"><value>STAYORA SMART GUIDE</value></data>
+	<data name="TravelAssistantPoweredBy" xml:space="preserve"><value>Unterstützt von OpenAI</value></data>
+	<data name="TravelAssistantHeading" xml:space="preserve"><value>Entdecke die Stadt auf deine Art.</value></data>
+	<data name="TravelAssistantDescription" xml:space="preserve"><value>Informiere dich über das Wetter und entdecke Sehenswürdigkeiten und passende Aktivitäten.</value></data>
+	<data name="TravelAssistantCityLabel" xml:space="preserve"><value>Welche Stadt möchtest du entdecken?</value></data>
+	<data name="TravelAssistantCityPlaceholder" xml:space="preserve"><value>Z. B. Wien, Istanbul, Berlin</value></data>
+	<data name="TravelAssistantSearchButton" xml:space="preserve"><value>Empfehlungen anzeigen</value></data>
+	<data name="TravelAssistantSearchHint" xml:space="preserve"><value>Gib eine Stadt ein und erhalte persönliche Empfehlungen.</value></data>
+	<data name="TravelAssistantWeatherTitle" xml:space="preserve"><value>DAS WETTER HEUTE</value></data>
+	<data name="TravelAssistantCurrentTemperature" xml:space="preserve"><value>Aktuelle Temperatur</value></data>
+	<data name="TravelAssistantMinTemperature" xml:space="preserve"><value>Tiefsttemperatur</value></data>
+	<data name="TravelAssistantMaxTemperature" xml:space="preserve"><value>Höchsttemperatur</value></data>
+	<data name="TravelAssistantWind" xml:space="preserve"><value>Wind</value></data>
+	<data name="TravelAssistantHumidity" xml:space="preserve"><value>Luftfeuchtigkeit</value></data>
+	<data name="TravelAssistantWeatherUnavailable" xml:space="preserve"><value>Wetterinformationen sind derzeit nicht verfügbar.</value></data>
+	<data name="TravelAssistantRecommendationsEyebrow" xml:space="preserve"><value>STAYORA EMPFEHLUNGEN</value></data>
+	<data name="TravelAssistantRecommendationsTitle" xml:space="preserve"><value>Orte zum Entdecken</value></data>
+	<data name="TravelAssistantRecommendationsUnavailable" xml:space="preserve"><value>Empfehlungen sind derzeit nicht verfügbar. Bitte versuche es später erneut.</value></data>
+	<data name="TravelAssistantGeneralAdviceTitle" xml:space="preserve"><value>Ein kleiner Tipp für deinen Tag</value></data>
+	<data name="TravelAssistantFooter" xml:space="preserve"><value>Plane deine Reise mit Freude</value></data>
+	<data name="TravelAssistantWeatherClear" xml:space="preserve"><value>Klar</value></data>
+	<data name="TravelAssistantWeatherMostlyClear" xml:space="preserve"><value>Überwiegend klar</value></data>
+	<data name="TravelAssistantWeatherPartlyCloudy" xml:space="preserve"><value>Teilweise bewölkt</value></data>
+	<data name="TravelAssistantWeatherOvercast" xml:space="preserve"><value>Bedeckt</value></data>
+	<data name="TravelAssistantWeatherFog" xml:space="preserve"><value>Neblig</value></data>
+	<data name="TravelAssistantWeatherDrizzle" xml:space="preserve"><value>Nieselregen</value></data>
+	<data name="TravelAssistantWeatherFreezingDrizzle" xml:space="preserve"><value>Gefrierender Nieselregen</value></data>
+	<data name="TravelAssistantWeatherRain" xml:space="preserve"><value>Regnerisch</value></data>
+	<data name="TravelAssistantWeatherFreezingRain" xml:space="preserve"><value>Gefrierender Regen</value></data>
+	<data name="TravelAssistantWeatherSnow" xml:space="preserve"><value>Schnee</value></data>
+	<data name="TravelAssistantWeatherSnowGrains" xml:space="preserve"><value>Schneegriesel</value></data>
+	<data name="TravelAssistantWeatherRainShowers" xml:space="preserve"><value>Regenschauer</value></data>
+	<data name="TravelAssistantWeatherSnowShowers" xml:space="preserve"><value>Schneeschauer</value></data>
+	<data name="TravelAssistantWeatherThunderstorm" xml:space="preserve"><value>Gewitter</value></data>
+	<data name="TravelAssistantWeatherThunderstormHail" xml:space="preserve"><value>Gewitter mit Hagel</value></data>
+	<data name="TravelAssistantWeatherUnknown" xml:space="preserve"><value>Unbekanntes Wetter</value></data>
+	<data name="AdminReservationReviewInvitationSent" xml:space="preserve"><value>Die Bewertungseinladung wurde an den Kunden gesendet.</value></data>
+	<data name="AdminReservationReviewInvitationFailed" xml:space="preserve"><value>Die Reservierung wurde abgeschlossen, aber die Bewertungseinladung konnte nicht gesendet werden.</value></data>
+	<data name="ReviewInvitationPageTitle" xml:space="preserve"><value>Unterkunft bewerten</value></data>
+	<data name="ReviewInvitationHeading" xml:space="preserve"><value>Wie war Ihr Aufenthalt?</value></data>
+	<data name="ReviewInvitationDescription" xml:space="preserve"><value>Teilen Sie Ihre Erfahrung mit uns. Ihre Bewertung hilft anderen Gästen.</value></data>
+	<data name="ReviewInvitationRating" xml:space="preserve"><value>Bewerten Sie Ihren Aufenthalt</value></data>
+	<data name="ReviewInvitationComment" xml:space="preserve"><value>Ihre Bewertung</value></data>
+	<data name="ReviewInvitationCommentPlaceholder" xml:space="preserve"><value>Erzählen Sie uns von Ihrem Aufenthalt...</value></data>
+	<data name="ReviewInvitationSubmit" xml:space="preserve"><value>Bewertung senden</value></data>
+	<data name="ReviewInvitationExpiry" xml:space="preserve"><value>Ablaufdatum:</value></data>
+	<data name="ReviewInvitationInvalidTitle" xml:space="preserve"><value>Ungültige Einladung</value></data>
+	<data name="ReviewInvitationInvalidMessage" xml:space="preserve"><value>Dieser Link ist möglicherweise ungültig, abgelaufen oder bereits verwendet worden.</value></data>
+	<data name="ReviewInvitationSuccessTitle" xml:space="preserve"><value>Vielen Dank!</value></data>
+	<data name="ReviewInvitationSuccessMessage" xml:space="preserve"><value>Ihre Bewertung wurde empfangen und wird nach der Admin-Freigabe veröffentlicht.</value></data>
+	<data name="ReviewInvitationSubmissionFailed" xml:space="preserve"><value>Ihre Bewertung konnte nicht gesendet werden. Bitte überprüfen Sie Ihre Einladung oder Reservierung.</value></data>
+	<data name="ReviewInvitationCommentRequired" xml:space="preserve"><value>Bitte geben Sie Ihre Bewertung ein.</value></data>
+	<data name="ReviewInvitationCommentLength" xml:space="preserve"><value>Ihre Bewertung muss zwischen 10 und 2000 Zeichen lang sein.</value></data>
+	<data name="ReviewInvitationRatingRequired" xml:space="preserve"><value>Bitte wählen Sie eine Bewertung zwischen 1 und 5.</value></data>
+	<data name="ReviewAI_Title" xml:space="preserve"><value>KI-Bewertungsanalyse</value></data>
+	<data name="ReviewAI_OverallSentiment" xml:space="preserve"><value>Gesamtstimmung</value></data>
+	<data name="ReviewAI_Summary" xml:space="preserve"><value>KI-Zusammenfassung</value></data>
+	<data name="ReviewAI_Categories" xml:space="preserve"><value>Erkannte Kategorien</value></data>
+	<data name="ReviewAI_NotAnalyzed" xml:space="preserve"><value>Diese Bewertung wurde noch nicht analysiert.</value></data>
+	<data name="ReviewAI_Pending" xml:space="preserve"><value>Die Bewertungsanalyse steht noch aus.</value></data>
+	<data name="ReviewAI_Failed" xml:space="preserve"><value>Die Bewertungsanalyse ist fehlgeschlagen.</value></data>
+	<data name="ReviewAI_AnalysisCompleted" xml:space="preserve"><value>Analyse abgeschlossen</value></data>
+	<data name="ReviewAI_Sentiment_Positive" xml:space="preserve"><value>Positiv</value></data>
+	<data name="ReviewAI_Sentiment_Neutral" xml:space="preserve"><value>Neutral</value></data>
+	<data name="ReviewAI_Sentiment_Negative" xml:space="preserve"><value>Negativ</value></data>
+	<data name="ReviewAI_Sentiment_Mixed" xml:space="preserve"><value>Gemischt</value></data>
+	<data name="ReviewAI_Sentiment_Unknown" xml:space="preserve"><value>Unbekannt</value></data>
+	<data name="ReviewAI_Category_Cleanliness" xml:space="preserve"><value>Sauberkeit</value></data>
+	<data name="ReviewAI_Category_Location" xml:space="preserve"><value>Lage</value></data>
+	<data name="ReviewAI_Category_Communication" xml:space="preserve"><value>Kommunikation</value></data>
+	<data name="ReviewAI_Category_Comfort" xml:space="preserve"><value>Komfort</value></data>
+	<data name="ReviewAI_Category_Amenities" xml:space="preserve"><value>Ausstattung</value></data>
+	<data name="ReviewAI_Category_ValueForMoney" xml:space="preserve"><value>Preis-Leistung</value></data>
+	<data name="ReviewAI_Category_CheckInOut" xml:space="preserve"><value>Check-in / Check-out</value></data>
+	<data name="ReviewAI_Category_ListingAccuracy" xml:space="preserve"><value>Anzeigenübereinstimmung</value></data>
+	<data name="ReviewAI_Category_Noise" xml:space="preserve"><value>Lärm</value></data>
+	<data name="ReviewAI_Category_Safety" xml:space="preserve"><value>Sicherheit</value></data>
+	<data name="ReviewAI_Category_Other" xml:space="preserve"><value>Sonstiges</value></data>
+	<data name="ReviewAI_Category_Unknown" xml:space="preserve"><value>Sonstiges</value></data>
+	<data name="ReviewAI_ShowDetails" xml:space="preserve"><value>Analyse anzeigen</value></data>
+	<data name="ReviewAI_HideDetails" xml:space="preserve"><value>Analyse ausblenden</value></data>
+	<data name="AdminReservationConfirmationEmailSent" xml:space="preserve"><value>Die Reservierungsbestätigung wurde an den Kunden gesendet.</value></data>
+	<data name="AdminReservationConfirmationEmailFailed" xml:space="preserve"><value>Reservierung bestätigt, aber Bestätigungs-E-Mail konnte nicht gesendet werden.</value></data>
+	<data name="AdminHouseUpdateSectionBasic" xml:space="preserve"><value>Grundinformationen</value></data>
+	<data name="AdminHouseUpdateSectionBasicDescription" xml:space="preserve"><value>Unterkunftstitel und Beschreibungen</value></data>
+	<data name="AdminHouseUpdateSectionLocation" xml:space="preserve"><value>Standort und Kategorie</value></data>
+	<data name="AdminHouseUpdateSectionLocationDescription" xml:space="preserve"><value>Standort und Kategorie der Unterkunft</value></data>
+	<data name="AdminHouseUpdateSectionCapacity" xml:space="preserve"><value>Unterkunftsdetails</value></data>
+	<data name="AdminHouseUpdateSectionCapacityDescription" xml:space="preserve"><value>Kapazität, Zimmer und Preise</value></data>
+	<data name="AdminHouseUpdateSectionGallery" xml:space="preserve"><value>Bilderverwaltung</value></data>
+	<data name="AdminHouseUpdateSectionGalleryDescription" xml:space="preserve"><value>Titelbild und Galeriebilder verwalten.</value></data>
+	<data name="AdminHouseUpdateCoverHint" xml:space="preserve"><value>Hauptbild auf Unterkunftskarten.</value></data>
+	<data name="AdminHouseUpdateCoverBadge" xml:space="preserve"><value>Titelbild</value></data>
+	<data name="AdminHouseUpdateCoverEmpty" xml:space="preserve"><value>Noch kein Titelbild ausgewählt.</value></data>
+	<data name="AdminHouseUpdateGalleryTitle" xml:space="preserve"><value>Unterkunftsgalerie</value></data>
+	<data name="AdminHouseUpdateGalleryDescription" xml:space="preserve"><value>Vorhandene Bilder bearbeiten, neue hinzufügen oder als Titelbild festlegen.</value></data>
+	<data name="AdminHouseUpdateImageCount" xml:space="preserve"><value>Bilder</value></data>
+	<data name="AdminHouseUpdateAddImage" xml:space="preserve"><value>Bild hinzufügen</value></data>
+	<data name="AdminHouseUpdateRemoveImage" xml:space="preserve"><value>Bild entfernen</value></data>
+	<data name="AdminHouseUpdateSetAsCover" xml:space="preserve"><value>Als Titelbild festlegen</value></data>
+	<data name="AdminHouseUpdateSectionAmenities" xml:space="preserve"><value>Ausstattung</value></data>
+	<data name="AdminHouseUpdateSectionAmenitiesDescription" xml:space="preserve"><value>Verfügbare Unterkunftsausstattung auswählen.</value></data>
+	<data name="AdminHouseUpdateSectionPublication" xml:space="preserve"><value>Veröffentlichungsoptionen</value></data>
+	<data name="AdminHouseUpdateSectionPublicationDescription" xml:space="preserve"><value>Sichtbarkeit und Hervorhebung verwalten.</value></data>
+	<data name="AdminHouseUpdateActiveHint" xml:space="preserve"><value>Unterkunft ist im System aktiv.</value></data>
+	<data name="AdminHouseUpdatePublishedHint" xml:space="preserve"><value>Für Besucher sichtbar.</value></data>
+	<data name="AdminHouseUpdateFeaturedHint" xml:space="preserve"><value>Als hervorgehobene Unterkunft anzeigen.</value></data>
+
+</root>

@@ -1,0 +1,243 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+@model MYAcademy_AirbnbProject.Dtos.HouseDtos.ResultHouseDetailDto
+
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@{
+    var culture = CultureInfo.CurrentCulture;
+
+    var images = (Model.Images ?? new List<string>())
+        .Where(x => !string.IsNullOrWhiteSpace(x))
+        .Distinct()
+        .ToList();
+
+    // Ana görseli galerinin ilk sırasına al.
+    if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+    {
+        images.Remove(Model.ImageUrl);
+        images.Insert(0, Model.ImageUrl);
+    }
+
+    var priceValue = Model.PricePerNight.ToString(
+        CultureInfo.InvariantCulture);
+}
+
+<div data-quick-view-content>
+
+    <div class="drawer-gallery">
+
+        @if (images.Any())
+        {
+            @foreach (var image in images)
+            {
+                <div class="media-slide">
+
+                    <img src="@image"
+                         alt="@Model.Title"
+                         loading="lazy"
+                         onload="imgLoaded(this)"
+                         onerror="imgFailed(this)">
+
+                    <div class="img-fallback">
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#i-image" />
+                        </svg>
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="media-slide">
+                <div class="img-fallback">
+                    <svg class="icon">
+                        <use href="#i-image" />
+                    </svg>
+                    <span>@T["ImageUnavailable"]</span>
+                </div>
+            </div>
+        }
+
+    </div>
+
+    <div class="drawer-body">
+
+        <h2 id="drawerTitle">
+            @Model.Title
+        </h2>
+
+        <p class="drawer-loc">
+
+            @Model.DistrictName, @Model.CityName
+
+            ·
+
+            <svg class="icon icon-xs"
+                 aria-hidden="true"
+                 style="fill:currentColor;stroke:none;vertical-align:-1px">
+
+                <use href="#i-star" />
+            </svg>
+
+            @Model.AverageRating.ToString("N2", culture)
+
+            (@T["ReviewCountFormat", Model.ReviewCount])
+
+        </p>
+
+        <div class="drawer-stats">
+
+            <span>
+                <svg class="icon icon-sm">
+                    <use href="#i-users" />
+                </svg>
+
+                @T["GuestCapacityFormat", Model.GuestCapacity]
+            </span>
+
+            <span>
+                <svg class="icon icon-sm">
+                    <use href="#i-bed" />
+                </svg>
+
+                @T["BedroomCountFormat", Model.BedroomCount]
+            </span>
+
+            <span>
+                <svg class="icon icon-sm">
+                    <use href="#i-bath" />
+                </svg>
+
+                @T["BathroomCountFormat", Model.BathroomCount]
+            </span>
+
+        </div>
+
+        <div class="drawer-date-picker"
+             data-dates-required="@T["DrawerDatesRequired"]"
+             data-checkin-past="@T["DrawerCheckInPast"]"
+             data-checkout-invalid="@T["DrawerCheckOutInvalid"]"
+             data-max-nights="@T["DrawerMaxNights"]">
+
+            <h3>
+                @T["StayDatesTitle"]
+            </h3>
+
+            <p class="drawer-date-hint">
+                @T["StayDatesHint"]
+            </p>
+
+            <div class="drawer-date-grid">
+
+                <label class="drawer-date-field">
+                    <span>@T["CheckInDate"]</span>
+                    <input type="date" id="drawerCheckIn">
+                </label>
+
+                <label class="drawer-date-field">
+                    <span>@T["CheckOutDate"]</span>
+                    <input type="date" id="drawerCheckOut">
+                </label>
+
+            </div>
+
+            <p class="drawer-date-error"
+               id="drawerDateError"
+               role="alert"
+               hidden>
+            </p>
+
+        </div>
+
+        <p class="drawer-desc">
+            @Model.Description
+        </p>
+
+        @if (Model.Amenities != null && Model.Amenities.Any())
+        {
+            <h3>
+                @T["AmenitiesTitle"]
+            </h3>
+
+            <ul class="amenities">
+
+                @foreach (var amenity in Model.Amenities)
+                {
+                    <li title="@amenity.Description">
+                        @amenity.AmenityName
+                    </li>
+                }
+
+            </ul>
+        }
+
+        @if (Model.SquareMeters > 0)
+        {
+            <p class="drawer-desc">
+                @T["LivingAreaFormat", Model.SquareMeters]
+            </p>
+        }
+
+    </div>
+
+</div>
+
+<div data-quick-view-foot>
+
+    <div class="price"
+         data-price-per-night="@priceValue">
+
+        <strong>
+            @Model.PricePerNight.ToString("N2", culture) €
+        </strong>
+
+        <span>
+            / @T["NightUnit"]
+        </span>
+
+        <small data-drawer-total
+               data-empty-text="@T["DrawerTotalHint"]"
+               data-total-format="@T["DrawerTotalFormat"]">
+
+            @T["DrawerTotalHint"]
+
+        </small>
+
+    </div>
+
+    <div class="drawer-foot-actions">
+
+        <button type="button"
+                class="btn btn-outline drawer-fav"
+                data-fav="@Model.HouseId"
+                data-fav-add="@T["AddToFavorites"]"
+                data-fav-remove="@T["RemoveFromFavorites"]"
+                data-fav-active="@T["InFavorites"]"
+                aria-pressed="false"
+                aria-label="@T["AddToFavorites"]">
+
+            <svg class="icon icon-sm" aria-hidden="true">
+                <use href="#i-heart" />
+            </svg>
+
+            <span data-fav-label>
+                @T["AddToFavorites"]
+            </span>
+
+        </button>
+
+        <button type="button"
+                class="btn btn-accent drawer-booking"
+                data-drawer-booking
+                data-details-url="@Url.Action("Details", "Explore")"
+                disabled>
+
+            @T["CreateReservation"]
+
+        </button>
+
+    </div>
+
+</div>

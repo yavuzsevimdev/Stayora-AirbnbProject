@@ -1,0 +1,389 @@
+﻿@using System.Globalization
+@using MYAcademy_AirbnbProject.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> T
+
+@model ReservationDetailViewModel
+
+@{
+    ViewData["Title"] = T["AdminReservationDetailPageTitle"];
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var r = Model.Reservation;
+    var house = Model.House;
+
+    var culture = CultureInfo.CurrentCulture;
+
+    var statusClass = r.ReservationStatus switch
+    {
+        "Onaylandı" => "status-approved",
+        "Beklemede" => "status-pending",
+        "Tamamlandı" => "status-completed",
+        "İptal" => "status-cancelled",
+        _ => "status-pending"
+    };
+
+    var paymentClass = r.PaymentStatus switch
+    {
+        "Ödendi" => "payment-paid",
+        "İade Edildi" => "payment-refunded",
+        _ => "payment-pending"
+    };
+
+
+    var reservationStatusText = r.ReservationStatus switch
+    {
+        "Onaylandı" => T["ReservationStatusApproved"].Value,
+        "Beklemede" => T["ReservationStatusPending"].Value,
+        "Tamamlandı" => T["ReservationStatusCompleted"].Value,
+        "İptal" => T["ReservationStatusCancelled"].Value,
+        _ => r.ReservationStatus
+    };
+
+    var paymentStatusText = r.PaymentStatus switch
+    {
+        "Ödendi" => T["PaymentStatusPaid"].Value,
+        "Beklemede" => T["PaymentStatusPending"].Value,
+        "İade Edildi" => T["PaymentStatusRefunded"].Value,
+        "Ödeme Başarısız" => T["PaymentStatusFailed"].Value,
+        _ => r.PaymentStatus
+    };
+
+    string TranslatePaymentStatus(string? status)
+    {
+        return status switch
+        {
+            "Beklemede" => T["PaymentStatusPending"],
+            "Ödendi" => T["PaymentStatusPaid"],
+            "Başarısız" => T["PaymentStatusFailed"],
+            "İade Edildi" => T["PaymentStatusRefunded"],
+            _ => status ?? "-"
+        };
+    }
+
+    var images = house?.Images?
+        .Where(x => !string.IsNullOrWhiteSpace(x))
+        .ToList() ?? new List<string>();
+
+    var coverImage = !string.IsNullOrWhiteSpace(house?.ImageUrl)
+        ? house.ImageUrl
+        : images.FirstOrDefault();
+}
+
+<link rel="stylesheet"
+      href="~/css/reservation-detail.css"
+      asp-append-version="true" />
+
+<section class="page-head">
+    <div>
+        <h1>@T["AdminReservationDetailPageTitle"]</h1>
+        <p>@T["AdminReservationDetailDescription"]</p>
+    </div>
+
+    <div class="page-actions">
+        <a asp-action="ReservationList"
+           class="btn btn-ghost">
+            ← @T["AdminReservationDetailBackToList"]
+        </a>
+    </div>
+</section>
+
+<div class="reservation-detail-container">
+
+    <!-- REZERVASYON BAŞLIK -->
+
+    <section class="card detail-header">
+
+        <div>
+            <span class="detail-label">@T["AdminReservationDetailNumber"]</span>
+
+            <h2>#@r.ReservationId</h2>
+
+            <span class="detail-created">
+                @T["AdminReservationDetailCreated"]
+                @r.CreatedDate.ToString("dd.MM.yyyy HH:mm")
+            </span>
+        </div>
+
+        <div class="detail-statuses">
+
+            <span class="detail-status @statusClass">
+                @reservationStatusText
+            </span>
+
+            <span class="detail-status @paymentClass">
+                @paymentStatusText
+            </span>
+
+        </div>
+
+    </section>
+
+    <div class="detail-grid">
+
+        <!-- SOL TARAF -->
+
+        <div class="detail-main">
+
+            <!-- KONAKLAMA BİLGİLERİ -->
+
+            <section class="card detail-section">
+
+                <div class="section-heading">
+                    <h3>@T["AdminReservationDetailAccommodationInfo"]</h3>
+                    <span class="section-subtitle">
+                        @T["AdminReservationDetailProperty"]
+                    </span>
+                </div>
+
+                @if (house != null)
+                {
+                    @if (!string.IsNullOrWhiteSpace(coverImage))
+                    {
+                        <img src="@coverImage"
+                             class="detail-house-image"
+                             alt="@house.Title" />
+                    }
+
+                    <div class="house-information">
+
+                        <h2>@house.Title</h2>
+
+                        <p class="house-address">
+                            <i class="fa-solid fa-location-dot"></i>
+                            @Model.DistrictName, Vienna, Austria
+                        </p>
+
+                        <p>@house.Address</p>
+
+                        <div class="house-feature-grid">
+
+                            <div class="house-feature">
+                                <i class="fa-solid fa-users"></i>
+                                <span>@house.GuestCapacity @T["AdminReservationDetailGuestCapacity"]</span>
+                            </div>
+
+                            <div class="house-feature">
+                                <i class="fa-solid fa-bed"></i>
+                                <span>@house.BedroomCount @T["AdminReservationDetailBedroom"]</span>
+                            </div>
+
+                            <div class="house-feature">
+                                <i class="fa-solid fa-bed-pulse"></i>
+                                <span>@house.BedCount @T["AdminReservationDetailBed"]</span>
+                            </div>
+
+                            <div class="house-feature">
+                                <i class="fa-solid fa-bath"></i>
+                                <span>@house.BathroomCount @T["AdminReservationDetailBathroom"]</span>
+                            </div>
+
+                            <div class="house-feature">
+                                <i class="fa-solid fa-ruler-combined"></i>
+                                <span>@house.SquareMeters m²</span>
+                            </div>
+
+                        </div>
+
+                        <div class="amenity-section">
+                            <h4>@T["AdminReservationDetailAmenities"]</h4>
+
+                            <div class="amenity-list">
+
+                                @if (Model.AmenityNames.Any())
+                                {
+                                    foreach (var amenity in Model.AmenityNames)
+                                    {
+                                        <span class="amenity-item">
+                                            <i class="fa-solid fa-check"></i>
+                                            @amenity
+                                        </span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span>@T["AdminReservationDetailNoAmenities"]</span>
+                                }
+
+                            </div>
+                        </div>
+
+                    </div>
+                }
+                else
+                {
+                    <p>@T["AdminReservationDetailNoAccommodation"]</p>
+                }
+
+            </section>
+
+            <!-- MÜŞTERİ BİLGİLERİ -->
+
+            <section class="card detail-section">
+
+                <div class="section-heading">
+                    <h3>@T["AdminReservationDetailCustomerInfo"]</h3>
+                    <span class="section-subtitle">
+                        @T["AdminReservationDetailCustomerDescription"]
+                    </span>
+                </div>
+
+                <div class="customer-information">
+
+                    <div class="customer-avatar">
+                        @(string.IsNullOrWhiteSpace(r.CustomerFullName)
+                                                ? "?"
+                                                : r.CustomerFullName.Substring(0, 1).ToUpper())
+                    </div>
+
+                    <div>
+                        <h3>@r.CustomerFullName</h3>
+                        <span>@r.CustomerCountry</span>
+                    </div>
+
+                </div>
+
+                <div class="customer-contact-grid">
+
+                    <div class="contact-item">
+                        <span>@T["AdminReservationDetailEmail"]</span>
+                        <strong>@r.CustomerEmail</strong>
+                    </div>
+
+                    <div class="contact-item">
+                        <span>@T["AdminReservationDetailPhone"]</span>
+                        <strong>
+                            @(string.IsNullOrWhiteSpace(r.CustomerPhoneNumber)
+                                                        ? T["AdminReservationDetailNotSpecified"]
+                                                        : r.CustomerPhoneNumber)
+                        </strong>
+                    </div>
+
+                    <div class="contact-item">
+                        <span>@T["AdminReservationDetailCustomerId"]</span>
+                        <strong class="small-id">@r.AppUserId</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- SAĞ TARAF -->
+
+        <div class="detail-sidebar">
+
+            <!-- TARİH BİLGİLERİ -->
+
+            <section class="card detail-section">
+
+                <div class="section-heading">
+                    <h3>@T["AdminReservationDetailCalendar"]</h3>
+                </div>
+
+                <div class="stay-date">
+
+                    <div>
+                        <span>@T["AdminReservationDetailCheckIn"]</span>
+                        <strong>
+                            @r.CheckInDate.ToString("dd MMM yyyy")
+                        </strong>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                    <div>
+                        <span>@T["AdminReservationDetailCheckOut"]</span>
+                        <strong>
+                            @r.CheckOutDate.ToString("dd MMM yyyy")
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="stay-night-count">
+                    <i class="fa-regular fa-moon"></i>
+                    @Model.NightCount @T["AdminReservationDetailNightStay"]
+                </div>
+
+                <div class="guest-information">
+                    <i class="fa-solid fa-user-group"></i>
+                    @r.GuestCount @T["AdminReservationDetailGuest"]
+                </div>
+
+            </section>
+
+            <!-- FİYAT DÖKÜMÜ -->
+
+            <section class="card detail-section">
+
+                <div class="section-heading">
+                    <h3>@T["AdminReservationDetailPaymentSummary"]</h3>
+                </div>
+
+                <div class="price-detail-row">
+                    <span>@T["AdminReservationDetailNightlyPrice"]</span>
+                    <strong>
+                        @r.NightlyPrice.ToString("N2", culture) €
+                    </strong>
+                </div>
+
+                <div class="price-detail-row">
+                    <span>@T["AdminReservationDetailStayDuration"]</span>
+                    <strong>@Model.NightCount @T["AdminReservationDetailNights"]</strong>
+                </div>
+
+                <div class="price-detail-row">
+                    <span>@T["AdminReservationDetailSubtotal"]</span>
+                    <strong>
+                        @((r.NightlyPrice * Model.NightCount)
+                                                .ToString("N2", culture)) €
+                    </strong>
+                </div>
+
+                <div class="price-total">
+                    <span>@T["AdminReservationDetailTotal"]</span>
+                    <strong>
+                        @r.TotalPrice.ToString("N2", culture) €
+                    </strong>
+                </div>
+
+                <div class="payment-information">
+                    <span>@T["AdminReservationDetailPaymentStatus"]</span>
+                    <strong class="@paymentClass">
+                        @TranslatePaymentStatus(r.PaymentStatus).ToString()
+                    </strong>
+                </div>
+
+            </section>
+
+            <!-- İŞLEMLER -->
+
+            <section class="card detail-section">
+
+                <div class="section-heading">
+                    <h3>@T["AdminReservationDetailActions"]</h3>
+                </div>
+
+                <a asp-action="ReservationList"
+                   class="btn btn-ghost"
+                   style="width:100%;justify-content:center">
+
+                    @T["AdminReservationDetailReturnToList"]
+                </a>
+
+                <a asp-action="ReservationCalendar"
+                   class="btn btn-ghost"
+                   style="width:100%;justify-content:center;margin-top:10px">
+
+                    @T["AdminReservationDetailViewCalendar"]
+                </a>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</div>

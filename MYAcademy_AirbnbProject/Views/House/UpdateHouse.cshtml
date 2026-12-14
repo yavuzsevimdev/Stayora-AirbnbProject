@@ -1,0 +1,672 @@
+﻿@using MYAcademy_AirbnbProject.Dtos.HouseDtos
+@using Microsoft.Extensions.Localization
+@using MYAcademy_AirbnbProject.Localization
+
+@inject IStringLocalizer<SharedResource> T
+
+@model UpdateHouseDto
+
+@{
+    ViewData["Title"] = T["AdminHouseUpdatePageTitle"];
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<link rel="stylesheet"
+      href="~/css/admin/update-house.css"
+      asp-append-version="true" />
+
+<section class="uh-page">
+
+    <!-- SAYFA BAŞLIĞI -->
+    <header class="uh-page-header">
+
+        <div>
+            <span class="uh-eyebrow">STAYORA / PROPERTY MANAGEMENT</span>
+            <h1>@T["AdminHouseUpdateHeading"]</h1>
+            <p>@T["AdminHouseUpdateDescription"]</p>
+        </div>
+
+        <a asp-action="HouseList" class="uh-back-button">
+            <span>←</span>
+            @T["AdminHouseUpdateHouseList"]
+        </a>
+
+    </header>
+
+    <form asp-action="UpdateHouse"
+          method="post"
+          class="uh-form">
+
+        <input type="hidden" asp-for="HouseId" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="uh-validation-summary">
+        </div>
+
+        <!-- TEMEL BİLGİLER -->
+        <section class="uh-section">
+
+            <div class="uh-section-heading">
+                <div class="uh-section-icon">01</div>
+                <div>
+                    <h2>@T["AdminHouseUpdateSectionBasic"]</h2>
+                    <p>@T["AdminHouseUpdateSectionBasicDescription"]</p>
+                </div>
+            </div>
+
+            <div class="uh-field-grid">
+
+                <div class="uh-field uh-full">
+                    <label asp-for="Title">
+                        @T["AdminHouseUpdateTitleTr"]
+                    </label>
+                    <input asp-for="Title" class="uh-input" />
+                    <span asp-validation-for="Title"></span>
+                </div>
+
+                <div class="uh-field uh-full">
+                    <label asp-for="TitleEn">
+                        @T["AdminHouseUpdateTitleEn"]
+                    </label>
+                    <input asp-for="TitleEn" class="uh-input" />
+                </div>
+
+                <div class="uh-field uh-full">
+                    <label asp-for="TitleDe">
+                        @T["AdminHouseUpdateTitleDe"]
+                    </label>
+                    <input asp-for="TitleDe" class="uh-input" />
+                </div>
+
+                <div class="uh-field uh-full">
+                    <label asp-for="Description">
+                        @T["AdminHouseUpdateDescriptionTr"]
+                    </label>
+                    <textarea asp-for="Description"
+                              class="uh-textarea"
+                              rows="4"></textarea>
+                </div>
+
+                <div class="uh-field uh-full">
+                    <label asp-for="DescriptionEn">
+                        @T["AdminHouseUpdateDescriptionEn"]
+                    </label>
+                    <textarea asp-for="DescriptionEn"
+                              class="uh-textarea"
+                              rows="4"></textarea>
+                </div>
+
+                <div class="uh-field uh-full">
+                    <label asp-for="DescriptionDe">
+                        @T["AdminHouseUpdateDescriptionDe"]
+                    </label>
+                    <textarea asp-for="DescriptionDe"
+                              class="uh-textarea"
+                              rows="4"></textarea>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- KONUM -->
+        <section class="uh-section">
+
+            <div class="uh-section-heading">
+                <div class="uh-section-icon">02</div>
+                <div>
+                    <h2>@T["AdminHouseUpdateSectionLocation"]</h2>
+                    <p>@T["AdminHouseUpdateSectionLocationDescription"]</p>
+                </div>
+            </div>
+
+            <div class="uh-field-grid">
+
+                <div class="uh-field">
+                    <label asp-for="CityId">
+                        @T["AdminHouseUpdateCity"]
+                    </label>
+
+                    <select asp-for="CityId"
+                            asp-items="ViewBag.Cities"
+                            class="uh-input">
+                        <option value="">
+                            @T["AdminHouseUpdateSelectCity"]
+                        </option>
+                    </select>
+
+                    <span asp-validation-for="CityId"></span>
+                </div>
+
+                <div class="uh-field">
+                    <label asp-for="DistrictId">
+                        @T["AdminHouseUpdateDistrict"]
+                    </label>
+
+                    <select asp-for="DistrictId"
+                            asp-items="ViewBag.Districts"
+                            class="uh-input">
+                        <option value="">
+                            @T["AdminHouseUpdateSelectDistrict"]
+                        </option>
+                    </select>
+
+                    <span asp-validation-for="DistrictId"></span>
+                </div>
+
+                <div class="uh-field uh-full">
+                    <label asp-for="CategoryId">
+                        @T["AdminHouseUpdateCategory"]
+                    </label>
+
+                    <select asp-for="CategoryId"
+                            asp-items="ViewBag.Categories"
+                            class="uh-input">
+                        <option value="">
+                            @T["AdminHouseUpdateSelectCategory"]
+                        </option>
+                    </select>
+
+                    <span asp-validation-for="CategoryId"></span>
+                </div>
+
+                <div class="uh-field uh-full">
+                    <label asp-for="Address">
+                        @T["AdminHouseUpdateAddress"]
+                    </label>
+
+                    <input asp-for="Address" class="uh-input" />
+                </div>
+
+            </div>
+        </section>
+
+        <!-- KONAKLAMA ÖZELLİKLERİ -->
+        <section class="uh-section">
+
+            <div class="uh-section-heading">
+                <div class="uh-section-icon">03</div>
+                <div>
+                    <h2>@T["AdminHouseUpdateSectionCapacity"]</h2>
+                    <p>@T["AdminHouseUpdateSectionCapacityDescription"]</p>
+                </div>
+            </div>
+
+            <div class="uh-field-grid uh-field-grid-four">
+
+                <div class="uh-field">
+                    <label asp-for="PricePerNight">
+                        @T["AdminHouseUpdatePricePerNight"]
+                    </label>
+                    <input asp-for="PricePerNight"
+                           type="number"
+                           min="1"
+                           step="0.01"
+                           class="uh-input" />
+                </div>
+
+                <div class="uh-field">
+                    <label asp-for="GuestCapacity">
+                        @T["AdminHouseUpdateGuestCapacity"]
+                    </label>
+                    <input asp-for="GuestCapacity"
+                           type="number"
+                           min="1"
+                           max="30"
+                           class="uh-input" />
+                </div>
+
+                <div class="uh-field">
+                    <label asp-for="BedroomCount">
+                        @T["AdminHouseUpdateBedroomCount"]
+                    </label>
+                    <input asp-for="BedroomCount"
+                           type="number"
+                           min="0"
+                           class="uh-input" />
+                </div>
+
+                <div class="uh-field">
+                    <label asp-for="BedCount">
+                        @T["AdminHouseUpdateBedCount"]
+                    </label>
+                    <input asp-for="BedCount"
+                           type="number"
+                           min="0"
+                           class="uh-input" />
+                </div>
+
+                <div class="uh-field">
+                    <label asp-for="BathroomCount">
+                        @T["AdminHouseUpdateBathroomCount"]
+                    </label>
+                    <input asp-for="BathroomCount"
+                           type="number"
+                           min="0"
+                           class="uh-input" />
+                </div>
+
+                <div class="uh-field">
+                    <label asp-for="SquareMeters">
+                        @T["AdminHouseUpdateSquareMeters"]
+                    </label>
+                    <input asp-for="SquareMeters"
+                           type="number"
+                           min="1"
+                           class="uh-input" />
+                </div>
+
+            </div>
+        </section>
+
+        <!-- GÖRSEL YÖNETİMİ -->
+        <section class="uh-section">
+
+            <div class="uh-section-heading">
+                <div class="uh-section-icon">04</div>
+                <div>
+                    <h2>@T["AdminHouseUpdateSectionGallery"]</h2>
+                    <p>@T["AdminHouseUpdateSectionGalleryDescription"]</p>
+                </div>
+            </div>
+
+            <!-- KAPAK GÖRSELİ -->
+            <div class="uh-cover-section">
+
+                <div class="uh-cover-heading">
+                    <div>
+                        <h3>@T["AdminHouseUpdateCoverImageUrl"]</h3>
+                        <p>@T["AdminHouseUpdateCoverHint"]</p>
+                    </div>
+
+                    <span class="uh-cover-badge">
+                        @T["AdminHouseUpdateCoverBadge"]
+                    </span>
+                </div>
+
+                <div class="uh-cover-preview" id="coverPreviewContainer">
+
+                    <img id="coverPreview"
+                         src="@Model.ImageUrl"
+                         alt="Cover image"
+                         class="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "uh-image-hidden" : "")" />
+
+                    <div id="coverFallback"
+                         class="uh-cover-fallback"
+                         style="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "" : "display:none")">
+                        <span>▧</span>
+                        <p>@T["AdminHouseUpdateCoverEmpty"]</p>
+                    </div>
+
+                </div>
+
+                <div class="uh-cover-input">
+                    <input asp-for="ImageUrl"
+                           id="coverImageInput"
+                           type="url"
+                           class="uh-input"
+                           placeholder="@T["AdminHouseUpdateImagePlaceholder1"]" />
+                </div>
+
+            </div>
+
+            <!-- GALERİ -->
+            <div class="uh-gallery-section">
+
+                <div class="uh-gallery-heading">
+
+                    <div>
+                        <h3>@T["AdminHouseUpdateGalleryTitle"]</h3>
+                        <p>@T["AdminHouseUpdateGalleryDescription"]</p>
+                    </div>
+
+                    <span class="uh-image-count" id="imageCount">
+                        @(Model.Images?.Count ?? 0) @T["AdminHouseUpdateImageCount"]
+                    </span>
+
+                </div>
+
+                <div class="uh-gallery-grid" id="galleryGrid">
+
+                    @if (Model.Images != null)
+                    {
+                        foreach (var image in Model.Images)
+                        {
+                            <div class="uh-image-card" data-gallery-card>
+
+                                <div class="uh-image-preview">
+                                    <img src="@image"
+                                         alt="Accommodation image"
+                                         data-preview-image />
+
+                                    <div class="uh-image-error" hidden>
+                                        @T["ImageLoadFailed"]
+                                    </div>
+                                </div>
+
+                                <div class="uh-image-card-body">
+
+                                    <input type="url"
+                                           name="Images"
+                                           value="@image"
+                                           class="uh-input uh-gallery-input"
+                                           placeholder="@T["AdminHouseUpdateImagePlaceholder1"]" />
+
+                                    <div class="uh-image-card-actions">
+
+                                        <button type="button"
+                                                class="uh-image-action"
+                                                data-set-cover>
+                                            <span>★</span>
+                                            @T["AdminHouseUpdateSetAsCover"]
+                                        </button>
+
+                                        <button type="button"
+                                                class="uh-image-delete"
+                                                data-remove-image
+                                                aria-label="@T["AdminHouseUpdateRemoveImage"]">
+                                            ✕
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        }
+                    }
+
+                </div>
+
+                <button type="button"
+                        class="uh-add-image"
+                        id="addGalleryImage">
+
+                    <span>＋</span>
+                    @T["AdminHouseUpdateAddImage"]
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- OLANAKLAR -->
+        <section class="uh-section">
+
+            <div class="uh-section-heading">
+                <div class="uh-section-icon">05</div>
+                <div>
+                    <h2>@T["AdminHouseUpdateSectionAmenities"]</h2>
+                    <p>@T["AdminHouseUpdateSectionAmenitiesDescription"]</p>
+                </div>
+            </div>
+
+            <div class="uh-field">
+
+                <label asp-for="AmenityIds">
+                    @T["AdminHouseUpdateAmenities"]
+                </label>
+
+                <select asp-for="AmenityIds"
+                        asp-items="ViewBag.Amenities"
+                        class="uh-input uh-amenity-select"
+                        multiple
+                        size="8">
+                </select>
+
+                <small>@T["AdminHouseUpdateAmenitiesHint"]</small>
+
+            </div>
+
+        </section>
+
+        <!-- YAYIN DURUMU -->
+        <section class="uh-section">
+
+            <div class="uh-section-heading">
+                <div class="uh-section-icon">06</div>
+                <div>
+                    <h2>@T["AdminHouseUpdateSectionPublication"]</h2>
+                    <p>@T["AdminHouseUpdateSectionPublicationDescription"]</p>
+                </div>
+            </div>
+
+            <div class="uh-status-list">
+
+                <label class="uh-status-item">
+                    <span>
+                        <strong>@T["AdminHouseUpdateActive"]</strong>
+                        <small>@T["AdminHouseUpdateActiveHint"]</small>
+                    </span>
+                    <input asp-for="IsActive" type="checkbox" />
+                </label>
+
+                <label class="uh-status-item">
+                    <span>
+                        <strong>@T["AdminHouseUpdatePublished"]</strong>
+                        <small>@T["AdminHouseUpdatePublishedHint"]</small>
+                    </span>
+                    <input asp-for="IsPublished" type="checkbox" />
+                </label>
+
+                <label class="uh-status-item">
+                    <span>
+                        <strong>@T["AdminHouseUpdateFeatured"]</strong>
+                        <small>@T["AdminHouseUpdateFeaturedHint"]</small>
+                    </span>
+                    <input asp-for="IsFeatured" type="checkbox" />
+                </label>
+
+            </div>
+
+        </section>
+
+        <!-- FORM BUTONLARI -->
+        <footer class="uh-form-footer">
+
+            <a asp-action="HouseList" class="uh-cancel-button">
+                @T["AdminHouseUpdateCancel"]
+            </a>
+
+            <button type="submit" class="uh-save-button">
+                @T["AdminHouseUpdateSave"]
+            </button>
+
+        </footer>
+
+    </form>
+
+</section>
+
+<script>
+    (function() {
+
+        const galleryGrid = document.getElementById("galleryGrid");
+        const addButton = document.getElementById("addGalleryImage");
+        const imageCount = document.getElementById("imageCount");
+
+        const coverInput = document.getElementById("coverImageInput");
+        const coverPreview = document.getElementById("coverPreview");
+        const coverFallback = document.getElementById("coverFallback");
+
+        if (!galleryGrid || !addButton || !coverInput) return;
+
+        const texts = {
+            placeholder: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(T["AdminHouseUpdateImagePlaceholder1"].Value)),
+            setCover: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(T["AdminHouseUpdateSetAsCover"].Value)),
+            remove: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(T["AdminHouseUpdateRemoveImage"].Value)),
+            imageError: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(T["ImageLoadFailed"].Value)),
+            count: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(T["AdminHouseUpdateImageCount"].Value))
+            };
+
+        function updateCount() {
+            const count = galleryGrid.querySelectorAll("[data-gallery-card]").length;
+            imageCount.textContent = `${count} ${texts.count}`;
+        }
+
+        function updateCoverPreview(url) {
+            const safeUrl = (url || "").trim();
+
+            if (!safeUrl) {
+                coverPreview.classList.add("uh-image-hidden");
+                coverFallback.style.display = "flex";
+                return;
+            }
+
+            coverPreview.onload = function() {
+                coverPreview.classList.remove("uh-image-hidden");
+                coverFallback.style.display = "none";
+            };
+
+            coverPreview.onerror = function() {
+                coverPreview.classList.add("uh-image-hidden");
+                coverFallback.style.display = "flex";
+            };
+
+            coverPreview.src = safeUrl;
+        }
+
+        function createImageCard(url = "") {
+
+            const card = document.createElement("div");
+            card.className = "uh-image-card";
+            card.setAttribute("data-gallery-card", "");
+
+            card.innerHTML = `
+                    <div class="uh-image-preview">
+                        <img data-preview-image alt="Accommodation image">
+                        <div class="uh-image-error" hidden>
+                            ${texts.imageError}
+                        </div>
+                    </div>
+
+                    <div class="uh-image-card-body">
+
+                        <input type="url"
+                               name="Images"
+                               class="uh-input uh-gallery-input"
+                               placeholder="${texts.placeholder}">
+
+                        <div class="uh-image-card-actions">
+
+                            <button type="button"
+                                    class="uh-image-action"
+                                    data-set-cover>
+                                <span>★</span>
+                                ${texts.setCover}
+                            </button>
+
+                            <button type="button"
+                                    class="uh-image-delete"
+                                    data-remove-image
+                                    aria-label="${texts.remove}">
+                                ✕
+                            </button>
+
+                        </div>
+
+                    </div>
+                `;
+
+            const input = card.querySelector(".uh-gallery-input");
+
+            input.value = url;
+
+            updateCardPreview(card);
+
+            return card;
+        }
+
+        function updateCardPreview(card) {
+
+            const input = card.querySelector(".uh-gallery-input");
+            const image = card.querySelector("[data-preview-image]");
+            const error = card.querySelector(".uh-image-error");
+
+            image.onerror = function() {
+                image.style.display = "none";
+                error.hidden = false;
+            };
+
+            image.onload = function() {
+                image.style.display = "block";
+                error.hidden = true;
+            };
+
+            image.src = input.value.trim();
+        }
+
+        coverInput.addEventListener("input", function() {
+            updateCoverPreview(this.value);
+        });
+
+        galleryGrid.addEventListener("input", function(event) {
+
+            if (event.target.matches(".uh-gallery-input")) {
+                updateCardPreview(event.target.closest("[data-gallery-card]"));
+            }
+
+        });
+
+        galleryGrid.addEventListener("click", function(event) {
+
+            const removeButton = event.target.closest("[data-remove-image]");
+
+            if (removeButton) {
+                removeButton.closest("[data-gallery-card]").remove();
+                updateCount();
+                return;
+            }
+
+            const coverButton = event.target.closest("[data-set-cover]");
+
+            if (coverButton) {
+
+                const card = coverButton.closest("[data-gallery-card]");
+                const selectedInput = card.querySelector(".uh-gallery-input");
+
+                const selectedUrl = selectedInput.value.trim();
+                const oldCoverUrl = coverInput.value.trim();
+
+                if (!selectedUrl) return;
+
+                coverInput.value = selectedUrl;
+
+                if (oldCoverUrl) {
+                    selectedInput.value = oldCoverUrl;
+                    updateCardPreview(card);
+                } else {
+                    card.remove();
+                    updateCount();
+                }
+
+                updateCoverPreview(selectedUrl);
+            }
+
+        });
+
+        addButton.addEventListener("click", function() {
+
+            const card = createImageCard();
+
+            galleryGrid.appendChild(card);
+
+            updateCount();
+
+            card.querySelector(".uh-gallery-input").focus();
+
+        });
+
+        // Mevcut görsellerin yüklenme durumunu kontrol et.
+        galleryGrid.querySelectorAll("[data-gallery-card]").forEach(updateCardPreview);
+
+        updateCoverPreview(coverInput.value);
+
+        updateCount();
+
+    })();
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

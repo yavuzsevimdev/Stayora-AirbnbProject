@@ -1,0 +1,273 @@
+﻿@using System.Globalization
+@using MYAcademy_AirbnbProject.Dtos.HouseDtos
+@using MYAcademy_AirbnbProject.Dtos.ReservationDtos
+@using MYAcademy_AirbnbProject.Localization
+@using Microsoft.Extensions.Localization
+
+@inject IStringLocalizer<SharedResource> T
+
+@model CreateReservationDto
+
+@{
+    ViewData["Title"] = "Yeni Rezervasyon";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var houses = ViewBag.Houses as List<ResultHouseDto>
+        ?? new List<ResultHouseDto>();
+
+    var customers = ViewBag.Customers as List<ReservationCustomerOptionDto>
+        ?? new List<ReservationCustomerOptionDto>();
+}
+
+<section class="page-head">
+    <div>
+        <h1>@T["AdminReservationCreatePageTitle"]</h1>
+        <p>@T["AdminReservationCreateDescription"]</p>
+    </div>
+
+    <a asp-action="ReservationList" class="btn btn-ghost">
+        @T["AdminReservationCreateBackToList"]
+    </a>
+</section>
+
+<form asp-action="CreateReservation"
+      method="post"
+      class="card"
+      id="reservationCreateForm">
+
+    <div class="card-head">
+        <h2>@T["AdminReservationCreateFormTitle"]</h2>
+    </div>
+
+    <div style="padding:24px;display:grid;gap:20px">
+
+        <div asp-validation-summary="ModelOnly"
+             style="color:var(--danger)">
+        </div>
+
+        <div>
+            <label asp-for="AppUserId">@T["AdminReservationCreateCustomer"]</label>
+
+            <select asp-for="AppUserId" class="select"
+                    style="width:100%">
+
+                <option value="">@T["AdminReservationCreateSelectCustomer"]</option>
+
+                @foreach (var customer in customers)
+                {
+                    <option value="@customer.AppUserId">
+                        @customer.FullName - @customer.Email
+                    </option>
+                }
+
+            </select>
+
+            <span asp-validation-for="AppUserId"
+                  style="color:var(--danger)">
+            </span>
+        </div>
+
+        <div>
+            <label asp-for="HouseId">@T["AdminReservationCreateAccommodation"]</label>
+
+            <select asp-for="HouseId"
+                    class="select"
+                    style="width:100%"
+                    id="houseSelect">
+
+                <option value="">@T["AdminReservationCreateSelectAccommodation"]</option>
+
+                @foreach (var house in houses)
+                {
+                    <option value="@house.HouseId"
+                            data-price="@house.PricePerNight"
+                            data-capacity="@house.GuestCapacity">
+
+                        @house.Title -
+                        @house.PricePerNight.ToString("N2") € / Gece
+                    </option>
+                }
+
+            </select>
+
+            <span asp-validation-for="HouseId"
+                  style="color:var(--danger)">
+            </span>
+        </div>
+
+        <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+
+            <div>
+                <label asp-for="CheckInDate">@T["AdminReservationCreateCheckIn"]</label>
+
+                <input asp-for="CheckInDate"
+                       type="date"
+                       class="input"
+                       min="@ViewBag.ViennaToday"
+                       style="width:100%"
+                       id="checkIn" />
+
+                <span asp-validation-for="CheckInDate"
+                      style="color:var(--danger)">
+                </span>
+            </div>
+
+            <div>
+                <label asp-for="CheckOutDate">@T["AdminReservationCreateCheckOut"]</label>
+
+                <input asp-for="CheckOutDate"
+                       type="date"
+                       class="input"
+                       style="width:100%"
+                       id="checkOut" />
+
+                <span asp-validation-for="CheckOutDate"
+                      style="color:var(--danger)">
+                </span>
+            </div>
+
+        </div>
+
+        <div>
+            <label asp-for="GuestCount">@T["AdminReservationCreateGuestCount"]</label>
+
+            <input asp-for="GuestCount"
+                   type="number"
+                   min="1"
+                   max="30"
+                   class="input"
+                   style="width:100%"
+                   id="guestCount" />
+
+            <span asp-validation-for="GuestCount"
+                  style="color:var(--danger)">
+            </span>
+        </div>
+
+        <div class="card"
+             style="padding:18px;background:var(--accent-soft)">
+
+            <h3 style="margin-bottom:12px">
+                @T["AdminReservationCreateSummary"]
+            </h3>
+
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                <span>@T["AdminReservationCreateNightlyPrice"]</span>
+                <strong id="nightlyPrice">-</strong>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                <span>@T["AdminReservationCreateDuration"]</span>
+                <strong id="nightCount">0 @T["AdminReservationCreateNight"]</strong>
+            </div>
+
+            <div style="border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between">
+                <strong>@T["AdminReservationCreateEstimatedTotal"]</strong>
+                <strong id="totalPrice" style="font-size:22px">
+                    0 €
+                </strong>
+            </div>
+
+            <small style="display:block;margin-top:10px;color:var(--muted)">
+                @T["AdminReservationCreatePriceDisclaimer"]
+            </small>
+
+        </div>
+
+    </div>
+
+    <div style="padding:18px 24px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px">
+
+        <a asp-action="ReservationList" class="btn btn-ghost">
+            @T["AdminReservationCreateCancel"]
+        </a>
+
+        <button type="submit" class="btn btn-accent">
+            @T["AdminReservationCreateSubmit"]
+        </button>
+
+    </div>
+
+</form>
+
+<script>
+        const CREATE_RESERVATION_I18N = {
+        culture: @Html.Raw(Json.Serialize(CultureInfo.CurrentCulture.Name)),
+        text: {
+            night: @Html.Raw(Json.Serialize(T["AdminReservationCreateNight"].Value)),
+            checkOutValidation: @Html.Raw(Json.Serialize(T["AdminReservationCreateCheckOutValidation"].Value)),
+            capacityValidation: @Html.Raw(Json.Serialize(T["AdminReservationCreateCapacityValidation"].Value))
+        }
+    };
+    const houseSelect = document.getElementById("houseSelect");
+    const checkIn = document.getElementById("checkIn");
+    const checkOut = document.getElementById("checkOut");
+    const guestCount = document.getElementById("guestCount");
+
+    function calculateEstimate() {
+
+        const selectedHouse =
+            houseSelect.options[houseSelect.selectedIndex];
+
+        const price = Number(selectedHouse?.dataset.price || 0);
+        const capacity = Number(selectedHouse?.dataset.capacity || 0);
+
+        const start = checkIn.value;
+        const end = checkOut.value;
+
+        const nights = start && end
+            ? (Date.parse(end + "T00:00:00Z") -
+               Date.parse(start + "T00:00:00Z")) / 86400000
+            : 0;
+
+        const total = nights > 0 ? price * nights : 0;
+
+        guestCount.max = capacity > 0 ? capacity : 30;
+
+        document.getElementById("nightlyPrice").textContent =
+            price > 0
+                ? price.toLocaleString(CREATE_RESERVATION_I18N.culture) + " €"
+                : "-";
+
+        document.getElementById("nightCount").textContent =
+            Math.max(0, nights) + " " + CREATE_RESERVATION_I18N.text.night;
+
+        document.getElementById("totalPrice").textContent =
+            total.toLocaleString(CREATE_RESERVATION_I18N.culture, {
+                style: "currency",
+                currency: "EUR"
+            });
+    }
+
+    [houseSelect, checkIn, checkOut, guestCount]
+        .forEach(element =>
+            element.addEventListener("change", calculateEstimate)
+        );
+
+    calculateEstimate();
+
+    document.getElementById("reservationCreateForm")
+        .addEventListener("submit", function (e) {
+
+            if (!houseSelect.value || !checkIn.value ||
+                !checkOut.value || Number(guestCount.value) < 1) {
+                e.preventDefault();
+                return;
+            }
+
+            if (checkOut.value <= checkIn.value) {
+                e.preventDefault();
+                alert(CREATE_RESERVATION_I18N.text.checkOutValidation);
+            }
+
+            const capacity = Number(
+                houseSelect.options[houseSelect.selectedIndex]
+                    .dataset.capacity || 0
+            );
+
+            if (Number(guestCount.value) > capacity) {
+                e.preventDefault();
+                alert(CREATE_RESERVATION_I18N.text.capacityValidation);
+            }
+        });
+</script>

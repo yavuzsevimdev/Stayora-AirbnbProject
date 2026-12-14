@@ -1,0 +1,447 @@
+﻿@using System.Globalization
+@using System.Linq
+@using Microsoft.Extensions.Localization
+@using MYAcademy_AirbnbProject.Localization
+
+@model MYAcademy_AirbnbProject.Models.TravelAssistantViewModel
+
+@inject IStringLocalizer<SharedResource> T
+
+@{
+    var weatherIcon = Model.Weather?.WeatherCode switch
+    {
+        0 => "☀️",
+        1 or 2 => "🌤️",
+        3 => "☁️",
+        45 or 48 => "🌫️",
+        51 or 53 or 55 or 56 or 57 => "🌦️",
+        61 or 63 or 65 or 66 or 67 => "🌧️",
+        71 or 73 or 75 or 77 or 85 or 86 => "❄️",
+        80 or 81 or 82 => "🌧️",
+        95 or 96 or 99 => "⛈️",
+        _ => "🌤️"
+    };
+
+    var weatherDescriptionKey = Model.Weather?.WeatherCode switch
+    {
+        0 => "TravelAssistantWeatherClear",
+        1 => "TravelAssistantWeatherMostlyClear",
+        2 => "TravelAssistantWeatherPartlyCloudy",
+        3 => "TravelAssistantWeatherOvercast",
+        45 or 48 => "TravelAssistantWeatherFog",
+        51 or 53 or 55 => "TravelAssistantWeatherDrizzle",
+        56 or 57 => "TravelAssistantWeatherFreezingDrizzle",
+        61 or 63 or 65 => "TravelAssistantWeatherRain",
+        66 or 67 => "TravelAssistantWeatherFreezingRain",
+        71 or 73 or 75 => "TravelAssistantWeatherSnow",
+        77 => "TravelAssistantWeatherSnowGrains",
+        80 or 81 or 82 => "TravelAssistantWeatherRainShowers",
+        85 or 86 => "TravelAssistantWeatherSnowShowers",
+        95 => "TravelAssistantWeatherThunderstorm",
+        96 or 99 => "TravelAssistantWeatherThunderstormHail",
+        _ => "TravelAssistantWeatherUnknown"
+    };
+
+    var weatherDescription = Model.Weather == null
+        ? string.Empty
+        : T[weatherDescriptionKey].Value;
+}
+
+<link rel="stylesheet"
+      href="~/css/travel-assistant.css"
+      asp-append-version="true" />
+
+<div class="stayora-travel-widget">
+
+    <details class="sta-widget"
+             open="@(Model.HasSearched ? true : (bool?)null)">
+
+        <!-- FLOATING LAUNCHER -->
+
+        <summary class="sta-launcher"
+                 aria-label="@T["TravelAssistantLauncher"]">
+
+            <span class="sta-launcher__icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+                    <path d="M19 14l1.1 2.9L23 18l-2.9 1.1L19 22l-1.1-2.9L15 18l2.9-1.1L19 14z" />
+
+                </svg>
+
+            </span>
+
+            <span class="sta-launcher__copy">
+                <strong>@T["TravelAssistantLauncherTitle"]</strong>
+                <small>@T["TravelAssistantLauncherSubtitle"]</small>
+            </span>
+
+            <span class="sta-launcher__badge">AI</span>
+
+        </summary>
+
+
+        <!-- WIDGET PANEL -->
+
+        <section class="sta-panel"
+                 aria-label="@T["TravelAssistantPanelAriaLabel"]">
+
+            <!-- HEADER -->
+
+            <header class="sta-panel__header">
+
+                <div class="sta-panel__header-top">
+
+                    <span class="sta-eyebrow">
+                        <span class="sta-status-dot"></span>
+                        @T["TravelAssistantEyebrow"]
+                    </span>
+
+                    <span class="sta-powered">
+                        @T["TravelAssistantPoweredBy"]
+                    </span>
+
+                </div>
+
+                <h2>
+                    @T["TravelAssistantHeading"]
+                </h2>
+
+                <p>
+                    @T["TravelAssistantDescription"]
+                </p>
+
+                <div class="sta-header-decoration" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </header>
+
+
+            <!-- BODY -->
+
+            <div class="sta-panel__body">
+
+                <!-- CITY SEARCH -->
+
+                <form method="get"
+                      action="@Context.Request.Path"
+                      class="sta-search-form">
+
+                    @* Mevcut sayfanın filtre ve arama parametrelerini koru. *@
+
+                    @foreach (var query in Context.Request.Query
+                        .Where(x => !string.Equals(
+                            x.Key,
+                            "city",
+                            StringComparison.OrdinalIgnoreCase)))
+                    {
+                        foreach (var value in query.Value)
+                        {
+                            <input type="hidden"
+                                   name="@query.Key"
+                                   value="@value" />
+                        }
+                    }
+
+                    <label for="staCity">
+                        @T["TravelAssistantCityLabel"]
+                    </label>
+
+                    <div class="sta-search-input">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+
+                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z" />
+                            <circle cx="12" cy="10" r="2.5" />
+
+                        </svg>
+
+                        <input type="text"
+                               id="staCity"
+                               name="city"
+                               value="@Model.City"
+                               maxlength="100"
+                               placeholder="@T["TravelAssistantCityPlaceholder"]"
+                               autocomplete="address-level2"
+                               required />
+
+                        <button type="submit"
+                                aria-label="@T["TravelAssistantSearchButton"]">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="M5 12h14" />
+                                <path d="m13 6 6 6-6 6" />
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                    <small class="sta-search-hint">
+                        @T["TravelAssistantSearchHint"]
+                    </small>
+
+                </form>
+
+
+                @if (Model.HasSearched)
+                {
+                    <div class="sta-results">
+
+                        <!-- WEATHER -->
+                        @if (Model.Weather != null)
+                        {
+                            <section class="sta-weather">
+
+                                <div class="sta-weather__top">
+
+                                    <div>
+                                        <span class="sta-section-caption">
+                                            @T["TravelAssistantWeatherTitle"]
+                                        </span>
+
+                                        <h3>@Model.Weather.City</h3>
+
+                                        <span class="sta-weather__description">
+                                            @weatherDescription
+                                        </span>
+                                    </div>
+
+                                    <span class="sta-weather__icon">
+                                        @weatherIcon
+                                    </span>
+
+                                </div>
+
+                                <div class="sta-weather__temperature">
+
+                                    <strong>
+                                        @Model.Weather.Temperature.ToString(
+                                            "0.#",
+                                            CultureInfo.CurrentCulture)
+                                        °
+                                    </strong>
+
+                                    <span>
+                                        @T["TravelAssistantCurrentTemperature"]
+                                    </span>
+
+                                </div>
+
+                                <div class="sta-weather__metrics">
+
+                                    <div class="sta-weather__metric">
+
+                                        <span>
+                                            @T["TravelAssistantMinTemperature"]
+                                        </span>
+
+                                        <strong>
+                                            @(Model.Weather.MinTemperature?.ToString(
+                                                "0.#",
+                                                CultureInfo.CurrentCulture) ?? "—")°
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="sta-weather__metric">
+
+                                        <span>
+                                            @T["TravelAssistantMaxTemperature"]
+                                        </span>
+
+                                        <strong>
+                                            @(Model.Weather.MaxTemperature?.ToString(
+                                                "0.#",
+                                                CultureInfo.CurrentCulture) ?? "—")°
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="sta-weather__metric">
+
+                                        <span>
+                                            @T["TravelAssistantWind"]
+                                        </span>
+
+                                        <strong>
+                                            @(Model.Weather.WindSpeed?.ToString(
+                                                "0.#",
+                                                CultureInfo.CurrentCulture) ?? "—")
+                                            km/h
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="sta-weather__metric">
+
+                                        <span>
+                                            @T["TravelAssistantHumidity"]
+                                        </span>
+
+                                        <strong>
+                                            @(Model.Weather.Humidity?.ToString(
+                                                CultureInfo.CurrentCulture) ?? "—")%
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
+                        }
+                        else
+                        {
+                            <div class="sta-weather-unavailable">
+
+                                <span>🌤️</span>
+
+                                <p>
+                                    @T["TravelAssistantWeatherUnavailable"]
+                                </p>
+
+                            </div>
+                        }
+
+
+                        <!-- RECOMMENDATIONS -->
+
+                        <div class="sta-section-heading">
+
+                            <div>
+                                <span class="sta-section-caption">
+                                    @T["TravelAssistantRecommendationsEyebrow"]
+                                </span>
+
+                                <h3>
+                                    @T["TravelAssistantRecommendationsTitle"]
+                                </h3>
+                            </div>
+
+                            @if (Model.Recommendations.Any())
+                            {
+                                <span class="sta-count">
+                                    @Model.Recommendations.Count
+                                </span>
+                            }
+
+                        </div>
+
+
+                        @if (Model.Recommendations.Any())
+                        {
+                            <ol class="sta-recommendations">
+
+                                @{
+                                    var index = 0;
+                                }
+
+                                @foreach (var recommendation in Model.Recommendations)
+                                {
+                                    index++;
+
+                                    <li>
+
+                                        <span class="sta-recommendation-number">
+                                            @index.ToString("00")
+                                        </span>
+
+                                        <p>
+                                            @recommendation
+                                        </p>
+
+                                    </li>
+                                }
+
+                            </ol>
+                        }
+                        else
+                        {
+                            <div class="sta-empty">
+
+                                <span class="sta-empty__icon">✦</span>
+
+                                <p>
+                                    @T["TravelAssistantRecommendationsUnavailable"]
+                                </p>
+
+                            </div>
+                        }
+
+
+                        <!-- GENERAL ADVICE -->
+                        @if (!string.IsNullOrWhiteSpace(Model.GeneralAdvice))
+                        {
+                            <div class="sta-advice">
+
+                                <span class="sta-advice__icon">
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.8"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round"
+                                         aria-hidden="true">
+
+                                        <path d="M9 18h6" />
+                                        <path d="M10 22h4" />
+                                        <path d="M8.2 14.5a7 7 0 1 1 7.6 0c-.9.6-1.3 1.4-1.5 2.5h-4.6c-.2-1.1-.6-1.9-1.5-2.5z" />
+
+                                    </svg>
+
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        @T["TravelAssistantGeneralAdviceTitle"]
+                                    </strong>
+
+                                    <p>
+                                        @Model.GeneralAdvice
+                                    </p>
+
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+                }
+
+            </div>
+
+            <footer class="sta-panel__footer">
+                <span>stayora</span>
+                <span>@T["TravelAssistantFooter"]</span>
+            </footer>
+
+        </section>
+
+    </details>
+
+</div>

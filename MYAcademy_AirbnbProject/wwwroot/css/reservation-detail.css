@@ -1,0 +1,317 @@
+﻿.reservation-detail-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.detail-header {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.detail-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.detail-header h2 {
+    font-size: 21px;
+    margin: 7px 0;
+    word-break: break-all;
+}
+
+.detail-created,
+.section-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.detail-statuses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.detail-status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.status-approved,
+.payment-paid {
+    color: #16804F;
+    background: #E8F6EF;
+}
+
+.status-pending,
+.payment-pending {
+    color: #A16B12;
+    background: #FFF3D8;
+}
+
+.status-completed {
+    color: #50627A;
+    background: #EDF1F5;
+}
+
+.status-cancelled,
+.payment-refunded {
+    color: #B43C39;
+    background: #FCECEB;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.detail-main,
+.detail-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+.detail-section {
+    padding: 22px;
+}
+
+.section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+    .section-heading h3 {
+        font-size: 16px;
+    }
+
+.detail-house-image {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.house-information h2 {
+    font-size: 21px;
+    margin-bottom: 9px;
+}
+
+.house-information p {
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.house-address {
+    color: var(--accent) !important;
+}
+
+.house-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.house-feature {
+    background: var(--surface, #F8F9FA);
+    padding: 13px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+}
+
+    .house-feature i {
+        color: var(--accent);
+    }
+
+.amenity-section {
+    margin-top: 24px;
+}
+
+    .amenity-section h4 {
+        margin-bottom: 12px;
+    }
+
+.amenity-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.amenity-item {
+    padding: 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+    .amenity-item i {
+        color: #16804F;
+        margin-right: 5px;
+    }
+
+.customer-information {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.customer-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.customer-information h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.customer-information span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.customer-contact-grid {
+    display: grid;
+    gap: 15px;
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+    .contact-item span {
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    .contact-item strong {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+.small-id {
+    font-size: 10px !important;
+    color: var(--muted);
+}
+
+.stay-date {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+    .stay-date > div {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .stay-date span {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .stay-date strong {
+        font-size: 13px;
+    }
+
+    .stay-date > i {
+        color: var(--accent);
+    }
+
+.stay-night-count,
+.guest-information {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 17px;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--surface, #F8F9FA);
+    font-size: 12px;
+}
+
+.price-detail-row,
+.price-total,
+.payment-information {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    font-size: 12px;
+}
+
+    .price-detail-row span,
+    .payment-information span {
+        color: var(--muted);
+    }
+
+.price-total {
+    border-top: 1px solid var(--line);
+    margin-top: 7px;
+    padding-top: 18px;
+}
+
+    .price-total strong {
+        font-size: 21px;
+        color: var(--accent);
+    }
+
+.payment-information {
+    border-top: 1px solid var(--line);
+    margin-top: 8px;
+}
+
+@media(max-width: 900px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .detail-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .house-feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-house-image {
+        height: 200px;
+    }
+}

@@ -1,0 +1,113 @@
+﻿@using System.Globalization
+@using MYAcademy_AirbnbProject.Localization
+@using Microsoft.Extensions.Localization
+
+@inject IStringLocalizer<SharedResource> T
+
+@{
+    var culture = CultureInfo.CurrentCulture;
+
+    var averageRating = Convert.ToDouble(ViewBag.AverageRating ?? 0);
+    var positiveReviewRate = Convert.ToDouble(ViewBag.PositiveReviewRate ?? 0);
+
+    var totalReviewCount = Convert.ToInt32(ViewBag.TotalReviewCount ?? 0);
+    var last30DaysReviewCount = Convert.ToInt32(ViewBag.Last30DaysReviewCount ?? 0);
+    var hiddenReviewCount = Convert.ToInt32(ViewBag.HiddenReviewCount ?? 0);
+}
+
+<section class="rl-stats" aria-label="@T["AdminReviewListSummary"]">
+
+    <!-- Ortalama Puan -->
+    <article class="rl-stat">
+        <div class="rl-stat-top">
+            <span class="rl-stat-icon ic-star">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5z" />
+                </svg>
+            </span>
+            <span class="rl-stat-label">@T["AdminReviewListAverageRating"]</span>
+        </div>
+        <div class="rl-stat-value">
+            @averageRating.ToString("F1", culture)<small>/ 5</small>
+        </div>
+        <p class="rl-stat-note">
+            @T["AdminReviewListAverageRatingNote"]
+        </p>
+    </article>
+
+    <!-- Toplam Yorum -->
+    <article class="rl-stat">
+        <div class="rl-stat-top">
+            <span class="rl-stat-icon ic-total">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path d="M4.5 5.5h15a1 1 0 011 1v9a1 1 0 01-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 01-1-1v-9a1 1 0 011-1z" />
+                    <path d="M8 9.5h8M8 12.5h5" />
+                </svg>
+            </span>
+            <span class="rl-stat-label">@T["AdminReviewListTotalReviews"]</span>
+        </div>
+        <div class="rl-stat-value">
+            @totalReviewCount
+        </div>
+        <p class="rl-stat-note">
+            @T["AdminReviewListTotalReviewsNote"]
+        </p>
+    </article>
+
+    <!-- Son 30 Gün -->
+    <article class="rl-stat">
+        <div class="rl-stat-top">
+            <span class="rl-stat-icon ic-wait">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <path d="M12 7.5V12l3 2" />
+                </svg>
+            </span>
+            <span class="rl-stat-label">@T["AdminReviewListLast30Days"]</span>
+        </div>
+        <div class="rl-stat-value">
+            @last30DaysReviewCount
+        </div>
+        <p class="rl-stat-note">
+            @T["AdminReviewListLast30DaysNote"]
+        </p>
+    </article>
+
+    <!-- Gizlenen Yorumlar -->
+    <article class="rl-stat">
+        <div class="rl-stat-top">
+            <span class="rl-stat-icon ic-reply">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path d="M3 3l18 18M10.6 5.6A9.6 9.6 0 0112 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 01-2.6 3.4M6.5 7.5C3.9 9.3 2.5 12 2.5 12S6 18.5 12 18.5c1.7 0 3.2-.5 4.5-1.2" />
+                </svg>
+            </span>
+            <span class="rl-stat-label">@T["AdminReviewListHiddenReviews"]</span>
+        </div>
+        <div class="rl-stat-value">
+            @hiddenReviewCount
+        </div>
+        <p class="rl-stat-note">
+            @T["AdminReviewListHiddenReviewsNote"]
+        </p>
+    </article>
+
+    <!-- Olumlu Yorum Oranı -->
+    <article class="rl-stat">
+        <div class="rl-stat-top">
+            <span class="rl-stat-icon ic-ok">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <path d="M8.5 12.2l2.4 2.4 4.6-4.9" />
+                </svg>
+            </span>
+            <span class="rl-stat-label">@T["AdminReviewListPositiveRate"]</span>
+        </div>
+        <div class="rl-stat-value">
+            @positiveReviewRate.ToString("F0", culture)%
+        </div>
+        <p class="rl-stat-note">
+            @T["AdminReviewListPositiveRateNote"]
+        </p>
+    </article>
+
+</section>

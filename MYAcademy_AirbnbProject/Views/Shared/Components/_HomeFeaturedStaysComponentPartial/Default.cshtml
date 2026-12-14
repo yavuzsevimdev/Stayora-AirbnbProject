@@ -1,0 +1,331 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+@model MYAcademy_AirbnbProject.Models.HomeFeaturedStaysViewModel
+
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@{
+    var culture = CultureInfo.CurrentCulture;
+}
+
+<section class="section" id="konaklamalar">
+    <div class="container">
+
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">@T["FeaturedEyebrow"]</span>
+
+                <h2 class="section-title">
+                    @T["FeaturedHeadline"]
+                </h2>
+
+                <p class="section-sub">
+                    @T["FeaturedDescription"]
+                </p>
+            </div>
+        </div>
+
+        <div class="cat-bar">
+            <div class="cat-inner">
+
+                <div class="cats"
+                     id="catList"
+                     role="tablist"
+                     aria-label="@T["StayCategoriesAria"]">
+
+                    <button type="button"
+                            class="cat is-active"
+                            role="tab"
+                            aria-selected="true"
+                            data-cat="all">
+
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#c-all" />
+                        </svg>
+
+                        <span>@T["AllStays"]</span>
+
+                    </button>
+
+                    @foreach (var category in Model.Categories)
+                    {
+                        var iconId = string.IsNullOrWhiteSpace(category.Icon)
+                            ? "c-all"
+                            : category.Icon.TrimStart('#');
+
+                        <button type="button"
+                                class="cat"
+                                role="tab"
+                                aria-selected="false"
+                                data-cat="@category.CategoryId">
+
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#@iconId" />
+                            </svg>
+
+                            <span>@category.CategoryName</span>
+
+                        </button>
+                    }
+
+                </div>
+
+                <label class="sort">
+
+                    <svg class="icon icon-sm">
+                        <use href="#i-sliders" />
+                    </svg>
+
+                    <span class="sr-only">@T["SortLabel"]</span>
+
+                    <select id="sortSelect" aria-label="@T["SortLabel"]">
+
+                        <option value="recommended">
+                            @T["SortRecommended"]
+                        </option>
+
+                        <option value="price-asc">
+                            @T["SortPriceAscending"]
+                        </option>
+
+                        <option value="price-desc">
+                            @T["SortPriceDescending"]
+                        </option>
+
+                        <option value="rating">
+                            @T["SortHighestRating"]
+                        </option>
+
+                    </select>
+
+                    <svg class="icon icon-xs chev">
+                        <use href="#i-down" />
+                    </svg>
+
+                </label>
+
+            </div>
+        </div>
+
+        <div class="results-meta" id="resultsMeta" aria-live="polite">
+            <p class="results-count">
+                <strong id="resultsCount"
+                        data-count-format="@T["StayCountFormat"]">
+                    @T["StayCountFormat", Model.Houses.Count]
+                </strong>
+
+                <span id="resultsStatus">
+                    @(Model.Houses.FirstOrDefault()?.CityName is string cityName
+                        ? $"· {cityName}"
+                        : "")
+                </span>
+            </p>
+        </div>
+
+        <div class="stay-grid" id="stayGrid">
+
+            @foreach (var house in Model.Houses)
+            {
+                var images = (house.Images ?? new List<string>())
+                .Where(x => !string.IsNullOrWhiteSpace(x))
+                .Distinct()
+                .ToList();
+
+                // Ana görseli galerinin ilk sırasına yerleştir.
+                if (!string.IsNullOrWhiteSpace(house.ImageUrl))
+                {
+                    images.Remove(house.ImageUrl);
+                    images.Insert(0, house.ImageUrl);
+                }
+
+                var priceValue = house.PricePerNight.ToString(
+                CultureInfo.InvariantCulture);
+
+                var ratingValue = house.AverageRating.ToString(
+                CultureInfo.InvariantCulture);
+
+                <article class="stay-card"
+                         tabindex="0"
+                         data-stay="@house.HouseId"
+                         data-index="0"
+                         data-category="@house.CategoryId"
+                         data-title="@house.Title"
+                         data-city="@house.CityName"
+                         data-district="@house.DistrictName"
+                         data-guests="@house.GuestCapacity"
+                         data-price="@priceValue"
+                         data-rating="@ratingValue"
+                         data-review-count="@house.ReviewCount"
+                         data-featured="@(house.IsFeatured ? "true" : "false")"
+                         aria-label="@house.Title, @house.DistrictName">
+
+                    <div class="media">
+
+                        <div class="media-track">
+
+                            @if (images.Any())
+                            {
+                                @foreach (var image in images)
+                                {
+                                    <div class="media-slide">
+
+                                        <img src="@image"
+                                             alt="@($"{house.Title} - {house.DistrictName}")"
+                                             loading="lazy"
+                                             decoding="async"
+                                             onload="imgLoaded(this)"
+                                             onerror="imgFailed(this)">
+
+                                        <div class="img-fallback">
+                                            <svg class="icon" aria-hidden="true">
+                                                <use href="#i-image" />
+                                            </svg>
+                                            <span>@T["ImageLoadFailed"]</span>
+                                        </div>
+
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="media-slide">
+                                    <div class="img-fallback">
+                                        <svg class="icon" aria-hidden="true">
+                                            <use href="#i-image" />
+                                        </svg>
+                                        <span>@T["ImageUnavailable"]</span>
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+
+                        @if (house.IsFeatured)
+                        {
+                            <span class="badge">@T["FeaturedBadge"]</span>
+                        }
+
+                        <button type="button"
+                                class="fav-btn"
+                                data-fav="@house.HouseId"
+                                aria-pressed="false"
+                                aria-label="@T["AddToFavorites"]">
+
+                            <svg aria-hidden="true">
+                                <use href="#i-heart" />
+                            </svg>
+
+                        </button>
+
+                        <button type="button"
+                                class="g-nav g-prev"
+                                data-gal="-1"
+                                aria-label="@T["PreviousPhoto"]"
+                                disabled>
+
+                            <svg class="icon icon-sm">
+                                <use href="#i-left" />
+                            </svg>
+
+                        </button>
+
+                        <button type="button"
+                                class="g-nav g-next"
+                                data-gal="1"
+                                aria-label="@T["NextPhoto"]"
+                                disabled="@(images.Count <= 1)">
+
+                            <svg class="icon icon-sm">
+                                <use href="#i-right" />
+                            </svg>
+
+                        </button>
+
+                        <div class="g-dots">
+
+                            @for (int i = 0; i < Math.Max(images.Count, 1); i++)
+                            {
+                                <i class="@(i == 0 ? "is-active" : "")"></i>
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <div class="stay-body">
+
+                        <div class="stay-row">
+
+                            <h3 class="stay-title">
+                                @house.Title
+                            </h3>
+
+                            <span class="stay-rating">
+                                <svg class="icon" aria-hidden="true">
+                                    <use href="#i-star" />
+                                </svg>
+
+                                @house.AverageRating.ToString("N2", culture)
+
+                                <span>
+                                    (@house.ReviewCount)
+                                </span>
+                            </span>
+
+                        </div>
+
+                        <p class="stay-loc">
+                            @house.DistrictName, @house.CityName
+                        </p>
+
+                        <p class="stay-specs">
+                            @T["GuestCapacityFormat", house.GuestCapacity]
+                            ·
+                            @T["BedroomCountFormat", house.BedroomCount]
+                        </p>
+
+                        <p class="stay-price">
+                            <strong>
+                                @house.PricePerNight.ToString("N2", culture) €
+                            </strong>
+                            <span>/ @T["PerNight"]</span>
+                        </p>
+
+                        <p class="stay-total"
+                           data-total-price
+                           hidden>
+                        </p>
+
+                    </div>
+
+                </article>
+            }
+
+            <div class="empty" id="stayEmptyState" hidden>
+
+                <div class="empty-art">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-search" />
+                    </svg>
+                </div>
+
+                <h3>@T["NoMatchingStays"]</h3>
+
+                <p>
+                    @T["TryDifferentCategoryOrGuests"]
+                </p>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        data-action="clear-filters">
+
+                    @T["ClearFilters"]
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>

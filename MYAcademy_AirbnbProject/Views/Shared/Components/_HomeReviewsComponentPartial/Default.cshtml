@@ -1,0 +1,129 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+@model List<MYAcademy_AirbnbProject.Models.HomeReviewViewModel>
+
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@{
+    var culture = CultureInfo.CurrentCulture;
+}
+
+<section class="section" id="yorumlar">
+
+    <div class="container">
+
+        <div class="section-head">
+
+            <div>
+
+                <span class="eyebrow">
+                    @T["ReviewsEyebrow"]
+                </span>
+
+                <h2 class="section-title">
+                    @T["ReviewsTitle"]
+                </h2>
+
+                <p class="section-sub">
+                    @T["ReviewsDescription"]
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="review-grid" id="reviewGrid">
+
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var review in Model)
+                {
+                    var reviewerName = string.IsNullOrWhiteSpace(review.ReviewerName)
+                        ? T["ReviewGuestFallback"].Value
+                        : review.ReviewerName;
+
+                    var nameParts = reviewerName.Split(
+                        ' ',
+                        StringSplitOptions.RemoveEmptyEntries);
+
+                    var initials = string.Concat(
+                        nameParts
+                            .Take(2)
+                            .Select(x => x[0]))
+                        .ToUpper(culture);
+
+                    <figure class="review" style="margin:0">
+
+                        <!-- PUANLAMA -->
+                        <div class="stars"
+                             role="img"
+                             aria-label="@T["ReviewRatingAria", review.Rating]">
+
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <svg class="icon @(i <= review.Rating ? "" : "off")"
+                                     aria-hidden="true">
+
+                                    <use href="#i-star"></use>
+
+                                </svg>
+                            }
+
+                        </div>
+
+                        <!-- YORUM -->
+                        <blockquote>
+                            @review.Comment
+                        </blockquote>
+
+                        <!-- MİSAFİR BİLGİLERİ -->
+                        <figcaption class="reviewer">
+
+                            @if (!string.IsNullOrWhiteSpace(review.ProfileImageUrl))
+                            {
+                                <img class="avatar"
+                                     src="@review.ProfileImageUrl"
+                                     alt="@reviewerName"
+                                     loading="lazy"
+                                     onerror="this.style.display='none'">
+                            }
+                            else
+                            {
+                                <span class="avatar" aria-hidden="true">
+                                    @initials
+                                </span>
+                            }
+
+                            <div>
+
+                                <strong>
+                                    @reviewerName
+                                </strong>
+
+                                <span>
+                                    @review.HouseTitle
+                                    ·
+                                    @review.DistrictName, @T["ReviewCityName"]
+                                    ·
+                                    @review.CreatedDate.ToString("MMMM yyyy", culture)
+                                </span>
+
+                            </div>
+
+                        </figcaption>
+
+                    </figure>
+                }
+            }
+            else
+            {
+                <p class="section-sub">
+                    @T["NoApprovedReviews"]
+                </p>
+            }
+
+        </div>
+
+    </div>
+
+</section>

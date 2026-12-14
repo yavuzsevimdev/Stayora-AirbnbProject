@@ -1,0 +1,372 @@
+﻿
+@using MYAcademy_AirbnbProject.Dtos.DashboardDtos
+@using Microsoft.Extensions.Localization
+@using System.Text.Json
+@using System.Globalization
+
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@model DashboardDto
+
+@{
+    ViewData["Title"] = T["AdminDashboardPageTitle"];
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+    ViewData["Breadcrumb"] = T["AdminDashboardBreadcrumb"];
+
+    var culture = CultureInfo.CurrentCulture;
+
+    var revenueLabels = Model.RevenueChart.Select(x => x.Label);
+    var revenueValues = Model.RevenueChart.Select(x => x.Value);
+
+    var occupancyLabels = Model.OccupancyChart.Select(x => x.Label);
+    var occupancyValues = Model.OccupancyChart.Select(x => x.Value);
+}
+
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+
+<section class="page-head">
+    <div>
+        <h1>@T["AdminDashboardHeading"]</h1>
+        <p>@T["AdminDashboardDescription"]</p>
+    </div>
+
+    <div class="dashboard-date">
+        <span>@T["AdminDashboardGeneralPerformance"]</span>
+        <strong>@DateTime.Now.ToString("dd MMMM yyyy", culture)</strong>
+    </div>
+</section>
+
+<!-- İSTATİSTİK KARTLARI -->
+
+<section class="stats dashboard-stats">
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-icon ic-total">⌂</span>
+            <span class="stat-label">@T["AdminDashboardTotalHouses"]</span>
+        </div>
+        <div class="stat-value">@Model.TotalHouses</div>
+        <div class="stat-note">@T["AdminDashboardTotalHousesNote"]</div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-icon ic-ok">✓</span>
+            <span class="stat-label">@T["AdminDashboardPublishedHouses"]</span>
+        </div>
+        <div class="stat-value">@Model.PublishedHouses</div>
+        <div class="stat-note">@T["AdminDashboardPublishedHousesNote"]</div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-icon ic-total">♙</span>
+            <span class="stat-label">@T["AdminDashboardTotalCustomers"]</span>
+        </div>
+        <div class="stat-value">@Model.TotalCustomers</div>
+        <div class="stat-note">@T["AdminDashboardTotalCustomersNote"]</div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-icon ic-total">▤</span>
+            <span class="stat-label">@T["AdminDashboardTotalReservations"]</span>
+        </div>
+        <div class="stat-value">@Model.TotalReservations</div>
+        <div class="stat-note">@T["AdminDashboardTotalReservationsNote"]</div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-icon ic-wait">◷</span>
+            <span class="stat-label">@T["AdminDashboardPendingReservations"]</span>
+        </div>
+        <div class="stat-value">@Model.PendingReservations</div>
+        <div class="stat-note">@T["AdminDashboardPendingReservationsNote"]</div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-icon ic-ok">✓</span>
+            <span class="stat-label">@T["AdminDashboardApprovedReservations"]</span>
+        </div>
+        <div class="stat-value">@Model.ApprovedReservations</div>
+        <div class="stat-note">@T["AdminDashboardApprovedReservationsNote"]</div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-icon ic-total">▣</span>
+            <span class="stat-label">@T["AdminDashboardCompletedReservations"]</span>
+        </div>
+        <div class="stat-value">@Model.CompletedReservations</div>
+        <div class="stat-note">@T["AdminDashboardCompletedReservationsNote"]</div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-icon ic-rev">€</span>
+            <span class="stat-label">@T["AdminDashboardTotalRevenue"]</span>
+        </div>
+        <div class="stat-value dashboard-money">
+            @Model.TotalRevenue.ToString("N0", culture) €
+        </div>
+        <div class="stat-note">@T["AdminDashboardTotalRevenueNote"]</div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-icon ic-wait">★</span>
+            <span class="stat-label">@T["AdminDashboardAverageRating"]</span>
+        </div>
+        <div class="stat-value">@Model.AverageRating.ToString("0.0", culture) / 5</div>
+        <div class="stat-note">
+            @Model.ApprovedReviews @T["AdminDashboardApprovedReviewsNote"]
+        </div>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-icon ic-ok">%</span>
+            <span class="stat-label">@T["AdminDashboardMonthlyOccupancyRate"]</span>
+        </div>
+        <div class="stat-value">@Model.CurrentMonthOccupancyRate.ToString("0.0", culture)%</div>
+        <div class="stat-note">@T["AdminDashboardMonthlyOccupancyRateNote"]</div>
+    </article>
+
+</section>
+
+<!-- GRAFİKLER -->
+
+<section class="dashboard-charts">
+
+    <article class="card dashboard-chart-card">
+
+        <div class="card-head">
+            <div>
+                <h2>@T["AdminDashboardRevenueChartTitle"]</h2>
+                <span class="dashboard-chart-subtitle">
+                    @T["AdminDashboardRevenueChartSubtitle"]
+                </span>
+            </div>
+
+            <span class="chart-period">@T["AdminDashboardSixMonths"]</span>
+        </div>
+
+        <div class="dashboard-chart-body">
+            <canvas id="revenueChart"></canvas>
+        </div>
+
+    </article>
+
+    <article class="card dashboard-chart-card">
+
+        <div class="card-head">
+            <div>
+                <h2>@T["AdminDashboardOccupancyChartTitle"]</h2>
+                <span class="dashboard-chart-subtitle">
+                    @T["AdminDashboardOccupancyChartSubtitle"]
+                </span>
+            </div>
+
+            <span class="chart-period">@T["AdminDashboardSixMonths"]</span>
+        </div>
+
+        <div class="dashboard-chart-body">
+            <canvas id="occupancyChart"></canvas>
+        </div>
+
+    </article>
+
+</section>
+
+<!-- YORUM ÖZETİ -->
+
+<section class="card dashboard-review-summary">
+
+    <div>
+        <h3>@T["AdminDashboardReviewSummaryTitle"]</h3>
+        <p>@T["AdminDashboardReviewSummaryDescription"]</p>
+    </div>
+
+    <div class="review-summary-items">
+
+        <div>
+            <span>@T["AdminDashboardTotalReviews"]</span>
+            <strong>@Model.TotalReviews</strong>
+        </div>
+
+        <div>
+            <span>@T["AdminDashboardApprovedReviews"]</span>
+            <strong>@Model.ApprovedReviews</strong>
+        </div>
+
+        <div>
+            <span>@T["AdminDashboardLast30DaysReviews"]</span>
+            <strong>@Model.Last30DaysReviews</strong>
+        </div>
+
+    </div>
+
+    <a asp-controller="Review"
+       asp-action="ReviewListWithAppUser"
+       class="btn btn-ghost">
+        @T["AdminDashboardViewReviews"]
+    </a>
+
+</section>
+
+<!-- CHART.JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<script>
+    const revenueLabels = @Html.Raw(JsonSerializer.Serialize(revenueLabels));
+    const revenueValues = @Html.Raw(JsonSerializer.Serialize(revenueValues));
+
+    const occupancyLabels = @Html.Raw(JsonSerializer.Serialize(occupancyLabels));
+    const occupancyValues = @Html.Raw(JsonSerializer.Serialize(occupancyValues));
+
+    const chartLocale = @Html.Raw(JsonSerializer.Serialize(culture.Name));
+
+    const revenueLabel = @Html.Raw(JsonSerializer.Serialize(T["AdminDashboardRevenueLabel"].Value));
+    const occupancyLabel = @Html.Raw(JsonSerializer.Serialize(T["AdminDashboardOccupancyLabel"].Value));
+
+    // GELİR GRAFİĞİ
+
+    const revenueCanvas = document.getElementById("revenueChart");
+
+    if (revenueCanvas && typeof Chart !== "undefined") {
+
+        new Chart(revenueCanvas, {
+            type: "bar",
+
+            data: {
+                labels: revenueLabels,
+
+                datasets: [{
+                    label: revenueLabel,
+                    data: revenueValues,
+
+                    backgroundColor: "rgba(198, 138, 45, 0.75)",
+                    borderColor: "#C68A2D",
+                    borderWidth: 1,
+
+                    borderRadius: 6,
+                    maxBarThickness: 42
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: context =>
+                                new Intl.NumberFormat(chartLocale, {
+                                    style: "currency",
+                                    currency: "EUR"
+                                }).format(context.raw)
+                        }
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+
+                        ticks: {
+                            callback: value =>
+                                new Intl.NumberFormat(chartLocale).format(value) + " €"
+                        },
+
+                        grid: {
+                            color: "#EEF0F3"
+                        }
+                    },
+
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // DOLULUK GRAFİĞİ
+
+    const occupancyCanvas = document.getElementById("occupancyChart");
+
+    if (occupancyCanvas && typeof Chart !== "undefined") {
+
+        new Chart(occupancyCanvas, {
+            type: "line",
+
+            data: {
+                labels: occupancyLabels,
+
+                datasets: [{
+                    label: occupancyLabel,
+                    data: occupancyValues,
+
+                    borderColor: "#234A67",
+                    backgroundColor: "rgba(35, 74, 103, 0.10)",
+
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.35,
+
+                    pointRadius: 4,
+                    pointBackgroundColor: "#C68A2D"
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: context => context.raw + "%"
+                        }
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        min: 0,
+                        max: 100,
+
+                        ticks: {
+                            callback: value => value + "%"
+                        },
+
+                        grid: {
+                            color: "#EEF0F3"
+                        }
+                    },
+
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+</script>

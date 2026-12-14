@@ -1,0 +1,713 @@
+﻿
+/* ==========================================================
+   STAYORA — TRAVEL ASSISTANT WIDGET
+   Floating visitor assistant
+   ========================================================== */
+
+.stayora-travel-widget {
+    --sta-accent: var(--accent, #E76F51);
+    --sta-accent-dark: var(--accent-dark, #D35B3E);
+    --sta-accent-soft: var(--accent-soft, #FBEDE8);
+    --sta-text: var(--text, #242424);
+    --sta-muted: var(--muted, #777777);
+    --sta-border: var(--border, #EAEAEA);
+    --sta-card: var(--card, #FFFFFF);
+    --sta-sand: var(--sand, #F2EFEA);
+    position: fixed;
+    right: 28px;
+    bottom: 26px;
+    z-index: 1050;
+    font-family: var(--font-sans, "Inter", sans-serif);
+}
+
+.sta-widget {
+    position: relative;
+}
+
+
+/* ==========================================================
+   FLOATING LAUNCHER
+   ========================================================== */
+
+.sta-launcher {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 15px 10px 10px;
+    min-height: 62px;
+    background: #242424;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(36,36,36,.19), 0 2px 6px rgba(36,36,36,.08);
+    cursor: pointer;
+    list-style: none;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+    .sta-launcher::-webkit-details-marker {
+        display: none;
+    }
+
+    .sta-launcher::marker {
+        content: "";
+    }
+
+    .sta-launcher:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 38px rgba(36,36,36,.24), 0 3px 8px rgba(36,36,36,.1);
+    }
+
+.sta-launcher__icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    color: #fff;
+    background: linear-gradient(145deg, #F28B70, #D85C40);
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(231,111,81,.28);
+}
+
+    .sta-launcher__icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+.sta-launcher__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+    .sta-launcher__copy strong {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: -.2px;
+    }
+
+    .sta-launcher__copy small {
+        color: rgba(255,255,255,.66);
+        font-size: 10px;
+        font-weight: 500;
+    }
+
+.sta-launcher__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 20px;
+    margin-left: 3px;
+    color: #F5B09D;
+    background: rgba(231,111,81,.16);
+    border: 1px solid rgba(231,111,81,.3);
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.sta-launcher:focus-visible {
+    outline: 3px solid var(--sta-accent);
+    outline-offset: 5px;
+}
+
+
+/* ==========================================================
+   MAIN PANEL
+   ========================================================== */
+
+.sta-panel {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 15px);
+    display: flex;
+    flex-direction: column;
+    width: min(410px, calc(100vw - 28px));
+    max-height: min(760px, calc(100vh - 115px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--sta-card);
+    border: 1px solid rgba(36,36,36,.07);
+    border-radius: 23px;
+    box-shadow: 0 24px 75px rgba(36,36,36,.19), 0 5px 18px rgba(36,36,36,.07);
+    animation: sta-panel-enter .3s cubic-bezier(.2,.7,.2,1);
+}
+
+@keyframes sta-panel-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ==========================================================
+   DARK HEADER
+   ========================================================== */
+
+.sta-panel__header {
+    position: relative;
+    padding: 23px 23px 25px;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(135deg, #242424 0%, #34312F 100%);
+}
+
+    .sta-panel__header > *:not(.sta-header-decoration) {
+        position: relative;
+        z-index: 1;
+    }
+
+.sta-panel__header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.sta-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #F5AE99;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+.sta-status-dot {
+    width: 7px;
+    height: 7px;
+    background: #8CC5A5;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(140,197,165,.13);
+}
+
+.sta-powered {
+    padding: 5px 8px;
+    color: rgba(255,255,255,.75);
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.sta-panel__header h2 {
+    max-width: 310px;
+    color: #fff;
+    font-family: var(--font-serif, "Instrument Serif", Georgia, serif);
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.03;
+    letter-spacing: -.4px;
+}
+
+.sta-panel__header p {
+    max-width: 310px;
+    margin-top: 10px;
+    color: rgba(255,255,255,.68);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.sta-header-decoration {
+    position: absolute;
+    top: 26px;
+    right: -45px;
+    width: 155px;
+    height: 155px;
+    border: 1px solid rgba(231,111,81,.18);
+    border-radius: 50%;
+}
+
+    .sta-header-decoration span {
+        position: absolute;
+        inset: 16px;
+        border: 1px solid rgba(231,111,81,.15);
+        border-radius: 50%;
+    }
+
+        .sta-header-decoration span:last-child {
+            inset: 32px;
+            background: rgba(231,111,81,.08);
+            border: 0;
+        }
+
+
+/* ==========================================================
+   PANEL BODY
+   ========================================================== */
+
+.sta-panel__body {
+    padding: 20px 21px 17px;
+}
+
+.sta-search-form {
+    margin-bottom: 19px;
+}
+
+    .sta-search-form label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--sta-text);
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+.sta-search-input {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 50px;
+    padding: 5px 6px 5px 13px;
+    background: #fff;
+    border: 1px solid var(--sta-border);
+    border-radius: 12px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+    .sta-search-input:focus-within {
+        border-color: var(--sta-accent);
+        box-shadow: 0 0 0 3px rgba(231,111,81,.11);
+    }
+
+    .sta-search-input > svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        color: var(--sta-muted);
+    }
+
+    .sta-search-input input {
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        padding: 0;
+        color: var(--sta-text);
+        background: transparent;
+        border: 0;
+        outline: 0;
+        font-family: inherit;
+        font-size: 12px;
+    }
+
+        .sta-search-input input::placeholder {
+            color: #A3A3A3;
+        }
+
+        .sta-search-input input:focus {
+            outline: none;
+        }
+
+    .sta-search-input button {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        color: #fff;
+        background: var(--sta-accent);
+        border-radius: 9px;
+        cursor: pointer;
+        transition: background .2s ease, transform .2s ease;
+    }
+
+        .sta-search-input button:hover {
+            background: var(--sta-accent-dark);
+            transform: translateX(2px);
+        }
+
+        .sta-search-input button svg {
+            width: 18px;
+            height: 18px;
+        }
+
+.sta-search-hint {
+    display: block;
+    margin-top: 7px;
+    color: var(--sta-muted);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   WEATHER CARD
+   ========================================================== */
+
+.sta-results {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sta-weather {
+    padding: 16px;
+    background: linear-gradient(135deg, #FBEDE8 0%, #F9F2EC 100%);
+    border: 1px solid rgba(231,111,81,.13);
+    border-radius: 15px;
+}
+
+.sta-weather__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.sta-section-caption {
+    display: block;
+    color: var(--sta-accent-dark);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.sta-weather__top h3 {
+    margin-top: 4px;
+    color: var(--sta-text);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.4px;
+}
+
+.sta-weather__description {
+    display: block;
+    margin-top: 2px;
+    color: var(--sta-muted);
+    font-size: 10px;
+}
+
+.sta-weather__icon {
+    font-size: 37px;
+    line-height: 1;
+}
+
+.sta-weather__temperature {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin-top: 9px;
+}
+
+    .sta-weather__temperature strong {
+        color: var(--sta-text);
+        font-size: 42px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -2px;
+    }
+
+    .sta-weather__temperature span {
+        color: var(--sta-muted);
+        font-size: 10px;
+    }
+
+.sta-weather__metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(36,36,36,.09);
+}
+
+.sta-weather__metric {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+    .sta-weather__metric span {
+        color: var(--sta-muted);
+        font-size: 9px;
+    }
+
+    .sta-weather__metric strong {
+        color: var(--sta-text);
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+.sta-weather-unavailable {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    color: var(--sta-muted);
+    background: #F7F6F3;
+    border: 1px solid var(--sta-border);
+    border-radius: 12px;
+}
+
+    .sta-weather-unavailable > span {
+        font-size: 22px;
+    }
+
+    .sta-weather-unavailable p {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+
+/* ==========================================================
+   RECOMMENDATION HEADING
+   ========================================================== */
+
+.sta-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+    .sta-section-heading h3 {
+        margin-top: 3px;
+        color: var(--sta-text);
+        font-family: var(--font-serif, Georgia, serif);
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 1.1;
+    }
+
+.sta-count {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    color: var(--sta-accent-dark);
+    background: var(--sta-accent-soft);
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+
+/* ==========================================================
+   RECOMMENDATION LIST
+   ========================================================== */
+
+.sta-recommendations {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+    .sta-recommendations li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #F0EFED;
+    }
+
+        .sta-recommendations li:last-child {
+            border-bottom: 0;
+        }
+
+.sta-recommendation-number {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    flex: 0 0 29px;
+    color: var(--sta-accent-dark);
+    background: var(--sta-accent-soft);
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.sta-recommendations li p {
+    padding-top: 3px;
+    color: #525252;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   EMPTY STATE
+   ========================================================== */
+
+.sta-empty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    background: #FAF9F6;
+    border: 1px dashed #E5DDD4;
+    border-radius: 12px;
+}
+
+.sta-empty__icon {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    flex: 0 0 29px;
+    color: var(--sta-accent-dark);
+    background: var(--sta-accent-soft);
+    border-radius: 50%;
+}
+
+.sta-empty p {
+    color: var(--sta-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   GENERAL ADVICE
+   ========================================================== */
+
+.sta-advice {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px;
+    background: #F7F5F0;
+    border: 1px solid #EEE9DF;
+    border-radius: 12px;
+}
+
+.sta-advice__icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    color: var(--sta-accent-dark);
+    background: #F1E7DD;
+    border-radius: 9px;
+}
+
+    .sta-advice__icon svg {
+        width: 17px;
+        height: 17px;
+    }
+
+.sta-advice strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--sta-text);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.sta-advice p {
+    color: #69645E;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+.sta-panel__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 21px;
+    background: #FAFAF8;
+    border-top: 1px solid var(--sta-border);
+}
+
+    .sta-panel__footer span:first-child {
+        color: var(--sta-text);
+        font-family: var(--font-serif, Georgia, serif);
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -.5px;
+    }
+
+    .sta-panel__footer span:last-child {
+        color: var(--sta-muted);
+        font-size: 9px;
+    }
+
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 600px) {
+
+    .stayora-travel-widget {
+        right: 14px;
+        bottom: 14px;
+    }
+
+    .sta-launcher {
+        min-height: 56px;
+        padding: 8px 13px 8px 8px;
+        gap: 9px;
+    }
+
+    .sta-launcher__icon {
+        width: 39px;
+        height: 39px;
+        flex-basis: 39px;
+    }
+
+    .sta-launcher__copy strong {
+        font-size: 12px;
+    }
+
+    .sta-launcher__copy small {
+        font-size: 9px;
+    }
+
+    .sta-panel {
+        width: min(410px, calc(100vw - 28px));
+        max-height: calc(100dvh - 95px);
+        bottom: calc(100% + 12px);
+        border-radius: 19px;
+    }
+
+    .sta-panel__header {
+        padding: 20px 19px 22px;
+    }
+
+        .sta-panel__header h2 {
+            font-size: 30px;
+        }
+
+    .sta-panel__body {
+        padding: 17px;
+    }
+
+    .sta-weather__metrics {
+        gap: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sta-panel {
+        animation: none;
+    }
+
+    .sta-launcher {
+        transition: none;
+    }
+}

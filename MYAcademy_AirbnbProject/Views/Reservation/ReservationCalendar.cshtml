@@ -1,0 +1,1127 @@
+﻿@using System.Globalization
+@using MYAcademy_AirbnbProject.Localization
+@using MYAcademy_AirbnbProject.Models
+@using Microsoft.Extensions.Localization
+
+@inject IStringLocalizer<SharedResource> T
+
+@model ReservationCalendarViewModel
+
+@{
+    ViewData["Title"] = T["AdminReservationCalendarPageTitle"];
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var culture = CultureInfo.CurrentCulture;
+    var statusCulture = CultureInfo.GetCultureInfo("tr-TR");
+
+    // DateTimeFormat günleri Pazar-Pazartesi sıralar.
+    // Takvimimiz Pazartesi başlangıçlı olduğu için sıralamayı değiştiriyoruz.
+    var dayNames = culture.DateTimeFormat.AbbreviatedDayNames;
+
+    var weekdayShort = new[]
+    {
+        dayNames[1],
+        dayNames[2],
+        dayNames[3],
+        dayNames[4],
+        dayNames[5],
+        dayNames[6],
+        dayNames[0]
+    };
+
+    string StatusKey(string s)
+    {
+        var v = (s ?? "").ToLower(statusCulture);
+
+        if (v.Contains("iptal")) return "cancel";
+        if (v.Contains("tamam")) return "done";
+        if (v.Contains("bekle")) return "wait";
+        if (v.Contains("onay")) return "ok";
+
+        return "wait";
+    }
+
+    string StatusText(string status)
+    {
+        return status switch
+        {
+            "Onaylandı" => T["ReservationStatusApproved"],
+            "Beklemede" => T["ReservationStatusPending"],
+            "Tamamlandı" => T["ReservationStatusCompleted"],
+            "İptal" => T["ReservationStatusCancelled"],
+            _ => status
+        };
+    }
+    string DetailUrl(object id) =>
+        Url.Action("ReservationDetail", "Reservation", new { id }) ?? "#";
+
+    const string iconIn = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14.5 4H18a2 2 0 012 2v12a2 2 0 01-2 2h-3.5M10 16.5l4.5-4.5L10 7.5M14.5 12H4'/></svg>";
+    const string iconOut = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9.5 4H6a2 2 0 00-2 2v12a2 2 0 002 2h3.5M15 16.5l4.5-4.5L15 7.5M19.5 12H9'/></svg>";
+    const string iconStay = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 11L12 4l8.5 7M5.5 9.5V20h13V9.5'/></svg>";
+
+    // İstatistikler
+    var todayDay = Model.Days.FirstOrDefault(d => d.IsToday);
+
+    var todayIns = todayDay?.Events
+        .Where(e => e.IsCheckIn).ToList()
+        ?? new List<ReservationCalendarEventViewModel>();
+
+    var todayOuts = todayDay?.Events
+        .Where(e => e.IsCheckOut).ToList()
+        ?? new List<ReservationCalendarEventViewModel>();
+
+    var todayStay = todayDay?.Events
+        .Where(e => !e.IsCheckIn && !e.IsCheckOut).ToList()
+        ?? new List<ReservationCalendarEventViewModel>();
+
+    var tonight = todayDay?.Events.Count(e => !e.IsCheckOut) ?? 0;
+
+    var monthIns = Model.Days
+        .Where(d => d.IsCurrentMonth)
+        .SelectMany(d => d.Events)
+        .Where(e => e.IsCheckIn)
+        .ToList();
+
+    var monthPending = monthIns.Count(e => StatusKey(e.ReservationStatus) == "wait");
+    var monthTotal = monthIns.Sum(e => e.TotalPrice);
+
+    var monthOnly = new DateTime(Model.Year, Model.Month, 1)
+        .ToString("MMMM", culture);
+
+    var statusOptions = Model.Days
+        .SelectMany(d => d.Events)
+        .Select(e => e.ReservationStatus)
+        .Where(s => !string.IsNullOrWhiteSpace(s))
+        .Distinct()
+        .ToList();
+
+    var weeks = Model.Days.Chunk(7).ToList();
+}
+
+@functions {
+    private sealed class Seg
+    {
+        public ReservationCalendarEventViewModel Ev { get; set; } = default!;
+        public int S { get; set; }
+        public int E { get; set; }
+        public bool ContL { get; set; }
+        public bool ContR { get; set; }
+        public int Lane { get; set; }
+    }
+
+    /// Bir haftadaki (7 gün) rezervasyonları 14 yarım sütunluk çubuklara çevirir.
+    /// Çubuk giriş gününün ortasında başlar, çıkış gününün ortasında biter.
+    private static List<Seg> BuildWeek(ReservationCalendarDayViewModel[] week)
+    {
+        var segs = new List<Seg>();
+
+        var groups = week
+            .SelectMany((d, i) => d.Events.Select(e => (Day: i, Ev: e)))
+            .GroupBy(x => x.Ev.ReservationId);
+
+        foreach (var g in groups)
+        {
+            var ordered = g.OrderBy(x => x.Day).ToList();
+            var first = ordered.First();
+            var last = ordered.Last();
+            var contL = !first.Ev.IsCheckIn;   // önceki haftadan devam ediyor
+            var contR = !last.Ev.IsCheckOut;   // sonraki haftaya devam ediyor
+
+            segs.Add(new Seg
+            {
+                Ev = first.Ev,
+                S = contL ? 1 : 2 * first.Day + 2,
+                E = contR ? 15 : 2 * last.Day + 2,
+                ContL = contL,
+                ContR = contR
+            });
+        }
+
+        segs = segs.OrderBy(s => s.S).ThenByDescending(s => s.E - s.S).ToList();
+
+        var laneEnd = new List<int>();
+        foreach (var s in segs)
+        {
+            var lane = laneEnd.FindIndex(end => end <= s.S);
+            if (lane == -1) { lane = laneEnd.Count; laneEnd.Add(0); }
+            laneEnd[lane] = s.E;
+            s.Lane = lane;
+        }
+        return segs;
+    }
+}
+
+<style>
+    /* Bu sayfanın ortak bileşenleri (.btn, .card, .page-head, .stats, .stat, .badge, .two-line, .count-chip, .filters, .f-field)
+       Rezervasyon Listesi sayfasındaki CSS'ten gelir; o CSS'i layout'ta bir kez yüklemen yeterli. */
+    :root {
+        --info-bg: #EAF1F8;
+        --info-tx: #2D5B85
+    }
+
+    .stats-4 {
+        grid-template-columns: repeat(4,minmax(0,1fr))
+    }
+
+    .ic-in {
+        background: var(--success-bg);
+        color: var(--success-tx)
+    }
+
+    .ic-out {
+        background: var(--danger-bg);
+        color: var(--danger-tx)
+    }
+
+    .ic-stay {
+        background: var(--info-bg);
+        color: var(--info-tx)
+    }
+
+    .ic-arr {
+        background: var(--accent-soft);
+        color: var(--accent-dark)
+    }
+
+    /* Durum renkleri (çubuklar) */
+    .st-ok {
+        background: var(--navy);
+        color: #fff
+    }
+
+    .st-wait {
+        background: repeating-linear-gradient(135deg,#FDF4E2 0 6px,#F9E7C2 6px 12px);
+        color: var(--warning-tx);
+        box-shadow: inset 0 0 0 1px #EBCB8F
+    }
+
+    .st-done {
+        background: #E3E7EC;
+        color: var(--neutral-tx)
+    }
+
+    .st-cancel {
+        background: var(--danger-bg);
+        color: var(--danger-tx);
+        box-shadow: inset 0 0 0 1px #F2C4C2
+    }
+
+    .cal-layout {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) 320px;
+        gap: 16px;
+        align-items: start
+    }
+
+        .cal-layout.no-side {
+            grid-template-columns: minmax(0,1fr)
+        }
+
+    /* Araç çubuğu */
+    .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 20px;
+        flex-wrap: wrap
+    }
+
+    .month-nav {
+        display: flex;
+        align-items: center;
+        gap: 6px
+    }
+
+        .month-nav h2 {
+            font-size: 19px;
+            font-weight: 800;
+            min-width: 150px;
+            margin: 0 6px
+        }
+
+    .nav-btn {
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-s);
+        display: grid;
+        place-items: center;
+        background: #fff;
+        color: #4B5563;
+        font-size: 20px;
+        line-height: 1;
+        transition: border-color .15s,background .15s
+    }
+
+        .nav-btn:hover {
+            border-color: #C9CED6;
+            background: #FAFBFC;
+            color: var(--text)
+        }
+
+    .btn-sm {
+        height: 36px;
+        padding: 0 12px;
+        font-size: 13.5px
+    }
+
+    .cal-card .filters {
+        border-bottom: 0;
+        border-top: 1px solid var(--line)
+    }
+
+    .legend {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        padding: 10px 20px;
+        border-top: 1px solid var(--line);
+        font-size: 12.5px;
+        color: var(--muted)
+    }
+
+        .legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .legend i {
+            width: 22px;
+            height: 10px;
+            border-radius: 3px;
+            display: inline-block
+        }
+
+        .legend .hint {
+            margin-left: auto
+        }
+
+    /* Ay görünümü */
+    .mgrid {
+        border-top: 1px solid var(--line)
+    }
+
+    .mg-head {
+        display: grid;
+        grid-template-columns: repeat(7,1fr);
+        border-bottom: 1px solid var(--line);
+        background: #FAFBFC
+    }
+
+        .mg-head span {
+            padding: 9px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .05em
+        }
+
+    .week {
+        position: relative;
+        border-bottom: 1px solid var(--line-soft)
+    }
+
+        .week:last-child {
+            border-bottom: 0
+        }
+
+    .days {
+        display: grid;
+        grid-template-columns: repeat(7,1fr)
+    }
+
+    .day {
+        position: relative;
+        min-height: max(112px,calc(48px + var(--lanes,0) * 26px));
+        padding: 6px 8px;
+        border-right: 1px solid var(--line-soft);
+        min-width: 0
+    }
+
+        .day:last-child {
+            border-right: 0
+        }
+
+        .day.is-weekend {
+            background: #FCFCFD
+        }
+
+        .day.is-out {
+            background: #FAFBFC
+        }
+
+            .day.is-out .dnum {
+                color: #B4BAC3
+            }
+
+    .day-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px
+    }
+
+    .dnum {
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 13.5px;
+        width: 26px;
+        height: 26px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        flex: none
+    }
+
+    .day.is-today .dnum {
+        background: var(--accent);
+        color: #fff
+    }
+
+    .dflow {
+        display: flex;
+        gap: 6px;
+        font-size: 11.5px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums
+    }
+
+        .dflow .in {
+            color: var(--success-tx)
+        }
+
+        .dflow .out {
+            color: var(--danger-tx)
+        }
+
+    .bars {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 38px;
+        display: grid;
+        grid-template-columns: repeat(14,minmax(0,1fr));
+        grid-auto-rows: 22px;
+        row-gap: 4px;
+        pointer-events: none
+    }
+
+    .bar {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        height: 22px;
+        padding: 0 8px;
+        margin: 0 2px;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        transition: filter .12s,box-shadow .12s,opacity .15s
+    }
+
+        .bar span {
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .bar:hover, .bar:focus-visible {
+            filter: brightness(.94);
+            box-shadow: 0 2px 8px rgba(17,24,39,.18);
+            z-index: 2
+        }
+
+        .bar.cont-l {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            margin-left: 0
+        }
+
+        .bar.cont-r {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            margin-right: 0
+        }
+
+    .is-dim {
+        opacity: .22
+    }
+
+    .is-hit {
+        box-shadow: 0 0 0 2px var(--accent)
+    }
+
+    /* Ajanda (mobilde ay görünümünün yerine geçer) */
+    .cal-agenda {
+        display: none
+    }
+
+    .agenda {
+        border-top: 1px solid var(--line);
+        padding: 4px 20px 12px
+    }
+
+    .ag-day {
+        display: grid;
+        grid-template-columns: 58px minmax(0,1fr);
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line-soft)
+    }
+
+        .ag-day:last-child {
+            border-bottom: 0
+        }
+
+    .ag-date {
+        text-align: center;
+        padding-top: 2px
+    }
+
+        .ag-date b {
+            display: block;
+            font-family: var(--font-head);
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1
+        }
+
+        .ag-date small {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+    .ag-day.is-today .ag-date b {
+        color: var(--accent-dark)
+    }
+
+    .ag-list {
+        display: grid;
+        gap: 8px
+    }
+
+    .ag-item, .ev {
+        display: grid;
+        grid-template-columns: 30px minmax(0,1fr) auto;
+        gap: 10px;
+        align-items: center;
+        width: 100%;
+        text-align: left
+    }
+
+    .ag-item {
+        padding: 8px 10px;
+        border: 1px solid var(--line-soft);
+        border-radius: var(--radius-s)
+    }
+
+        .ag-item:hover {
+            border-color: #D7DCE2;
+            background: #FAFBFC
+        }
+
+        .ag-item .two-line b, .ev .two-line b {
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .ag-item .two-line small, .ev .two-line small {
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+    .ev-ic {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        flex: none
+    }
+
+        .ev-ic svg {
+            width: 16px;
+            height: 16px
+        }
+
+        .ev-ic.in {
+            background: var(--success-bg);
+            color: var(--success-tx)
+        }
+
+        .ev-ic.out {
+            background: var(--danger-bg);
+            color: var(--danger-tx)
+        }
+
+        .ev-ic.stay {
+            background: var(--info-bg);
+            color: var(--info-tx)
+        }
+
+    .cal-empty {
+        padding: 48px 20px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px
+    }
+
+    .badge.sm {
+        height: 22px;
+        font-size: 11.5px;
+        padding: 0 7px
+    }
+
+    /* Bugün paneli */
+    .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        padding: 18px 18px 10px;
+        min-width: 0
+    }
+
+    .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 6px
+    }
+
+        .panel-head h2 {
+            font-size: 15.5px;
+            font-weight: 700
+        }
+
+        .panel-head span {
+            font-size: 12.5px;
+            color: var(--muted)
+        }
+
+    .ev-group {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        margin: 12px 0 2px
+    }
+
+    .ev {
+        padding: 8px 6px;
+        margin: 0 -6px;
+        border-radius: var(--radius-s)
+    }
+
+        .ev:hover {
+            background: #F7F8FA
+        }
+
+    .ev-none {
+        font-size: 13.5px;
+        color: #9CA3AF;
+        padding: 6px 0 8px
+    }
+
+    @@media (max-width:1280px) {
+        .cal-layout {
+            grid-template-columns: 1fr
+        }
+    }
+
+    @@media (max-width:1100px) {
+        .stats.stats-4 {
+            grid-template-columns: repeat(2,minmax(0,1fr))
+        }
+
+        .stats-4 .stat:last-child {
+            grid-column: auto
+        }
+
+        .bar {
+            font-size: 11.5px;
+            padding: 0 6px
+        }
+    }
+
+    @@media (max-width:760px) {
+        .cal-month, .legend .hint {
+            display: none
+        }
+
+        .cal-agenda {
+            display: block
+        }
+
+        .toolbar {
+            padding: 14px
+        }
+
+        .month-nav {
+            width: 100%
+        }
+
+            .month-nav h2 {
+                flex: 1;
+                min-width: 0;
+                font-size: 17px
+            }
+
+        .agenda {
+            padding: 4px 14px 8px
+        }
+
+        .ag-item .badge, .ev .badge {
+            font-size: 0;
+            gap: 0;
+            padding: 0;
+            width: 20px;
+            height: 20px;
+            justify-content: center
+        }
+
+            .ag-item .badge::before, .ev .badge::before {
+                width: 8px;
+                height: 8px
+            }
+    }
+</style>
+
+<section class="page-head">
+    <div>
+        <h1>@T["AdminReservationCalendarPageTitle"]</h1>
+        <p>@T["AdminReservationCalendarDescription"]</p>
+    </div>
+
+    <div class="page-actions">
+        <a asp-action="ReservationList" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3.5" width="16" height="17" rx="2" />
+                <path d="M8 8h8M8 12h8M8 16h5" />
+            </svg>
+            @T["AdminReservationCalendarListView"]
+        </a>
+
+        <a asp-action="CreateReservation" class="btn btn-accent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14" />
+            </svg>
+            @T["AdminReservationCalendarCreateReservation"]
+        </a>
+    </div>
+</section>
+
+<!-- ÖZET KARTLARI -->
+<section class="stats stats-4" aria-label="@T["AdminReservationCalendarSummary"]">
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-icon ic-in">@Html.Raw(iconIn)</span>
+            <span class="stat-label">@T["AdminReservationCalendarTodayCheckIns"]</span>
+        </div>
+
+        <div class="stat-value">@(todayDay != null ? todayIns.Count.ToString(culture) : "—")</div>
+
+        <p class="stat-note">
+            @if (todayDay == null)
+            {
+                @T["AdminReservationCalendarTodayNotInMonth"]
+            }
+            else if (todayIns.Any())
+            {
+                <b>@string.Join(", ", todayIns.Take(2).Select(e => e.CustomerName))</b>
+                @(todayIns.Count > 2 ? $" +{todayIns.Count - 2}" : "")
+            }
+            else
+            {
+                @T["AdminReservationCalendarNoCheckInToday"]
+            }
+        </p>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-icon ic-out">@Html.Raw(iconOut)</span>
+            <span class="stat-label">@T["AdminReservationCalendarTodayCheckOuts"]</span>
+        </div>
+
+        <div class="stat-value">@(todayDay != null ? todayOuts.Count.ToString(culture) : "—")</div>
+
+        <p class="stat-note">
+            @if (todayDay == null)
+            {
+                @T["AdminReservationCalendarTodayNotInMonth"]
+            }
+            else if (todayOuts.Any())
+            {
+                <b>@string.Join(", ", todayOuts.Take(2).Select(e => e.CustomerName))</b>
+                @(todayOuts.Count > 2 ? $" +{todayOuts.Count - 2}" : "")
+            }
+            else
+            {
+                @T["AdminReservationCalendarNoCheckOutToday"]
+            }
+        </p>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-icon ic-stay">@Html.Raw(iconStay)</span>
+            <span class="stat-label">@T["AdminReservationCalendarTonightStays"]</span>
+        </div>
+
+        <div class="stat-value">@(todayDay != null ? tonight.ToString(culture) : "—")</div>
+
+        <p class="stat-note">
+            @(todayDay != null
+                ? T["AdminReservationCalendarFullStays"]
+                : T["AdminReservationCalendarTodayNotInMonth"])
+        </p>
+    </article>
+
+    <article class="stat">
+        <div class="stat-top">
+            <span class="stat-icon ic-arr">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+                    <path d="M3.5 10h17M8 3v4M16 3v4" />
+                </svg>
+            </span>
+            <span class="stat-label">
+                @T["AdminReservationCalendarMonthCheckIns", monthOnly]
+            </span>
+        </div>
+
+        <div class="stat-value">@monthIns.Count.ToString(culture)</div>
+
+        <p class="stat-note">
+            <b>@monthPending.ToString(culture)</b>
+            @T["AdminReservationCalendarPendingApproval"]
+            · @monthTotal.ToString("N0", culture) €
+        </p>
+    </article>
+</section>
+
+<div class="cal-layout @(todayDay == null ? "no-side" : "")">
+
+    <section class="card cal-card" aria-labelledby="monthTitle">
+
+        <div class="toolbar">
+            <div class="month-nav">
+                <a asp-action="ReservationCalendar"
+                   asp-route-year="@Model.PreviousMonth.Year"
+                   asp-route-month="@Model.PreviousMonth.Month"
+                   class="nav-btn"
+                   aria-label="@T["AdminReservationCalendarPreviousMonth"]">‹</a>
+
+                <h2 id="monthTitle">@Model.MonthTitle</h2>
+
+                <a asp-action="ReservationCalendar"
+                   asp-route-year="@Model.NextMonth.Year"
+                   asp-route-month="@Model.NextMonth.Month"
+                   class="nav-btn"
+                   aria-label="@T["AdminReservationCalendarNextMonth"]">›</a>
+
+                <a asp-action="ReservationCalendar" class="btn btn-ghost btn-sm">
+                    @T["AdminReservationCalendarToday"]
+                </a>
+            </div>
+        </div>
+
+        <form class="filters" id="calFilters" role="search" onsubmit="return false">
+            <div class="f-field f-search">
+                <label for="calSearch">@T["AdminReservationCalendarHighlight"]</label>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="6.5" />
+                    <path d="M20 20l-4.2-4.2" />
+                </svg>
+                <input type="search"
+                       class="input"
+                       id="calSearch"
+                       placeholder="@T["AdminReservationCalendarSearchPlaceholder"]"
+                       autocomplete="off">
+            </div>
+
+            <div class="f-field">
+                <label for="calStatus">@T["AdminReservationCalendarStatus"]</label>
+                <select class="select" id="calStatus">
+                    <option value="">@T["AdminReservationCalendarAll"]</option>
+                    @foreach (var s in statusOptions)
+                    {
+                        <option value="@s">@StatusText(s)</option>
+                    }
+                </select>
+            </div>
+        </form>
+
+        <!-- AY GÖRÜNÜMÜ -->
+        <div class="cal-month">
+            <div class="mgrid">
+                <div class="mg-head">
+                    @foreach (var d in weekdayShort)
+                    {
+                        <span>@d</span>
+                    }
+                </div>
+
+                @foreach (var week in weeks)
+                {
+                    var segs = BuildWeek(week);
+                    var lanes = segs.Any() ? segs.Max(s => s.Lane) + 1 : 0;
+
+                    <div class="week" style="--lanes:@lanes">
+                        <div class="days">
+                            @for (var i = 0; i < week.Length; i++)
+                            {
+                                var day = week[i];
+                                var nIn = day.Events.Count(e => e.IsCheckIn);
+                                var nOut = day.Events.Count(e => e.IsCheckOut);
+
+                                <div class="day @(day.IsCurrentMonth ? "" : "is-out") @(day.IsToday ? "is-today" : "") @(i >= 5 ? "is-weekend" : "")">
+                                    <div class="day-top">
+                                        <span class="dnum">@day.Date.Day</span>
+                                        <span class="dflow">
+                                            @if (nIn > 0)
+                                            {
+                                                <span class="in" title="@T["AdminReservationCalendarCheckIn"]">↓@nIn</span>
+                                            }
+                                            @if (nOut > 0)
+                                            {
+                                                <span class="out" title="@T["AdminReservationCalendarCheckOut"]">↑@nOut</span>
+                                            }
+                                        </span>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="bars">
+                            @foreach (var seg in segs)
+                            {
+                                var ev = seg.Ev;
+                                var key = StatusKey(ev.ReservationStatus);
+
+                                <a href="@DetailUrl(ev.ReservationId)"
+                                   class="bar st-@key @(seg.ContL ? "cont-l" : "") @(seg.ContR ? "cont-r" : "")"
+                                   style="grid-row:@(seg.Lane + 1);grid-column:@seg.S / @seg.E"
+                                   title="@ev.CustomerName · @ev.HouseTitle · @StatusText(ev.ReservationStatus)"
+                                   data-cal-item
+                                   data-status="@ev.ReservationStatus"
+                                   data-hay="@ev.ReservationId @ev.CustomerName @ev.HouseTitle">
+                                    <span>@ev.CustomerName</span>
+                                </a>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- AJANDA (mobil) -->
+        <div class="cal-agenda">
+            <div class="agenda">
+                @{
+                    var agendaDays = Model.Days
+                        .Where(d => d.IsCurrentMonth && d.Events.Any(e => e.IsCheckIn || e.IsCheckOut))
+                        .ToList();
+                }
+
+                @if (!agendaDays.Any())
+                {
+                    <div class="cal-empty">
+                        @T["AdminReservationCalendarNoEvents", Model.MonthTitle]
+                    </div>
+                }
+
+                @foreach (var d in agendaDays)
+                {
+                    <div class="ag-day @(d.IsToday ? "is-today" : "")">
+                        <div class="ag-date">
+                            <b>@d.Date.Day</b>
+                            <small>
+                                @(d.IsToday
+                                    ? T["AdminReservationCalendarToday"]
+                                    : d.Date.ToString("ddd", culture))
+                            </small>
+                        </div>
+
+                        <div class="ag-list">
+                            @foreach (var e in d.Events.Where(e => e.IsCheckIn))
+                            {
+                                <a href="@DetailUrl(e.ReservationId)"
+                                   class="ag-item"
+                                   data-cal-item
+                                   data-status="@e.ReservationStatus"
+                                   data-hay="@e.ReservationId @e.CustomerName @e.HouseTitle">
+                                    <span class="ev-ic in">@Html.Raw(iconIn)</span>
+                                    <span class="two-line">
+                                        <b>@e.CustomerName</b>
+                                        <small>@e.HouseTitle · @T["AdminReservationCalendarCheckIn"]</small>
+                                    </span>
+                                    <span class="badge sm b-@StatusKey(e.ReservationStatus)">
+                                        @StatusText(e.ReservationStatus)
+                                    </span>
+                                </a>
+                            }
+
+                            @foreach (var e in d.Events.Where(e => e.IsCheckOut))
+                            {
+                                <a href="@DetailUrl(e.ReservationId)"
+                                   class="ag-item"
+                                   data-cal-item
+                                   data-status="@e.ReservationStatus"
+                                   data-hay="@e.ReservationId @e.CustomerName @e.HouseTitle">
+                                    <span class="ev-ic out">@Html.Raw(iconOut)</span>
+                                    <span class="two-line">
+                                        <b>@e.CustomerName</b>
+                                        <small>@e.HouseTitle · @T["AdminReservationCalendarCheckOut"]</small>
+                                    </span>
+                                    <span class="badge sm b-@StatusKey(e.ReservationStatus)">
+                                        @StatusText(e.ReservationStatus)
+                                    </span>
+                                </a>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="legend">
+            <span><i class="st-ok"></i>@T["ReservationStatusApproved"]</span>
+            <span><i class="st-wait"></i>@T["ReservationStatusPending"]</span>
+            <span><i class="st-done"></i>@T["ReservationStatusCompleted"]</span>
+            <span class="hint">@T["AdminReservationCalendarLegendHint"]</span>
+        </div>
+
+    </section>
+
+    @if (todayDay != null)
+    {
+        <aside class="side" aria-label="@T["AdminReservationCalendarTodayPanel"]">
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>@T["AdminReservationCalendarToday"]</h2>
+                    <span>@todayDay.Date.ToString("d MMMM dddd", culture)</span>
+                </div>
+
+                <div class="ev-group">
+                    @T["AdminReservationCalendarEntries"] · @todayIns.Count
+                </div>
+
+                @foreach (var e in todayIns)
+                {
+                    <a href="@DetailUrl(e.ReservationId)" class="ev">
+                        <span class="ev-ic in">@Html.Raw(iconIn)</span>
+                        <span class="two-line">
+                            <b>@e.CustomerName</b>
+                            <small>@e.HouseTitle</small>
+                        </span>
+                        <span class="badge sm b-@StatusKey(e.ReservationStatus)">
+                            @StatusText(e.ReservationStatus)
+                        </span>
+                    </a>
+                }
+
+                @if (!todayIns.Any())
+                {
+                    <div class="ev-none">@T["AdminReservationCalendarNone"]</div>
+                }
+
+                <div class="ev-group">
+                    @T["AdminReservationCalendarExits"] · @todayOuts.Count
+                </div>
+
+                @foreach (var e in todayOuts)
+                {
+                    <a href="@DetailUrl(e.ReservationId)" class="ev">
+                        <span class="ev-ic out">@Html.Raw(iconOut)</span>
+                        <span class="two-line">
+                            <b>@e.CustomerName</b>
+                            <small>@e.HouseTitle</small>
+                        </span>
+                        <span class="badge sm b-@StatusKey(e.ReservationStatus)">
+                            @StatusText(e.ReservationStatus)
+                        </span>
+                    </a>
+                }
+
+                @if (!todayOuts.Any())
+                {
+                    <div class="ev-none">@T["AdminReservationCalendarNone"]</div>
+                }
+
+                <div class="ev-group">
+                    @T["AdminReservationCalendarStayingGuests"] · @todayStay.Count
+                </div>
+
+                @foreach (var e in todayStay)
+                {
+                    <a href="@DetailUrl(e.ReservationId)" class="ev">
+                        <span class="ev-ic stay">@Html.Raw(iconStay)</span>
+                        <span class="two-line">
+                            <b>@e.CustomerName</b>
+                            <small>@e.HouseTitle</small>
+                        </span>
+                        <span class="badge sm b-@StatusKey(e.ReservationStatus)">
+                            @StatusText(e.ReservationStatus)
+                        </span>
+                    </a>
+                }
+
+                @if (!todayStay.Any())
+                {
+                    <div class="ev-none">@T["AdminReservationCalendarNone"]</div>
+                }
+            </section>
+        </aside>
+    }
+</div>
+<!-- İsteğe bağlı: arama vurgusu + durum filtresi (silinirse takvim yine çalışır) -->
+
+<script>
+    (() => {
+        const q = document.getElementById("calSearch");
+        const st = document.getElementById("calStatus");
+
+        if (!q || !st) return;
+
+        const locale = document.documentElement.lang || navigator.language || "en-US";
+
+        const norm = s => String(s || "")
+            .toLocaleLowerCase(locale)
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/ı/g, "i")
+            .replace(/ß/g, "ss");
+
+        function apply() {
+            const t = norm(q.value.trim());
+            const s = st.value;
+
+            document.querySelectorAll("[data-cal-item]").forEach(el => {
+                const ok =
+                    (!t || norm(el.dataset.hay).includes(t)) &&
+                    (!s || el.dataset.status === s);
+
+                const active = !!t || !!s;
+
+                el.classList.toggle("is-dim", active && !ok);
+                el.classList.toggle("is-hit", !!t && ok);
+            });
+        }
+
+        q.addEventListener("input", apply);
+        st.addEventListener("change", apply);
+    })();
+</script>

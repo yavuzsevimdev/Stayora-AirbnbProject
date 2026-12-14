@@ -1,0 +1,76 @@
+﻿@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+<section class="section" id="deneyim">
+
+    <div class="container">
+
+        <div class="editorial">
+
+            <div class="editorial-media">
+
+                <img loading="lazy"
+                     src="https://cdn-imgix.headout.com/media/images/70c888d2fb155de812af26c632c7f34c-19148-EveningDanubeCruiseinBudapestandDinnerwithChampagne-010.jpg?auto=compress%2Cformat&w=1069.6000000000001&h=687.6&q=90&ar=14%3A9&crop=faces&fit=crop"
+                     alt="@T["EditorialImageAlt"]"
+                     onload="imgLoaded(this)"
+                     onerror="imgFailed(this)">
+
+                <div class="img-fallback">
+                    <svg class="icon">
+                        <use href="#i-image"></use>
+                    </svg>
+                </div>
+
+            </div>
+
+            <div class="editorial-body">
+
+                <span class="eyebrow">
+                    @T["EditorialEyebrow"]
+                </span>
+
+                <h2>
+                    @T["EditorialTitleStart"]
+                    <em>@T["EditorialTitleEmphasis"]</em>
+                </h2>
+
+                <p>
+                    @T["EditorialDescription"]
+                </p>
+
+                <ul class="editorial-list">
+
+                    <li>
+                        <span>01</span>
+                        @T["EditorialPoint1"]
+                    </li>
+
+                    <li>
+                        <span>02</span>
+                        @T["EditorialPoint2"]
+                    </li>
+
+                    <li>
+                        <span>03</span>
+                        @T["EditorialPoint3"]
+                    </li>
+
+                </ul>
+
+                <a href="#konaklamalar" class="btn btn-accent">
+
+                    @T["EditorialCta"]
+
+                    <svg class="icon icon-sm">
+                        <use href="#i-arrow"></use>
+                    </svg>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

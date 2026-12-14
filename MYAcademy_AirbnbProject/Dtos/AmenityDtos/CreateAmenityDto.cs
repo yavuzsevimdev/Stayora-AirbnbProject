@@ -1,0 +1,13 @@
+﻿namespace MYAcademy_AirbnbProject.Dtos.AmenityDtos
+{
+    public class CreateAmenityDto
+    {
+        public LocalizedTextDto AmenityNameTranslations { get; set; } = new();
+
+        public LocalizedDescriptionDto DescriptionTranslations { get; set; } = new();
+
+        public string Icon { get; set; } = string.Empty;
+
+        public bool IsActive { get; set; } = true;
+    }
+}

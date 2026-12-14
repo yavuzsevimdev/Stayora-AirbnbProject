@@ -1,0 +1,775 @@
+﻿/* =====================================================================
+   Stayora Admin — House List (Konaklama Yönetimi)
+   Tüm stiller .house-list-page altında kapsamlandırılmıştır.
+   ===================================================================== */
+
+.house-list-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+    /* ---------------------------------------------------------------------
+   1. Sayfa Başlığı
+   --------------------------------------------------------------------- */
+    .house-list-page .hl-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 20px;
+    }
+
+    .house-list-page .hl-head-info h1 {
+        font-family: var(--font-head);
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--text);
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+    }
+
+    .house-list-page .hl-head-info p {
+        margin-top: 6px;
+        font-size: 14.5px;
+        color: var(--muted);
+        max-width: 640px;
+    }
+
+    .house-list-page .hl-head-actions {
+        flex: none;
+    }
+
+    .house-list-page .hl-create-btn {
+        height: 42px;
+        padding: 0 18px;
+        box-shadow: 0 2px 6px rgba(198, 138, 45, 0.24);
+        transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+        .house-list-page .hl-create-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(198, 138, 45, 0.32);
+        }
+
+    /* ---------------------------------------------------------------------
+   2. Bildirim Alanı
+   --------------------------------------------------------------------- */
+    .house-list-page .hl-alert {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 16px;
+        border-radius: var(--radius);
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+        .house-list-page .hl-alert svg {
+            width: 18px;
+            height: 18px;
+            flex: none;
+        }
+
+    .house-list-page .hl-alert-success {
+        background: var(--success-bg);
+        color: var(--success-tx);
+        border: 1px solid rgba(31, 157, 103, 0.22);
+    }
+
+    /* ---------------------------------------------------------------------
+   3. KPI Özet Kartları
+   --------------------------------------------------------------------- */
+    .house-list-page .hl-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .house-list-page .hl-stat {
+        position: relative;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px 20px 16px;
+        box-shadow: var(--shadow-sm);
+        transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+        overflow: hidden;
+    }
+
+        .house-list-page .hl-stat::after {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 3px;
+            background: transparent;
+            transition: background 0.18s ease;
+        }
+
+    .house-list-page .hl-stat--total::after {
+        background: var(--navy);
+    }
+
+    .house-list-page .hl-stat--published::after {
+        background: var(--success);
+    }
+
+    .house-list-page .hl-stat--unpublished::after {
+        background: var(--warning);
+    }
+
+    .house-list-page .hl-stat--active::after {
+        background: var(--accent);
+    }
+
+    .house-list-page .hl-stat:hover {
+        border-color: #D5DAE1;
+        box-shadow: var(--shadow);
+        transform: translateY(-1px);
+    }
+
+    .house-list-page .hl-stat-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .house-list-page .hl-stat-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        flex: none;
+    }
+
+        .house-list-page .hl-stat-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+    .house-list-page .hl-stat-label {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--muted);
+    }
+
+    .house-list-page .hl-stat-value {
+        font-family: var(--font-head);
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--text);
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        margin-top: 12px;
+    }
+
+    .house-list-page .hl-stat-note {
+        margin-top: 6px;
+        font-size: 12.5px;
+        color: var(--muted);
+    }
+
+    /* ---------------------------------------------------------------------
+   4. Ana Liste Kartı & Başlık
+   --------------------------------------------------------------------- */
+    .house-list-page .hl-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+    }
+
+    .house-list-page .hl-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--line-soft);
+    }
+
+    .house-list-page .hl-card-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+        .house-list-page .hl-card-title h2 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+    .house-list-page .hl-count-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #F1F3F5;
+        color: var(--navy);
+        font-size: 12.5px;
+        font-weight: 600;
+    }
+
+    /* ---------------------------------------------------------------------
+   5. Filtreleme ve Arama Alanı
+   --------------------------------------------------------------------- */
+    .house-list-page .hl-filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 12px;
+        padding: 16px 22px;
+        background: #FAFBFC;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .house-list-page .hl-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-width: 0;
+    }
+
+        .house-list-page .hl-field label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            letter-spacing: 0.01em;
+        }
+
+    .house-list-page .hl-field--search {
+        flex: 1 1 240px;
+        max-width: 320px;
+    }
+
+    .house-list-page .hl-field--location {
+        flex: 1 1 200px;
+        max-width: 260px;
+    }
+
+    .house-list-page .hl-field--select {
+        flex: 0 1 175px;
+    }
+
+        .house-list-page .hl-field--select .select {
+            width: 100%;
+        }
+
+    .house-list-page .hl-input-icon {
+        position: relative;
+    }
+
+        .house-list-page .hl-input-icon svg {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: #9CA3AF;
+            pointer-events: none;
+        }
+
+        .house-list-page .hl-input-icon .input {
+            width: 100%;
+            padding-left: 34px;
+        }
+
+    .house-list-page .hl-filter-actions {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+    }
+
+    .house-list-page .hl-clear-btn {
+        height: 40px;
+        padding: 0 13px;
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+        .house-list-page .hl-clear-btn:hover {
+            color: var(--danger-tx);
+            border-color: rgba(217, 83, 79, 0.35);
+            background: var(--danger-bg);
+        }
+
+    /* ---------------------------------------------------------------------
+   6. Konaklama Tablosu
+   --------------------------------------------------------------------- */
+    .house-list-page .hl-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .house-list-page .hl-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+        .house-list-page .hl-table thead th {
+            background: #FAFBFC;
+            padding: 12px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap;
+        }
+
+            .house-list-page .hl-table thead th:first-child,
+            .house-list-page .hl-table tbody td:first-child {
+                padding-left: 22px;
+            }
+
+            .house-list-page .hl-table thead th:last-child,
+            .house-list-page .hl-table tbody td:last-child {
+                padding-right: 22px;
+            }
+
+    .house-list-page .hl-th-actions {
+        text-align: right !important;
+    }
+
+    .house-list-page .hl-row {
+        border-bottom: 1px solid var(--line-soft);
+        transition: background-color 0.14s ease;
+    }
+
+        .house-list-page .hl-row:last-child {
+            border-bottom: 0;
+        }
+
+        .house-list-page .hl-row:hover {
+            background-color: #F8FAFC;
+        }
+
+    .house-list-page .hl-table tbody td {
+        padding: 16px 14px;
+        vertical-align: middle;
+        font-size: 14px;
+        color: var(--text);
+    }
+
+    /* Görsel + Başlık + Şehir + Olanaklar Hücresi */
+    .house-list-page .hl-property {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        min-width: 280px;
+        max-width: 440px;
+    }
+
+    .house-list-page .hl-thumb {
+        width: 84px;
+        height: 64px;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #EEF1F5;
+        border: 1px solid var(--line);
+        flex: none;
+    }
+
+        .house-list-page .hl-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.25s ease;
+        }
+
+    .house-list-page .hl-row:hover .hl-thumb img {
+        transform: scale(1.04);
+    }
+
+    .house-list-page .hl-thumb-fallback {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-items: center;
+        color: #9CA3AF;
+    }
+
+        .house-list-page .hl-thumb-fallback svg {
+            width: 22px;
+            height: 22px;
+        }
+
+    .house-list-page .hl-property-body {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .house-list-page .hl-property-title {
+        font-family: var(--font-head);
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.3;
+        word-break: break-word;
+    }
+
+    .house-list-page .hl-property-city {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 4px;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--muted);
+    }
+
+        .house-list-page .hl-property-city svg {
+            width: 13px;
+            height: 13px;
+            color: var(--accent);
+            flex: none;
+        }
+
+    /* Olanaklar (AmenityNames) */
+    .house-list-page .hl-amenities {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+        margin-top: 8px;
+    }
+
+    .house-list-page .hl-amenities-label {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-right: 2px;
+    }
+
+    .house-list-page .hl-amenity-tag {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 5px;
+        background: #F3F5F8;
+        border: 1px solid var(--line-soft);
+        font-size: 11.5px;
+        color: #4B5563;
+        line-height: 1.35;
+        max-width: 140px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .house-list-page .hl-amenity-more {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 5px;
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    /* Bölge */
+    .house-list-page .hl-district {
+        font-weight: 500;
+        color: #374151;
+        white-space: nowrap;
+    }
+
+    /* Kategori */
+    .house-list-page .hl-category-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: var(--neutral-bg);
+        color: var(--neutral-tx);
+        font-size: 12.5px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    /* Gecelik Fiyat */
+    .house-list-page .hl-price {
+        display: flex;
+        flex-direction: column;
+        white-space: nowrap;
+    }
+
+    .house-list-page .hl-price-amount {
+        font-family: var(--font-head);
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--navy);
+    }
+
+    .house-list-page .hl-price-unit {
+        font-size: 11.5px;
+        color: var(--muted);
+    }
+
+    /* Misafir Kapasitesi */
+    .house-list-page .hl-capacity {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: #374151;
+        white-space: nowrap;
+    }
+
+        .house-list-page .hl-capacity svg {
+            width: 16px;
+            height: 16px;
+            color: #9CA3AF;
+        }
+
+    /* Yayın Durumu Rozetleri */
+    .house-list-page .hl-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .house-list-page .hl-badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        flex: none;
+    }
+
+    .house-list-page .hl-badge--ok {
+        background: var(--success-bg);
+        color: var(--success-tx);
+    }
+
+        .house-list-page .hl-badge--ok .hl-badge-dot {
+            background: var(--success);
+        }
+
+    .house-list-page .hl-badge--draft {
+        background: var(--warning-bg);
+        color: var(--warning-tx);
+    }
+
+        .house-list-page .hl-badge--draft .hl-badge-dot {
+            background: var(--warning);
+        }
+
+    /* İşlem Butonları */
+    .house-list-page .hl-cell-actions {
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .house-list-page .hl-actions {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .house-list-page .hl-delete-form {
+        display: inline-flex;
+        margin: 0;
+    }
+
+    .house-list-page .hl-action-btn {
+        height: 34px;
+        padding: 0 11px;
+        font-size: 13px;
+        gap: 6px;
+        border-radius: var(--radius-s);
+    }
+
+        .house-list-page .hl-action-btn svg {
+            width: 15px;
+            height: 15px;
+        }
+
+    .house-list-page .hl-action-btn--danger {
+        border: 1px solid rgba(217, 83, 79, 0.25);
+        background: var(--danger-bg);
+        color: var(--danger-tx);
+    }
+
+        .house-list-page .hl-action-btn--danger:hover {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #fff;
+        }
+
+    /* ---------------------------------------------------------------------
+   7. Boş Durum (Empty State)
+   --------------------------------------------------------------------- */
+    .house-list-page .hl-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 56px 24px;
+        gap: 10px;
+    }
+
+        .house-list-page .hl-empty[hidden] {
+            display: none;
+        }
+
+    .house-list-page .hl-empty-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: #F1F4F8;
+        color: var(--navy);
+        display: grid;
+        place-items: center;
+        margin-bottom: 4px;
+    }
+
+        .house-list-page .hl-empty-icon svg {
+            width: 26px;
+            height: 26px;
+        }
+
+    .house-list-page .hl-empty h3 {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    .house-list-page .hl-empty p {
+        font-size: 14px;
+        color: var(--muted);
+        max-width: 420px;
+        margin-bottom: 8px;
+    }
+
+/* ---------------------------------------------------------------------
+   8. Responsive Tasarım (Tablet & Mobil)
+   --------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+    .house-list-page .hl-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 960px) {
+    .house-list-page .hl-table thead {
+        display: none;
+    }
+
+    .house-list-page .hl-table,
+    .house-list-page .hl-table tbody,
+    .house-list-page .hl-table tr,
+    .house-list-page .hl-table td {
+        display: block;
+        width: 100%;
+    }
+
+        .house-list-page .hl-table tbody {
+            padding: 14px;
+            display: grid;
+            gap: 14px;
+        }
+
+    .house-list-page .hl-row {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fff;
+        padding: 14px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .house-list-page .hl-table tbody td,
+    .house-list-page .hl-table tbody td:first-child,
+    .house-list-page .hl-table tbody td:last-child {
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line-soft);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: right;
+    }
+
+        .house-list-page .hl-table tbody td::before {
+            content: attr(data-label);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            text-align: left;
+        }
+
+        .house-list-page .hl-table tbody td.hl-cell-main {
+            padding-top: 0;
+            padding-bottom: 12px;
+            text-align: left;
+        }
+
+            .house-list-page .hl-table tbody td.hl-cell-main::before {
+                display: none;
+            }
+
+    .house-list-page .hl-property {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .house-list-page .hl-price {
+        align-items: flex-end;
+    }
+
+    .house-list-page .hl-table tbody td.hl-cell-actions {
+        border-bottom: 0;
+        padding-bottom: 0;
+        padding-top: 12px;
+        justify-content: flex-end;
+    }
+
+        .house-list-page .hl-table tbody td.hl-cell-actions::before {
+            display: none;
+        }
+}
+
+@media (max-width: 640px) {
+    .house-list-page .hl-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .house-list-page .hl-create-btn {
+        width: 100%;
+    }
+
+    .house-list-page .hl-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .house-list-page .hl-field--search,
+    .house-list-page .hl-field--location,
+    .house-list-page .hl-field--select {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .house-list-page .hl-filter-actions {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .house-list-page .hl-clear-btn {
+        width: 100%;
+    }
+}

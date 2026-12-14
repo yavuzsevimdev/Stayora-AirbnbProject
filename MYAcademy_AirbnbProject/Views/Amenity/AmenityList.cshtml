@@ -1,0 +1,239 @@
+﻿@using Microsoft.Extensions.Localization
+
+@model List<ResultAmenityDto>
+
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@{
+    ViewData["Title"] = T["AdminAmenityListPageTitle"];
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="page-head">
+
+    <div>
+
+        <h1>
+            @T["AdminAmenityListHeading"]
+        </h1>
+
+        <p>
+            @T["AdminAmenityListDescription"]
+        </p>
+
+    </div>
+
+    <div class="page-actions">
+
+        <a asp-action="CreateAmenity"
+           class="btn btn-accent">
+
+            + @T["AdminAmenityListCreateButton"]
+
+        </a>
+
+    </div>
+
+</section>
+
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="card"
+         style="padding:14px;color:var(--success)"
+         role="status"
+         aria-live="polite">
+
+        @TempData["SuccessMessage"]
+
+    </div>
+}
+
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="card"
+         style="padding:14px;color:var(--danger)"
+         role="alert"
+         aria-live="assertive">
+
+        @TempData["ErrorMessage"]
+
+    </div>
+}
+
+
+<section class="card">
+
+    <div class="card-head">
+
+        <h2>
+            @T["AdminAmenityListTableTitle"]
+        </h2>
+
+        <span class="meta">
+            @T["AdminAmenityListRecordCountFormat", Model.Count]
+        </span>
+
+    </div>
+
+
+    <div class="table-wrap">
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>
+                        @T["AdminAmenityListIcon"]
+                    </th>
+
+                    <th>
+                        @T["AdminAmenityListName"]
+                    </th>
+
+                    <th>
+                        @T["AdminAmenityListUsage"]
+                    </th>
+
+                    <th>
+                        @T["AdminAmenityListDescription"]
+                    </th>
+
+                    <th>
+                        @T["AdminAmenityListStatus"]
+                    </th>
+
+                    <th class="t-right">
+                        @T["AdminAmenityListActions"]
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                @if (!Model.Any())
+                {
+                    <tr>
+
+                        <td colspan="7"
+                            style="text-align:center;padding:30px">
+
+                            @T["AdminAmenityListEmpty"]
+
+                        </td>
+
+                    </tr>
+                }
+                else
+                {
+                    var counter = 0;
+
+                    foreach (var item in Model)
+                    {
+                        counter++;
+
+                        <tr>
+
+                            <td>
+                                @counter
+                            </td>
+
+                            <td>
+                                @item.Icon
+                            </td>
+
+                            <td>
+                                <strong>
+                                    @item.AmenityName
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                <strong>
+                                    @item.HouseCount
+                                </strong>
+
+                                <small style="display:block;color:var(--muted)">
+
+                                    @T["AdminAmenityListPublishedCountFormat", item.PublishedHouseCount]
+
+                                </small>
+
+                            </td>
+
+                            <td>
+                                @item.Description
+                            </td>
+
+                            <td>
+
+                                @if (item.IsActive)
+                                {
+                                    <span class="badge b-ok">
+                                        @T["AdminAmenityListActive"]
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge">
+                                        @T["AdminAmenityListPassive"]
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <div style="display:flex;gap:8px;justify-content:flex-end">
+
+                                    <a asp-action="UpdateAmenity"
+                                       asp-route-id="@item.AmenityId"
+                                       class="btn btn-ghost">
+
+                                        @T["AdminAmenityListEdit"]
+
+                                    </a>
+
+
+                                    <form asp-action="DeleteAmenity"
+                                          method="post"
+                                          onsubmit="return confirm(this.dataset.confirm)"
+                                          data-confirm="@T["AdminAmenityListDeleteConfirm"]">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.AmenityId" />
+
+                                        <button type="submit"
+                                                class="btn btn-danger">
+
+                                            @T["AdminAmenityListDelete"]
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>

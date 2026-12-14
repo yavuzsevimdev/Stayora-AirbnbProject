@@ -1,0 +1,361 @@
+﻿<script>
+
+    "use strict";
+    document.documentElement.classList.add("js-loading");
+
+    /* =====================================================================
+       [JS] VERİ — #tbody içindeki HTML satırlarından okunur
+       ---------------------------------------------------------------------
+       Veriyi düzenlemek için JS'e dokunmanız gerekmez; tablodaki <tr>
+       satırlarını değiştirin. Alan adları ileride GET /api/admin/reservations
+       yanıtı / MongoDB "reservations" koleksiyonu ile aynı tutulmuştur.
+       totalPrice = nightlyPrice × nights + cleaningFee + serviceFee
+       ===================================================================== */
+    const toNum = v => {
+        let s = String(v ?? "")
+            .replace(/[^\d,.-]/g, "")
+            .trim();
+
+        if (!s) return NaN;
+
+        const comma = s.lastIndexOf(",");
+        const dot = s.lastIndexOf(".");
+
+        if (comma > -1 && dot > -1) {
+            if (comma > dot) {
+                s = s.replace(/\./g, "").replace(",", ".");
+            } else {
+                s = s.replace(/,/g, "");
+            }
+        }
+        else if (comma > -1) {
+            s = s.replace(",", ".");
+        }
+
+        return Number(s);
+    };
+
+    const RESERVATION_STATUSES = [
+        { value: "Onaylandı", badge: "b-ok" },
+        { value: "Beklemede", badge: "b-wait" },
+        { value: "Tamamlandı", badge: "b-done" },
+        { value: "İptal", badge: "b-cancel" }
+    ];
+    const PAYMENT_STATUSES = [
+        { value: "Ödendi", badge: "p-paid" },
+        { value: "Beklemede", badge: "p-wait" },
+        { value: "İade Edildi", badge: "p-refund" }
+    ];
+    const PAGE_SIZE = 8;
+    const ADMIN = { name: "Selin Kaya", role: "Sistem Yöneticisi" };
+    /* =====================================================================
+       [JS] DURUM VE YARDIMCILAR
+       ===================================================================== */
+    const state = {
+        data: [],           // DOMContentLoaded'da tablodan okunur
+        filters: { q: "", status: "", payment: "", district: "", from: "", to: "" },
+        page: 1,
+        menuFor: null,      // işlem menüsünün açık olduğu rezervasyon
+        activeId: null      // modalda işlem yapılan rezervasyon
+    };
+
+    const $ = (s, el = document) => el.querySelector(s);
+    const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const fmtNum = n => Number(n).toLocaleString("tr-TR");
+    const fmtEUR = n => Number(n).toLocaleString("de-AT", {
+        style: "currency",
+        currency: "EUR",
+        maximumFractionDigits: 2
+    });
+    const norm = s => String(s).toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u0131/g, "i");
+    const parseISO = iso => { const [y, m, d] = iso.slice(0, 10).split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+    const fmtDate = iso => parseISO(iso).toLocaleDateString("tr-TR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    const fmtTime = iso => iso.slice(11, 16);
+    /** "24 Ara – 27 Ara 2026"; yıl değişiyorsa her iki tarihte yıl gösterilir. */
+    const fmtRange = (a, b) => a.slice(0, 4) === b.slice(0, 4)
+        ? `${parseISO(a).toLocaleDateString("tr-TR", { day: "numeric", month: "short", timeZone: "UTC" })} – ${fmtDate(b)}`
+        : `${fmtDate(a)} – ${fmtDate(b)}`;
+    const findById = id => state.data.find(r => r.reservationId === id);
+    const statusMeta = v => RESERVATION_STATUSES.find(s => s.value === v) || RESERVATION_STATUSES[0];
+    const paymentMeta = v => PAYMENT_STATUSES.find(s => s.value === v) || PAYMENT_STATUSES[0];
+
+    const statusBadge = v => `<span class="badge ${statusMeta(v).badge}">${esc(v)}</span>`;
+    const PAY_ICON = {
+        "Ödendi": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+        "Beklemede": '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/>',
+        "İade Edildi": '<path d="M9 14L4.5 9.5 9 5M4.5 9.5h10a5 5 0 010 10H11"/>'
+    };
+    const paymentBadge = v => `<span class="pay ${paymentMeta(v).badge}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PAY_ICON[v] || ""}</svg>${esc(v)}</span>`;
+
+    let toastTimer;
+    function toast(msg) {
+        $("#toastText").textContent = msg;
+        $("#toast").classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $("#toast").classList.remove("is-visible"), 3000);
+    }
+
+    /* =====================================================================
+       [JS] _AdminSidebar + _AdminTopbar
+       ===================================================================== */
+    const SB_KEY = "stayholm.admin.sidebarCollapsed";
+    const isMobile = () => window.matchMedia("(max-width:900px)").matches;
+
+    function setSidebarCollapsed(collapsed, persist = true) {
+        document.body.classList.toggle("sb-collapsed", collapsed);
+        const t = $("#sbToggle");
+        t.setAttribute("aria-expanded", String(!collapsed));
+        t.setAttribute("aria-label", collapsed ? "Menüyü genişlet" : "Menüyü daralt");
+        if (persist) { try { localStorage.setItem(SB_KEY, collapsed ? "1" : "0"); } catch (e) { } }
+    }
+    function setDrawer(open) {
+        document.body.classList.toggle("sb-open", open);
+        document.body.classList.toggle("no-scroll", open);
+        $("#sbBackdrop").classList.toggle("is-visible", open);
+        const t = $("#sbToggle");
+        t.setAttribute("aria-expanded", String(open));
+        t.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+    }
+
+    function initLayout() {
+        // Başlangıç: kayıtlı tercih yoksa 1480 px altında daraltılmış başla (tablo tam sığsın)
+        let stored = null;
+        try { stored = localStorage.getItem(SB_KEY); } catch (e) { }
+        const collapsed = stored === null ? window.innerWidth < 1480 : stored === "1";
+        setSidebarCollapsed(collapsed, false);
+        if (isMobile()) setDrawer(false);
+
+        $("#sbToggle").addEventListener("click", () => {
+            if (isMobile()) setDrawer(!document.body.classList.contains("sb-open"));
+            else setSidebarCollapsed(!document.body.classList.contains("sb-collapsed"));
+        });
+        $("#sbBackdrop").addEventListener("click", () => setDrawer(false));
+        window.addEventListener("resize", () => {
+            if (!isMobile() && document.body.classList.contains("sb-open")) setDrawer(false);
+            if (!isMobile()) $("#sbToggle").setAttribute("aria-expanded", String(!document.body.classList.contains("sb-collapsed")));
+        });
+
+        // Henüz hazırlanmamış menüler
+        $$("[data-soon]").forEach(el => el.addEventListener("click", e => {
+            e.preventDefault();
+            const name = el.getAttribute("title") || "Bu bölüm";
+            toast(`${name} ekranı henüz hazırlanmadı.`);
+            if (isMobile()) setDrawer(false);
+        }));
+        const newReservationButton = $("#newReservationBtn");
+
+        if (newReservationButton) {
+            newReservationButton.addEventListener("click", () => {
+                toast("Rezervasyon oluşturma ekranı henüz hazırlanmadı.");
+            });
+        }
+    $("#notifBtn").addEventListener("click", () => {
+            const n = state.data.filter(r => r.reservationStatus === "Beklemede").length;
+            toast(n ? `Onay bekleyen ${n} rezervasyon var.` : "Yeni bildiriminiz yok.");
+        });
+
+        // Üst bar araması tablo aramasıyla senkron
+        const top = $("#topSearch"), inner = $("#fSearch");
+        top.addEventListener("input", () => { inner.value = top.value; onFilterChange(); });
+        document.addEventListener("keydown", e => {
+            if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName) && !document.querySelector(".modal.is-open")) {
+                e.preventDefault(); (isMobile() ? inner : top).focus();
+            }
+        });
+    }
+
+    /* =====================================================================
+       [JS] _AdminUi — satır işlem menüsü
+       ===================================================================== */
+    let menuBtn = null;
+    function openMenu(btn) {
+        const id = btn.dataset.menu;
+        if (state.menuFor === id) { closeMenu(); return; }
+        closeMenu();
+        const r = findById(id);
+        const menu = $("#rowMenu");
+        const ended = r.reservationStatus === "İptal" || r.reservationStatus === "Tamamlandı";
+        const cancelBtn = $('[data-action="cancel"]', menu);
+        cancelBtn.disabled = ended;
+        cancelBtn.title = ended ? `${r.reservationStatus} durumundaki rezervasyon iptal edilemez.` : "";
+
+        menu.classList.add("is-open");
+        const rect = btn.getBoundingClientRect();
+        const mw = menu.offsetWidth, mh = menu.offsetHeight;
+        let left = rect.right - mw;
+        let top = rect.bottom + 6;
+        if (top + mh > window.innerHeight - 8) top = rect.top - mh - 6;     // aşağıya sığmazsa yukarı aç
+        left = Math.max(8, Math.min(left, window.innerWidth - mw - 8));
+        menu.style.left = `${left}px`; menu.style.top = `${top}px`;
+
+        state.menuFor = id; menuBtn = btn;
+        btn.setAttribute("aria-expanded", "true");
+        $("button:not(:disabled)", menu).focus();
+    }
+    function closeMenu({ restoreFocus = false } = {}) {
+        $("#rowMenu").classList.remove("is-open");
+        if (menuBtn) { menuBtn.setAttribute("aria-expanded", "false"); if (restoreFocus) menuBtn.focus(); }
+        state.menuFor = null; menuBtn = null;
+    }
+
+    /* =====================================================================
+       [JS] _Modals
+       ===================================================================== */
+    let modalReturnFocus = null;
+    function openModal(id) {
+        modalReturnFocus = document.activeElement;
+        const m = document.getElementById(id);
+        m.classList.add("is-open");
+        m.setAttribute("aria-hidden", "false");
+        document.body.classList.add("no-scroll");
+        const focusable = m.querySelector("select, textarea, .dialog-foot .btn:last-child");
+        (focusable || m.querySelector("[data-close]")).focus();
+    }
+    function closeModal(m = document.querySelector(".modal.is-open")) {
+        if (!m) return;
+        m.classList.remove("is-open");
+        m.setAttribute("aria-hidden", "true");
+        if (!document.querySelector(".modal.is-open")) document.body.classList.remove("no-scroll");
+        const back = modalReturnFocus && document.contains(modalReturnFocus) ? modalReturnFocus : $(`[data-menu="${state.activeId}"]`);
+        if (back) back.focus();
+    }
+
+    function summaryHTML(r) {
+        return `<span class="rid">${r.reservationId}</span><span>${esc(r.guestName)} · ${esc(r.propertyName)}</span>`;
+    }
+
+    function openDetail(id) {
+
+        const trigger = document.querySelector(
+            `[data-menu="${id}"]`
+        );
+
+        const detailUrl = trigger?.dataset.detailUrl;
+
+        if (!detailUrl) {
+            toast("Rezervasyon detay bağlantısı bulunamadı.");
+            return;
+        }
+
+        window.location.assign(detailUrl);
+    }
+
+    function openStatus(id) {
+        const r = findById(id); state.activeId = id;
+        $("#statusSub").textContent = "Rezervasyon ve ödeme durumunu değiştirin.";
+        $("#statusSummary").innerHTML = summaryHTML(r);
+        $("#statusSelect").innerHTML = RESERVATION_STATUSES.map(s => `<option ${s.value === r.reservationStatus ? "selected" : ""}>${s.value}</option>`).join("");
+        $("#paymentSelect").innerHTML = PAYMENT_STATUSES.map(s => `<option ${s.value === r.paymentStatus ? "selected" : ""}>${s.value}</option>`).join("");
+        openModal("statusModal");
+    }
+
+    function openCancel(id) {
+        const r = findById(id); state.activeId = id;
+        $("#cancelSummary").innerHTML = summaryHTML(r);
+        $("#cancelText").textContent = r.paymentStatus === "Ödendi"
+            ? `Bu rezervasyon iptal edilecek ve ödeme durumu "İade Edildi" olarak işaretlenecek (${fmtSEK(r.totalPrice)}). Bu işlem geri alınamaz.`
+            : "Bu rezervasyon iptal edilecek. Henüz ödeme alınmadığı için iade işlemi gerekmiyor. Bu işlem geri alınamaz.";
+        openModal("cancelModal");
+    }
+
+    function openNote(id) {
+        const r = findById(id); state.activeId = id;
+        $("#noteSub").textContent = `${r.reservationId} · ${r.guestName}`;
+        $("#noteText").value = ""; $("#noteCount").textContent = "0";
+        openModal("noteModal");
+    }
+
+    /** Bir rezervasyonu günceller; ileride PATCH /api/admin/reservations/{id} çağrısı buraya gelir. */
+       async function updateReservation(id, patch, message) {
+
+        const current = findById(id);
+
+        const root = $("#reservationAdminPage");
+
+        const token = document.querySelector(
+            'input[name="__RequestVerificationToken"]'
+        )?.value;
+
+        const formData = new URLSearchParams();
+
+        formData.append("ReservationId", id);
+
+        formData.append(
+            "ReservationStatus",
+            patch.reservationStatus ?? current.reservationStatus
+        );
+
+        formData.append(
+            "PaymentStatus",
+            patch.paymentStatus ?? current.paymentStatus
+        );
+
+        try {
+
+            const response = await fetch(root.dataset.updateUrl, {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+                    "RequestVerificationToken": token
+                },
+
+                body: formData.toString()
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                toast(result.message || "Rezervasyon güncellenemedi.");
+                return;
+            }
+
+            // MongoDB güncellendikten sonra sayfayı yenile.
+            window.location.reload();
+
+        }
+        catch (error) {
+
+            console.error(error);
+
+            toast("Sunucu bağlantısında hata oluştu.");
+
+        }
+    }
+
+    /* =====================================================================
+       [JS] BAŞLAT
+       ===================================================================== */
+        document.addEventListener("DOMContentLoaded", () => {
+
+        const step = (name, fn) => {
+            try {
+                fn();
+            }
+            catch (err) {
+                console.error(`[Stayora] ${name} çalıştırılamadı:`, err);
+            }
+        };
+
+        step("Menü ve üst bar", initLayout);
+
+        // Rezervasyon ekranına özel işlemler
+        if ($("#reservationAdminPage")) {
+
+            step("Filtreler", initTable);
+
+            step("İşlem menüsü", initMenu);
+
+            step("Pencereler", initModals);
+
+            if (state.data.length) {
+                step("Özet kartları", renderStats);
+                step("Tablo", renderTable);
+            }
+        }
+
+        document.documentElement.classList.remove("js-loading");
+
+    });
+</script>

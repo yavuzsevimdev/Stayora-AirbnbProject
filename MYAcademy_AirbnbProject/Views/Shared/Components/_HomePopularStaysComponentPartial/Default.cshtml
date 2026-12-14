@@ -1,0 +1,284 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+@model List<MYAcademy_AirbnbProject.Dtos.HouseDtos.ResultExploreHouseDto>
+
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@{
+    var culture = CultureInfo.CurrentCulture;
+}
+
+<section class="popular-band" id="populer">
+
+    <div class="container">
+
+        <div class="section-head">
+
+            <div>
+
+                <span class="eyebrow">
+                    @T["PopularEyebrow"]
+                </span>
+
+                <h2 class="section-title">
+                    @T["PopularHeadline"]
+                </h2>
+
+                <p class="section-sub">
+                    @T["PopularDescription"]
+                </p>
+
+            </div>
+
+            <a href="#konaklamalar"
+               class="link-arrow"
+               id="seeTopRated">
+
+                @T["ViewAllByRating"]
+
+                <svg class="icon icon-sm">
+                    <use href="#i-arrow"></use>
+                </svg>
+
+            </a>
+
+        </div>
+
+        <div class="stay-grid popular-grid" id="popularGrid">
+
+            @if (Model != null && Model.Any())
+            {
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    var house = Model[i];
+
+                    var images = (house.Images ?? new List<string>())
+                        .Where(x => !string.IsNullOrWhiteSpace(x))
+                        .Distinct()
+                        .ToList();
+
+                    // Ana görseli galerinin ilk sırasına al.
+                    if (!string.IsNullOrWhiteSpace(house.ImageUrl))
+                    {
+                        images.Remove(house.ImageUrl);
+                        images.Insert(0, house.ImageUrl);
+                    }
+
+                    var hasImages = images.Any();
+                    var imageCount = hasImages ? images.Count : 1;
+
+                    var priceValue = house.PricePerNight.ToString(
+                        CultureInfo.InvariantCulture);
+
+                    var ratingValue = house.AverageRating.ToString(
+                        CultureInfo.InvariantCulture);
+
+                    var detailUrl = Url.Action(
+                        "Details",
+                        "Explore",
+                        new { id = house.HouseId });
+
+                    <article class="stay-card"
+                             tabindex="0"
+                             data-stay="@house.HouseId"
+                             data-index="0"
+                             data-href="@detailUrl"
+                             data-title="@house.Title"
+                             data-city="@house.CityName"
+                             data-district="@house.DistrictName"
+                             data-category="@house.CategoryId"
+                             data-guests="@house.GuestCapacity"
+                             data-price="@priceValue"
+                             data-rating="@ratingValue"
+                             data-review-count="@house.ReviewCount"
+                             data-featured="@house.IsFeatured.ToString().ToLowerInvariant()"
+                             aria-label="@T["StayCardAriaFormat", house.Title, house.DistrictName]">
+
+                        <!-- FOTOĞRAF ALANI -->
+                        <div class="media">
+
+                            <div class="media-track">
+
+                                @if (hasImages)
+                                {
+                                    @for (int imageIndex = 0;
+                                          imageIndex < images.Count;
+                                          imageIndex++)
+                                    {
+                                        <div class="media-slide">
+
+                                            <img src="@images[imageIndex]"
+                                                 alt="@T["HousePhotoAltFormat", house.Title, imageIndex + 1]"
+                                                 loading="lazy"
+                                                 decoding="async"
+                                                 onload="imgLoaded(this)"
+                                                 onerror="imgFailed(this)">
+
+                                            <div class="img-fallback">
+
+                                                <svg class="icon" aria-hidden="true">
+                                                    <use href="#i-image"></use>
+                                                </svg>
+
+                                                <span>@T["ImageLoadFailed"]</span>
+
+                                            </div>
+
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="media-slide">
+
+                                        <div class="img-fallback" style="display:flex">
+
+                                            <svg class="icon" aria-hidden="true">
+                                                <use href="#i-image"></use>
+                                            </svg>
+
+                                            <span>@T["ImageUnavailable"]</span>
+
+                                        </div>
+
+                                    </div>
+                                }
+
+                            </div>
+
+                            @if (house.IsFeatured)
+                            {
+                                <span class="badge">
+                                    @T["FeaturedBadge"]
+                                </span>
+                            }
+
+                            <!-- SIRALAMA NUMARASI -->
+                            <span class="rank">
+                                @(i + 1)
+                            </span>
+
+                            <!-- FAVORİ -->
+                            <button type="button"
+                                    class="fav-btn"
+                                    data-fav="@house.HouseId"
+                                    aria-pressed="false"
+                                    aria-label="@T["AddToFavorites"]">
+
+                                <svg aria-hidden="true">
+                                    <use href="#i-heart"></use>
+                                </svg>
+
+                            </button>
+
+                            <!-- GALERİ KONTROLLERİ -->
+                            <button type="button"
+                                    class="g-nav g-prev"
+                                    data-gal="-1"
+                                    aria-label="@T["PreviousPhoto"]"
+                                    disabled>
+
+                                <svg class="icon icon-sm">
+                                    <use href="#i-left"></use>
+                                </svg>
+
+                            </button>
+
+                            <button type="button"
+                                    class="g-nav g-next"
+                                    data-gal="1"
+                                    aria-label="@T["NextPhoto"]"
+                                    disabled="@(imageCount <= 1)">
+
+                                <svg class="icon icon-sm">
+                                    <use href="#i-right"></use>
+                                </svg>
+
+                            </button>
+
+                            <!-- GALERİ NOKTALARI -->
+                            <div class="g-dots">
+
+                                @for (int dotIndex = 0;
+                                      dotIndex < imageCount;
+                                      dotIndex++)
+                                {
+                                    <i class="@(dotIndex == 0 ? "is-active" : "")"></i>
+                                }
+
+                            </div>
+
+                        </div>
+
+                        <!-- KONAKLAMA BİLGİLERİ -->
+                        <div class="stay-body">
+
+                            <div class="stay-row">
+
+                                <h3 class="stay-title">
+                                    @house.Title
+                                </h3>
+
+                                <span class="stay-rating">
+
+                                    <svg class="icon">
+                                        <use href="#i-star"></use>
+                                    </svg>
+
+                                    @house.AverageRating.ToString("N2", culture)
+
+                                    <span>
+                                        (@house.ReviewCount)
+                                    </span>
+
+                                </span>
+
+                            </div>
+
+                            <p class="stay-loc">
+                                @house.DistrictName, @house.CityName
+                            </p>
+
+                            <p class="stay-specs">
+                                @T["GuestCapacityFormat", house.GuestCapacity]
+                                ·
+                                @T["BedroomCountFormat", house.BedroomCount]
+                            </p>
+
+                            <p class="stay-price">
+
+                                <strong>
+                                    @house.PricePerNight.ToString("N2", culture) €
+                                </strong>
+
+                                <span>
+                                    / @T["NightUnit"]
+                                </span>
+
+                            </p>
+
+                        </div>
+
+                    </article>
+                }
+            }
+            else
+            {
+                <div class="empty">
+
+                    <h3>
+                        @T["PopularEmptyTitle"]
+                    </h3>
+
+                    <p>
+                        @T["PopularEmptyDescription"]
+                    </p>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</section>

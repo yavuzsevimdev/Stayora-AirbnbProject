@@ -1,0 +1,108 @@
+﻿@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+<section class="section" id="neden-stayora">
+
+    <div class="container why">
+
+        <!-- WHY INTRO -->
+        <div class="why-intro">
+
+            <span class="eyebrow">
+                @T["AboutUs"]
+            </span>
+
+            <h2 class="section-title">
+                @T["WhyStayoraTitle"]
+            </h2>
+
+            <p>
+                @T["WhyIntroDescription"]
+            </p>
+
+        </div>
+
+        <!-- WHY ITEMS -->
+        <div class="why-grid" id="whyGrid">
+
+            <!-- ÖZENLE SEÇİLMİŞ EVLER -->
+            <div class="why-item">
+
+                <div class="why-icon">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#w-select"></use>
+                    </svg>
+                </div>
+
+                <h3>
+                    @T["WhySelectedHomesTitle"]
+                </h3>
+
+                <p>
+                    @T["WhySelectedHomesDescription"]
+                </p>
+
+            </div>
+
+            <!-- ŞEFFAF FİYATLANDIRMA -->
+            <div class="why-item">
+
+                <div class="why-icon">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#w-price"></use>
+                    </svg>
+                </div>
+
+                <h3>
+                    @T["WhyTransparentPricingTitle"]
+                </h3>
+
+                <p>
+                    @T["WhyTransparentPricingDescription"]
+                </p>
+
+            </div>
+
+            <!-- GÜVENLİ REZERVASYON -->
+            <div class="why-item">
+
+                <div class="why-icon">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#w-shield"></use>
+                    </svg>
+                </div>
+
+                <h3>
+                    @T["WhySecureBookingTitle"]
+                </h3>
+
+                <p>
+                    @T["WhySecureBookingDescription"]
+                </p>
+
+            </div>
+
+            <!-- KOLAY KEŞİF -->
+            <div class="why-item">
+
+                <div class="why-icon">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#w-compass"></use>
+                    </svg>
+                </div>
+
+                <h3>
+                    @T["WhyEasyDiscoveryTitle"]
+                </h3>
+
+                <p>
+                    @T["WhyEasyDiscoveryDescription"]
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

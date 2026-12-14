@@ -1,0 +1,586 @@
+﻿@using MYAcademy_AirbnbProject.Dtos.CityDtos
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@model GetByIdCityDto
+
+@{
+    ViewData["Title"] = T["AdminCityUpdatePageTitle"];
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<style>
+.uc-page [hidden]{display:none!important}
+
+.uc-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.uc-side{display:grid;gap:20px;position:sticky;top:88px}
+
+/* Kartlar */
+.uc-card{background:var(--card,#fff);border:1px solid var(--line);border-radius:var(--radius,10px);box-shadow:var(--shadow-sm,0 1px 2px rgba(17,24,39,.04))}
+.uc-card + .uc-card{margin-top:20px}
+.uc-card-head{padding:20px 24px 0}
+.uc-card-head h2{margin:0;font-size:17px;font-weight:700;color:var(--text)}
+.uc-card-head p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.uc-body{padding:20px 24px 24px}
+
+/* Dil sekmeleri */
+.uc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:18px 24px 0;padding:4px;background:#F1F3F5;border-radius:10px}
+.uc-tab{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 12px;border-radius:7px;font-size:14px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;transition:background .15s,color .15s,box-shadow .15s}
+.uc-tab:hover{color:var(--text)}
+.uc-tab.is-active{background:#fff;color:var(--text);font-weight:700;box-shadow:0 1px 3px rgba(17,24,39,.12);border-bottom-color:var(--accent,#C68A2D)}
+.uc-tab:focus-visible{outline:2px solid var(--accent,#C68A2D);outline-offset:2px}
+.uc-code{font-size:11px;font-weight:700;letter-spacing:.05em;padding:2px 6px;border-radius:4px;background:#E5E7EB;color:#4B5563}
+.uc-tab.is-active .uc-code{background:var(--accent-soft);color:var(--accent-dark)}
+.uc-dot{display:none;width:7px;height:7px;border-radius:50%;background:var(--accent,#C68A2D)}
+.uc-tab.is-dirty .uc-dot{display:inline-block}
+.uc-tab.has-error .uc-dot{display:inline-block;background:var(--danger)}
+
+/* Form alanları */
+.uc-field{display:grid;gap:7px}
+.uc-field + .uc-field{margin-top:18px}
+.uc-label{font-size:13.5px;font-weight:600;color:var(--text)}
+.uc-req{color:var(--danger);margin-left:2px;cursor:help}
+.uc-opt{margin-left:8px;font-size:12.5px;font-weight:400;color:var(--muted)}
+.uc-input,.uc-textarea{width:100%;border:1px solid var(--line);border-radius:var(--radius-s,6px);background:#fff;color:var(--text);font:inherit;font-size:14px;padding:0 12px;transition:border-color .15s,box-shadow .15s}
+.uc-input{height:42px}
+.uc-textarea{min-height:140px;padding:10px 12px;line-height:1.55;resize:vertical}
+.uc-input:focus,.uc-textarea:focus{outline:none;border-color:#B8C0CA;box-shadow:0 0 0 3px rgba(198,138,45,.14)}
+.uc-field.is-invalid .uc-input,.uc-field.is-invalid .uc-textarea{border-color:var(--danger)}
+.uc-hint{margin:0;font-size:12.5px;color:var(--muted)}
+.uc-error{margin:0;font-size:12.5px;color:var(--danger-tx)}
+
+/* Açık/Kapalı anahtarı */
+.uc-switch-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-s,6px)}
+.uc-switch-row b{display:block;font-size:14px;font-weight:600}
+.uc-switch-row span.uc-hint{display:block;margin-top:2px}
+.uc-switch{position:relative;width:44px;height:25px;flex:none}
+.uc-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.uc-switch i{position:absolute;inset:0;border-radius:999px;background:#D1D5DB;transition:background .15s}
+.uc-switch i::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.uc-switch input:checked + i{background:var(--accent,#C68A2D)}
+.uc-switch input:checked + i::after{transform:translateX(19px)}
+.uc-switch input:focus-visible + i{outline:2px solid var(--accent,#C68A2D);outline-offset:2px}
+
+/* Alt işlem çubuğu */
+.uc-actions{position:sticky;bottom:16px;z-index:5;display:flex;align-items:center;gap:12px;margin-top:20px;padding:14px 18px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:var(--radius,10px);box-shadow:var(--shadow,0 6px 16px rgba(17,24,39,.08));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.uc-unsaved{display:inline-flex;align-items:center;gap:8px;margin:0 auto 0 0;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent-dark);font-size:13px;font-weight:600}
+.uc-unsaved svg{width:15px;height:15px;flex:none}
+.uc-actions .btn:disabled{opacity:.5;cursor:not-allowed}
+.uc-actions .btn-accent:disabled:hover{background:var(--accent,#C68A2D)}
+
+/* Önizleme */
+.uc-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px}
+.uc-preview-head h2{margin:0;font-size:15.5px;font-weight:700}
+.uc-chip{font-size:11.5px;font-weight:700;letter-spacing:.05em;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-dark)}
+.uc-media{position:relative;aspect-ratio:16/10;background:#EEF1F5;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.uc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.uc-media-state{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;padding:16px;text-align:center;color:var(--muted);font-size:13.5px}
+.uc-media-state svg{width:30px;height:30px;opacity:.7}
+.uc-media[data-state="ready"] .uc-media-state{display:none}
+.uc-media:not([data-state="ready"]) img{display:none}
+.uc-media[data-state="invalid"] .uc-media-state,.uc-media[data-state="error"] .uc-media-state{color:var(--danger-tx)}
+.uc-media[data-state="loading"] .uc-media-state svg{animation:uc-pulse 1s ease-in-out infinite}
+@@keyframes uc-pulse{50%{opacity:.25}}
+.uc-pv-body{padding:18px 20px 22px}
+.uc-pv-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.uc-pv-top h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.uc-pv-country{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:14px;color:var(--muted)}
+.uc-pv-country svg{width:15px;height:15px;flex:none}
+.uc-pv-desc{margin:14px 0 0;font-size:14px;line-height:1.6;color:#374151;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.is-placeholder{color:#9CA3AF!important;font-weight:500}
+.uc-status{flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:#EBEFF3;color:#3C4F61}
+.uc-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.uc-status.is-active{background:var(--success-bg,#E8F6EF);color:var(--success-tx,#16774D)}
+
+/* Tehlikeli işlem */
+.uc-danger{border-color:#F2C4C2}
+.uc-danger-body{padding:18px 20px 20px}
+.uc-danger h2{display:flex;align-items:center;gap:8px;margin:0;font-size:15.5px;font-weight:700;color:var(--danger-tx)}
+.uc-danger h2 svg{width:18px;height:18px;flex:none}
+.uc-danger p{margin:8px 0 16px;font-size:13.5px;line-height:1.55;color:#4B5563}
+
+@@media (max-width:1100px){
+  .uc-layout{grid-template-columns:1fr}
+  .uc-side{position:static}
+}
+@@media (max-width:760px){
+  .uc-card-head,.uc-body{padding-left:16px;padding-right:16px}
+  .uc-tabs{margin-left:16px;margin-right:16px}
+  .uc-tab{padding:0 6px;font-size:13px;gap:6px}
+  .uc-tab-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .uc-actions{flex-wrap:wrap}
+  .uc-unsaved{flex:1 1 100%}
+  .uc-actions .btn{flex:1}
+}
+@@media (prefers-reduced-motion:reduce){.uc-media[data-state="loading"] .uc-media-state svg{animation:none}}
+</style>
+
+<div class="uc-page">
+
+    <section class="page-head">
+        <div>
+            <h1>@T["AdminCityUpdateHeading"]</h1>
+            <p>@T["AdminCityUpdateDescription"]</p>
+        </div>
+
+        <div class="page-actions">
+            <a asp-action="CityList" class="btn btn-ghost">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+                @T["AdminCityUpdateBackToList"]
+            </a>
+        </div>
+    </section>
+
+    <div class="uc-layout">
+
+        <!-- ============ SOL: FORM ============ -->
+        <form id="ucForm" asp-action="UpdateCity" method="post" autocomplete="off" novalidate>
+
+            <input asp-for="CityId" type="hidden" />
+
+            <!-- Dil bazlı bilgiler -->
+            <section class="uc-card">
+                <header class="uc-card-head">
+                    <h2>@T["AdminCityUpdateInformation"]</h2>
+                    <p>@T["AdminCityUpdateTranslationsHint"]</p>
+                </header>
+
+                <div class="uc-tabs" role="tablist" aria-label="@T["AdminCityUpdateLanguageSelection"]">
+                    <button type="button" class="uc-tab is-active" role="tab" id="uc-tab-tr" data-uc-tab="tr" aria-controls="uc-panel-tr" aria-selected="true" tabindex="0">
+                        <span class="uc-code">TR</span><span class="uc-tab-name">@T["AdminCityUpdateTurkish"]</span><i class="uc-dot" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="uc-tab" role="tab" id="uc-tab-en" data-uc-tab="en" aria-controls="uc-panel-en" aria-selected="false" tabindex="-1">
+                        <span class="uc-code">EN</span><span class="uc-tab-name">@T["AdminCityUpdateEnglish"]</span><i class="uc-dot" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="uc-tab" role="tab" id="uc-tab-de" data-uc-tab="de" aria-controls="uc-panel-de" aria-selected="false" tabindex="-1">
+                        <span class="uc-code">DE</span><span class="uc-tab-name">@T["AdminCityUpdateGerman"]</span><i class="uc-dot" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="uc-body">
+
+                    <!-- Türkçe (zorunlu) -->
+                    <div class="uc-panel" role="tabpanel" id="uc-panel-tr" aria-labelledby="uc-tab-tr" data-uc-panel="tr">
+                        <div class="uc-field">
+                            <label asp-for="CityName" class="uc-label">@T["AdminCityUpdateCityName"]<span class="uc-req" title="@T["AdminCityUpdateRequiredField"]" aria-hidden="true">*</span></label>
+                            <input asp-for="CityName" class="uc-input" placeholder="@T["AdminCityUpdateCityNamePlaceholder"]" aria-required="true"
+                                   data-uc-track data-uc-required data-uc-lang="tr" data-uc-field="name" />
+                            <p class="uc-error" hidden></p>
+                        </div>
+
+                        <div class="uc-field">
+                            <label asp-for="CountryName" class="uc-label">@T["AdminCityUpdateCountry"]<span class="uc-req" title="@T["AdminCityUpdateRequiredField"]" aria-hidden="true">*</span></label>
+                            <input asp-for="CountryName" class="uc-input" placeholder="@T["AdminCityUpdateCountryPlaceholder"]" aria-required="true"
+                                   data-uc-track data-uc-required data-uc-lang="tr" data-uc-field="country" />
+                            <p class="uc-error" hidden></p>
+                        </div>
+
+                        <div class="uc-field">
+                            <label asp-for="Description" class="uc-label">@T["AdminCityUpdateDescriptionLabel"]<span class="uc-req" title="@T["AdminCityUpdateRequiredField"]" aria-hidden="true">*</span></label>
+                            <textarea asp-for="Description" class="uc-textarea" placeholder="@T["AdminCityUpdateDescriptionPlaceholder"]" aria-required="true"
+                                      data-uc-track data-uc-required data-uc-lang="tr" data-uc-field="desc"></textarea>
+                            <p class="uc-hint">@T["AdminCityUpdateDescriptionHint"]</p>
+                            <p class="uc-error" hidden></p>
+                        </div>
+                    </div>
+
+                    <!-- İngilizce (isteğe bağlı) -->
+                    <div class="uc-panel" role="tabpanel" id="uc-panel-en" aria-labelledby="uc-tab-en" data-uc-panel="en" hidden>
+                        <div class="uc-field">
+                            <label asp-for="CityNameEn" class="uc-label">@T["AdminCityUpdateCityName"]<span class="uc-opt">@T["AdminCityUpdateOptionalField"]</span></label>
+                            <input asp-for="CityNameEn" class="uc-input" placeholder="@T["AdminCityUpdateCityNamePlaceholder"]"
+                                   data-uc-track data-uc-lang="en" data-uc-field="name" />
+                        </div>
+
+                        <div class="uc-field">
+                            <label asp-for="CountryNameEn" class="uc-label">@T["AdminCityUpdateCountry"]<span class="uc-opt">@T["AdminCityUpdateOptionalField"]</span></label>
+                            <input asp-for="CountryNameEn" class="uc-input" placeholder="@T["AdminCityUpdateCountryPlaceholder"]"
+                                   data-uc-track data-uc-lang="en" data-uc-field="country" />
+                        </div>
+
+                        <div class="uc-field">
+                            <label asp-for="DescriptionEn" class="uc-label">@T["AdminCityUpdateDescriptionLabel"]<span class="uc-opt">@T["AdminCityUpdateOptionalField"]</span></label>
+                            <textarea asp-for="DescriptionEn" class="uc-textarea" placeholder="@T["AdminCityUpdateDescriptionPlaceholder"]"
+                                      data-uc-track data-uc-lang="en" data-uc-field="desc"></textarea>
+                            <p class="uc-hint">@T["AdminCityUpdateDescriptionHint"]</p>
+                        </div>
+                    </div>
+
+                    <!-- Almanca (isteğe bağlı) -->
+                    <div class="uc-panel" role="tabpanel" id="uc-panel-de" aria-labelledby="uc-tab-de" data-uc-panel="de" hidden>
+                        <div class="uc-field">
+                            <label asp-for="CityNameDe" class="uc-label">@T["AdminCityUpdateCityName"]<span class="uc-opt">@T["AdminCityUpdateOptionalField"]</span></label>
+                            <input asp-for="CityNameDe" class="uc-input" placeholder="@T["AdminCityUpdateCityNamePlaceholder"]"
+                                   data-uc-track data-uc-lang="de" data-uc-field="name" />
+                        </div>
+
+                        <div class="uc-field">
+                            <label asp-for="CountryNameDe" class="uc-label">@T["AdminCityUpdateCountry"]<span class="uc-opt">@T["AdminCityUpdateOptionalField"]</span></label>
+                            <input asp-for="CountryNameDe" class="uc-input" placeholder="@T["AdminCityUpdateCountryPlaceholder"]"
+                                   data-uc-track data-uc-lang="de" data-uc-field="country" />
+                        </div>
+
+                        <div class="uc-field">
+                            <label asp-for="DescriptionDe" class="uc-label">@T["AdminCityUpdateDescriptionLabel"]<span class="uc-opt">@T["AdminCityUpdateOptionalField"]</span></label>
+                            <textarea asp-for="DescriptionDe" class="uc-textarea" placeholder="@T["AdminCityUpdateDescriptionPlaceholder"]"
+                                      data-uc-track data-uc-lang="de" data-uc-field="desc"></textarea>
+                            <p class="uc-hint">@T["AdminCityUpdateDescriptionHint"]</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Ortak alanlar -->
+            <section class="uc-card">
+                <header class="uc-card-head">
+                    <h2>@T["AdminCityUpdateCommonSettings"]</h2>
+                </header>
+
+                <div class="uc-body">
+                    <div class="uc-field">
+                        <label asp-for="ImageUrl" class="uc-label">@T["AdminCityUpdateImageUrl"]<span class="uc-opt">@T["AdminCityUpdateOptionalField"]</span></label>
+                        <input asp-for="ImageUrl" type="text" inputmode="url" class="uc-input" placeholder="@T["AdminCityUpdateImageUrlPlaceholder"]"
+                               data-uc-track data-uc-image />
+                        <p class="uc-hint">@T["AdminCityUpdateImageHint"]</p>
+                        <p class="uc-error" hidden></p>
+                    </div>
+
+                    <div class="uc-switch-row">
+                        <div>
+                            <b>@T["AdminCityUpdatePublished"]</b>
+                            <span class="uc-hint">@T["AdminCityUpdatePublishedHint"]</span>
+                        </div>
+                        <label class="uc-switch">
+                            <input asp-for="IsActive" type="checkbox" role="switch" aria-label="@T["AdminCityUpdatePublished"]" data-uc-track data-uc-active />
+                            <i aria-hidden="true"></i>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alt işlem çubuğu -->
+            <div class="uc-actions">
+                <p class="uc-unsaved" id="ucUnsaved" role="status" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5M12 16h.01"/></svg>
+                    @T["AdminCityUpdateUnsavedChanges"]
+                </p>
+
+                <button type="button" class="btn btn-ghost" id="ucReset">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4.5v4h4"/></svg>
+                    @T["AdminCityUpdateReset"]
+                </button>
+
+                <button type="submit" class="btn btn-accent" id="ucSave" disabled>
+                    @T["AdminCityUpdateSaveChanges"]
+                </button>
+            </div>
+        </form>
+
+        <!-- ============ SAĞ: ÖNİZLEME + SİLME ============ -->
+        <aside class="uc-side">
+
+            <section class="uc-card" aria-label="@T["AdminCityUpdatePreview"]">
+                <div class="uc-preview-head">
+                    <h2>@T["AdminCityUpdatePreview"]</h2>
+                    <span class="uc-chip" id="ucPvLang">TR</span>
+                </div>
+
+                <div class="uc-media" id="ucMedia" data-state="empty">
+                    <img id="ucImg" alt="" />
+                    <div class="uc-media-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8 8.5"/></svg>
+                        <span id="ucMediaText" role="status"></span>
+                    </div>
+                </div>
+
+                <div class="uc-pv-body">
+                    <div class="uc-pv-top">
+                        <h3 id="ucPvName"></h3>
+                        <span class="uc-status" id="ucPvStatus"></span>
+                    </div>
+                    <p class="uc-pv-country">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11A6.5 6.5 0 0112 3.5 6.5 6.5 0 0118.5 10c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+                        <span id="ucPvCountry"></span>
+                    </p>
+                    <p class="uc-pv-desc" id="ucPvDesc"></p>
+                </div>
+            </section>
+
+            <section class="uc-card uc-danger">
+                <div class="uc-danger-body">
+                    <h2>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5L2.5 20h19L12 3.5zM12 10v4.5M12 17.5h.01"/></svg>
+                        @T["AdminCityUpdateDeleteCity"]
+                    </h2>
+                    <p>@T["AdminCityUpdateDeleteWarning"]</p>
+                    <a asp-action="DeleteCity" asp-route-id="@Model.CityId" class="btn btn-danger" id="ucDelete">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10.5 11v5.5M13.5 11v5.5"/></svg>
+                        @T["AdminCityUpdateDeleteButton"]
+                    </a>
+                </div>
+            </section>
+
+        </aside>
+    </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const MSG = {
+    invalidImage:  @Html.Raw(Json.Serialize(T["AdminCityUpdateInvalidImageUrl"].Value)),
+    imageLoading:  @Html.Raw(Json.Serialize(T["AdminCityUpdateImageLoading"].Value)),
+    imageError:    @Html.Raw(Json.Serialize(T["AdminCityUpdateImageLoadError"].Value)),
+    imageEmpty:    @Html.Raw(Json.Serialize(T["AdminCityUpdateImageUrlEmpty"].Value)),
+    requiredError: @Html.Raw(Json.Serialize(T["AdminCityUpdateRequiredError"].Value)),
+    deleteConfirm: @Html.Raw(Json.Serialize(T["AdminCityUpdateDeleteConfirm"].Value)),
+    namePh:        @Html.Raw(Json.Serialize(T["AdminCityUpdateCityNamePreview"].Value)),
+    countryPh:     @Html.Raw(Json.Serialize(T["AdminCityUpdateCountryPreview"].Value)),
+    descPh:        @Html.Raw(Json.Serialize(T["AdminCityUpdateDescriptionPreview"].Value)),
+    active:        @Html.Raw(Json.Serialize(T["AdminCityUpdateActive"].Value)),
+    inactive:      @Html.Raw(Json.Serialize(T["AdminCityUpdateInactive"].Value))
+  };
+
+  const $  = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  const form = $("#ucForm");
+  if (!form) return;
+
+  const tabs = $$("[data-uc-tab]", form);
+  const panels = $$("[data-uc-panel]", form);
+  const tracked = $$("[data-uc-track]", form);
+  const imageInput = $("[data-uc-image]", form);
+  const activeInput = $("[data-uc-active]", form);
+  const saveBtn = $("#ucSave");
+  const resetBtn = $("#ucReset");
+  const unsavedNote = $("#ucUnsaved");
+  const media = $("#ucMedia");
+  const mediaText = $("#ucMediaText");
+  const img = $("#ucImg");
+
+  let lang = "tr";
+  let submitting = false;
+  let allowLeave = false;
+
+  /* ---------- Değişiklik takibi ---------- */
+  const snapshot = el => el.type === "checkbox" ? el.checked : el.value;
+  const initial = new Map(tracked.map(el => [el, snapshot(el)]));
+  const changed = el => snapshot(el) !== initial.get(el);
+  const isDirty = () => tracked.some(changed);
+
+  function refreshDirty() {
+    const dirty = isDirty();
+    saveBtn.disabled = !dirty;
+    unsavedNote.hidden = !dirty;
+    tabs.forEach(tab => {
+      const panel = panels.find(p => p.dataset.ucPanel === tab.dataset.ucTab);
+      tab.classList.toggle("is-dirty", $$("[data-uc-track]", panel).some(changed));
+    });
+  }
+
+  /* ---------- Hata gösterimi ---------- */
+  function setInvalid(el, bad, msg = "") {
+    const wrap = el.closest(".uc-field");
+    wrap.classList.toggle("is-invalid", bad);
+    el.setAttribute("aria-invalid", String(bad));
+    const err = $(".uc-error", wrap);
+    err.textContent = bad ? msg : "";
+    err.hidden = !bad;
+
+    const panel = el.closest("[data-uc-panel]");
+    if (panel) {
+      const tab = tabs.find(t => t.dataset.ucTab === panel.dataset.ucPanel);
+      tab.classList.toggle("has-error", !!$(".is-invalid", panel));
+    }
+  }
+
+  /* ---------- Dil sekmeleri ---------- */
+  const field = (code, name) => form.querySelector(`[data-uc-lang="${code}"][data-uc-field="${name}"]`);
+
+  function activate(code, focusTab = false) {
+    lang = code;
+    tabs.forEach(tab => {
+      const on = tab.dataset.ucTab === code;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (on && focusTab) tab.focus();
+    });
+    panels.forEach(panel => { panel.hidden = panel.dataset.ucPanel !== code; });
+    updatePreview();
+  }
+
+  tabs.forEach(tab => tab.addEventListener("click", () => activate(tab.dataset.ucTab)));
+
+  $(".uc-tabs", form).addEventListener("keydown", e => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    let next = null;
+    if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
+    else if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = tabs.length - 1;
+    if (next !== null) { e.preventDefault(); activate(tabs[next].dataset.ucTab, true); }
+  });
+
+  /* ---------- Canlı önizleme (metin) ---------- */
+  const fill = (el, value, placeholder) => {
+    el.textContent = value || placeholder;
+    el.classList.toggle("is-placeholder", !value);
+  };
+
+  function updatePreview() {
+    const name = field(lang, "name").value.trim();
+    const country = field(lang, "country").value.trim();
+    const desc = field(lang, "desc").value.trim();
+
+    fill($("#ucPvName"), name, MSG.namePh);
+    fill($("#ucPvCountry"), country, MSG.countryPh);
+    fill($("#ucPvDesc"), desc, MSG.descPh);
+    img.alt = name;
+    $("#ucPvLang").textContent = lang.toUpperCase();
+
+    const status = $("#ucPvStatus");
+    status.textContent = activeInput.checked ? MSG.active : MSG.inactive;
+    status.classList.toggle("is-active", activeInput.checked);
+  }
+
+  /* ---------- Görsel önizleme ---------- */
+  let imgToken = 0;
+  let imgTimer;
+
+  function isValidImageUrl(value) {
+    if (value.startsWith("/") && !value.startsWith("//")) return true;   // site içi yol
+    try {
+      const u = new URL(value);
+      return u.protocol === "http:" || u.protocol === "https:";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setMedia(state, text = "") {
+    media.dataset.state = state;
+    mediaText.textContent = text;
+  }
+
+  function loadImage() {
+    const value = imageInput.value.trim();
+    const token = ++imgToken;
+
+    if (!value) {
+      img.removeAttribute("src");
+      setInvalid(imageInput, false);
+      setMedia("empty", MSG.imageEmpty);
+      return;
+    }
+
+    if (!isValidImageUrl(value)) {
+      img.removeAttribute("src");
+      setInvalid(imageInput, true, MSG.invalidImage);
+      setMedia("invalid", MSG.invalidImage);
+      return;
+    }
+
+    setInvalid(imageInput, false);
+    setMedia("loading", MSG.imageLoading);
+
+    const probe = new Image();
+    probe.onload = () => {
+      if (token !== imgToken) return;
+      img.src = value;
+      setMedia("ready");
+    };
+    probe.onerror = () => {
+      if (token !== imgToken) return;
+      img.removeAttribute("src");
+      setMedia("error", MSG.imageError);
+    };
+    probe.src = value;
+  }
+
+  function onImageInput() {
+    clearTimeout(imgTimer);
+    const value = imageInput.value.trim();
+    if (value && isValidImageUrl(value)) setMedia("loading", MSG.imageLoading);
+    imgTimer = setTimeout(loadImage, 350);
+  }
+
+  /* ---------- Form olayları ---------- */
+  function onChange(e) {
+    const el = e.target;
+    if (el.matches("[data-uc-required]") && el.value.trim()) setInvalid(el, false);
+    if (el === imageInput) onImageInput();
+    updatePreview();
+    refreshDirty();
+  }
+  form.addEventListener("input", onChange);
+  form.addEventListener("change", onChange);
+
+  resetBtn.addEventListener("click", () => {
+    tracked.forEach(el => {
+      if (el.type === "checkbox") el.checked = initial.get(el);
+      else el.value = initial.get(el);
+    });
+    $$(".uc-field.is-invalid", form).forEach(wrap => {
+      const el = $("[data-uc-track]", wrap);
+      if (el) setInvalid(el, false);
+    });
+    clearTimeout(imgTimer);
+    loadImage();
+    updatePreview();
+    refreshDirty();
+  });
+
+  form.addEventListener("submit", e => {
+    let first = null;
+
+    $$("[data-uc-required]", form).forEach(el => {
+      const bad = !el.value.trim();
+      setInvalid(el, bad, MSG.requiredError);
+      if (bad && !first) first = el;
+    });
+
+    const url = imageInput.value.trim();
+    if (url && !isValidImageUrl(url)) {
+      setInvalid(imageInput, true, MSG.invalidImage);
+      if (!first) first = imageInput;
+    }
+
+    if (first) {
+      e.preventDefault();
+      const code = first.dataset.ucLang;
+      if (code) activate(code);
+      first.focus();
+      return;
+    }
+
+    submitting = true;
+  });
+
+  /* ---------- Silme onayı ---------- */
+  $("#ucDelete").addEventListener("click", e => {
+    if (!window.confirm(MSG.deleteConfirm)) {
+      e.preventDefault();
+      return;
+    }
+    allowLeave = true;   // onaylanan silmede "kaydedilmemiş değişiklik" uyarısı çıkmasın
+  });
+
+  /* ---------- Sayfadan ayrılma uyarısı ---------- */
+  window.addEventListener("beforeunload", e => {
+    if (isDirty() && !submitting && !allowLeave) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+
+  /* ---------- Başlat ---------- */
+  activate("tr");
+  loadImage();
+  refreshDirty();
+})();
+</script>

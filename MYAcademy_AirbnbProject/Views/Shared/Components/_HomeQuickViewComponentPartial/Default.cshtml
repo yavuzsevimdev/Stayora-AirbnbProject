@@ -1,0 +1,43 @@
+﻿@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<aside class="drawer"
+       id="drawer"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="drawerTitle"
+       aria-hidden="true"
+       data-quick-view-url="@Url.Action("QuickView", "Home")">
+
+    <div class="drawer-head">
+
+        <span>
+            @T["QuickViewSummary"]
+        </span>
+
+        <button class="icon-btn"
+                type="button"
+                id="drawerClose"
+                aria-label="@T["Close"]">
+
+            <svg class="icon">
+                <use href="#i-close" />
+            </svg>
+
+        </button>
+
+    </div>
+
+    <div class="drawer-scroll" id="drawerContent"></div>
+
+    <div class="drawer-foot" id="drawerFoot"></div>
+
+</aside>
+
+<div class="toast"
+     id="toast"
+     role="status"
+     aria-live="polite">
+</div>

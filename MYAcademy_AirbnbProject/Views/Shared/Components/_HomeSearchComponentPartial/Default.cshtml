@@ -1,0 +1,214 @@
+﻿@model MYAcademy_AirbnbProject.Models.HomeSearchViewModel
+
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+<div class="search-wrap">
+
+    <form class="search"
+          id="searchForm"
+          asp-controller="Explore"
+          asp-action="Index"
+          method="get"
+          role="search"
+          autocomplete="off"
+          data-search-dates-required="@T["SearchDatesRequired"]"
+          data-search-checkin-past="@T["SearchCheckInPast"]"
+          data-search-checkout-invalid="@T["SearchCheckOutInvalid"]"
+          data-search-max-nights="@T["SearchMaxNights"]">
+
+        <!-- Viyana şehir ID'si -->
+        <input type="hidden"
+               name="CityId"
+               value="@Model.CityId" />
+
+        <!-- NEREYE -->
+        <div class="field field-where" data-field>
+
+            <label for="qDistrict">
+                @T["WhereTo"]
+            </label>
+
+            <select id="qDistrict"
+                    name="DistrictIds"
+                    class="search-select">
+
+                <option value="">
+                    @T["AllVienna"]
+                </option>
+
+                @foreach (var district in Model.Districts)
+                {
+                    <option value="@district.DistrictId">
+                        @district.DistrictName
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+        <!-- GİRİŞ TARİHİ -->
+        <div class="field" data-field>
+
+            <label for="qIn">
+                @T["CheckInDate"]
+            </label>
+
+            <input id="qIn"
+                   name="CheckInDate"
+                   type="date"
+                   class="is-empty">
+
+        </div>
+
+        <!-- ÇIKIŞ TARİHİ -->
+        <div class="field" data-field>
+
+            <label for="qOut">
+                @T["CheckOutDate"]
+            </label>
+
+            <input id="qOut"
+                   name="CheckOutDate"
+                   type="date"
+                   class="is-empty">
+
+        </div>
+
+        <!-- MİSAFİR SAYISI -->
+        <div class="field field-guests" data-field>
+
+            <span class="field-label" id="guestLabel">
+                @T["Guests"]
+            </span>
+
+            <!-- ExploreController'a gönderilecek toplam misafir sayısı -->
+            <input type="hidden"
+                   id="guestCountInput"
+                   name="GuestCount"
+                   value="1">
+
+            <button type="button"
+                    class="guest-trigger"
+                    id="guestTrigger"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                    aria-controls="guestBox"
+                    data-guest-one="@T["OneGuest"]"
+                    data-guest-adult-singular="@T["GuestAdultSingularFormat"]"
+                    data-guest-adult-plural="@T["GuestAdultPluralFormat"]"
+                    data-guest-child-singular="@T["GuestChildSingularFormat"]"
+                    data-guest-child-plural="@T["GuestChildPluralFormat"]"
+                    data-guest-add="@T["AddGuests"]">
+
+                @T["OneGuest"]
+
+            </button>
+
+            <div class="popover guests"
+                 id="guestBox"
+                 role="dialog"
+                 aria-label="@T["GuestCountDialog"]">
+
+                <!-- YETİŞKİNLER -->
+                <div class="guest-row">
+
+                    <div>
+                        <strong>@T["Adults"]</strong>
+                        <span>@T["Age13AndAbove"]</span>
+                    </div>
+
+                    <div class="stepper">
+
+                        <button type="button"
+                                data-step="adults"
+                                data-dir="-1"
+                                aria-label="@T["DecreaseAdults"]"
+                                disabled>
+
+                            <svg class="icon icon-sm">
+                                <use href="#i-minus" />
+                            </svg>
+
+                        </button>
+
+                        <output id="adultsOut">1</output>
+
+                        <button type="button"
+                                data-step="adults"
+                                data-dir="1"
+                                aria-label="@T["IncreaseAdults"]">
+
+                            <svg class="icon icon-sm">
+                                <use href="#i-plus" />
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- ÇOCUKLAR -->
+                <div class="guest-row">
+
+                    <div>
+                        <strong>@T["Children"]</strong>
+                        <span>@T["Age2To12"]</span>
+                    </div>
+
+                    <div class="stepper">
+
+                        <button type="button"
+                                data-step="children"
+                                data-dir="-1"
+                                aria-label="@T["DecreaseChildren"]"
+                                disabled>
+
+                            <svg class="icon icon-sm">
+                                <use href="#i-minus" />
+                            </svg>
+
+                        </button>
+
+                        <output id="childrenOut">0</output>
+
+                        <button type="button"
+                                data-step="children"
+                                data-dir="1"
+                                aria-label="@T["IncreaseChildren"]">
+
+                            <svg class="icon icon-sm">
+                                <use href="#i-plus" />
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ARAMA BUTONU -->
+        <button class="search-btn" type="submit">
+
+            <svg class="icon">
+                <use href="#i-search" />
+            </svg>
+
+            @T["SearchStays"]
+
+        </button>
+
+    </form>
+
+    <p class="search-error"
+       id="searchError"
+       role="alert">
+    </p>
+
+</div>

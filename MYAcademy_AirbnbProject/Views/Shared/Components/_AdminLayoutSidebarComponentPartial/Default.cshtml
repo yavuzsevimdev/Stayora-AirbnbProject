@@ -1,0 +1,433 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@{
+    var adminName = User.Identity?.Name;
+
+    var displayAdminName = string.IsNullOrWhiteSpace(adminName)
+        ? T["AdminSidebarAdministratorFallback"].Value
+        : adminName;
+
+    var adminInitial = displayAdminName
+        .Substring(0, 1)
+        .ToUpper(CultureInfo.CurrentCulture);
+
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+    bool IsCurrentPage(string controller, params string[] actions)
+    {
+        return string.Equals(
+                   currentController,
+                   controller,
+                   StringComparison.OrdinalIgnoreCase)
+               && (actions.Length == 0 || actions.Any(action =>
+                   string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase)));
+    }
+}
+
+<aside class="sidebar"
+       id="sidebar"
+       aria-label="@T["AdminSidebarAriaLabel"]">
+
+    <!-- BRAND -->
+    <div class="sb-brand">
+
+        <svg viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <rect width="34" height="34" rx="8" fill="#F4F1EA" />
+
+            <path d="M9 18V12.5L13.5 8.5L18 12.5V18"
+                  stroke="#A66A2C" stroke-width="2" stroke-linejoin="round" />
+
+            <path d="M18 18V10.5L21.5 7.5L25 10.5V18"
+                  stroke="#16202A" stroke-width="2" stroke-linejoin="round" />
+
+            <path d="M7 22.5C9.5 21 11.5 21 14 22.5C16.5 24 18.5 24 21 22.5C23.5 21 25.5 21 27 22"
+                  stroke="#234A67" stroke-width="2" stroke-linecap="round" />
+
+            <path d="M7 27C9.5 25.5 11.5 25.5 14 27C16.5 28.5 18.5 28.5 21 27C23.5 25.5 25.5 25.5 27 26.5"
+                  stroke="#234A67" stroke-width="2" stroke-linecap="round" opacity=".55" />
+        </svg>
+
+        <div class="sb-brand-text">
+            <b>
+                Stayholm <em>@T["AdminSidebarBrandAdmin"]</em>
+            </b>
+            <span>@T["AdminSidebarBrandSubtitle"]</span>
+        </div>
+
+    </div>
+
+    <nav class="sb-nav">
+
+        <!-- GENEL -->
+        <div class="sb-group">
+
+            <span class="sb-label">@T["AdminSidebarGeneral"]</span>
+
+            <ul class="sb-list">
+                <li>
+                    <a asp-controller="Dashboard"
+                       asp-action="Index"
+                       class="sb-link"
+                       title="@T["AdminSidebarDashboard"]"
+                       aria-current="@(IsCurrentPage("Dashboard", "Index") ? "page" : null)">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linejoin="round">
+                            <rect x="3.5" y="3.5" width="7" height="8" rx="1.5" />
+                            <rect x="13.5" y="3.5" width="7" height="5" rx="1.5" />
+                            <rect x="3.5" y="14.5" width="7" height="6" rx="1.5" />
+                            <rect x="13.5" y="11.5" width="7" height="9" rx="1.5" />
+                        </svg>
+
+                        <span>@T["AdminSidebarDashboard"]</span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+
+        <!-- REZERVASYON YÖNETİMİ -->
+        <div class="sb-group">
+
+            <span class="sb-label">@T["AdminSidebarReservationManagement"]</span>
+
+            <ul class="sb-list">
+
+                <li>
+                    <a asp-controller="Reservation"
+                       asp-action="ReservationList"
+                       class="sb-link"
+                       title="@T["AdminSidebarReservationList"]"
+                       aria-current="@(IsCurrentPage("Reservation", "ReservationList", "ReservationDetail", "UpdateReservationStatus") ? "page" : null)">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="3.5" width="16" height="17" rx="2" />
+                            <path d="M8 8h8M8 12h8M8 16h5" />
+                        </svg>
+
+                        <span>@T["AdminSidebarReservationList"]</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Reservation"
+                       asp-action="ReservationCalendar"
+                       class="sb-link"
+                       title="@T["AdminSidebarReservationCalendar"]"
+                       aria-current="@(IsCurrentPage("Reservation", "ReservationCalendar") ? "page" : null)">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3.5" y="5" width="17" height="16" rx="2" />
+                            <path d="M7.5 3v4M16.5 3v4M3.5 10h17M8 14h3M8 17h3M14 14h2" />
+                        </svg>
+
+                        <span>@T["AdminSidebarReservationCalendar"]</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Reservation"
+                       asp-action="CreateReservation"
+                       class="sb-link"
+                       title="@T["AdminSidebarCreateReservation"]"
+                       aria-current="@(IsCurrentPage("Reservation", "CreateReservation") ? "page" : null)">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3.5" y="5" width="17" height="16" rx="2" />
+                            <path d="M7.5 3v4M16.5 3v4M3.5 10h17M12 13v5M9.5 15.5h5" />
+                        </svg>
+
+                        <span>@T["AdminSidebarCreateReservation"]</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+        <!-- KONAKLAMA YÖNETİMİ -->
+        <div class="sb-group">
+
+            <span class="sb-label">@T["AdminSidebarAccommodationManagement"]</span>
+
+            <ul class="sb-list">
+
+                <li>
+                    <a asp-controller="House"
+                       asp-action="HouseList"
+                       class="sb-link"
+                       title="@T["AdminSidebarAccommodations"]"
+                       aria-current="@(IsCurrentPage("House", "HouseList", "CreateHouse", "UpdateHouse", "DeleteHouse") ? "page" : null)">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 11 12 4l9 7M5 10v10h14V10M9 20v-6h6v6" />
+                        </svg>
+
+                        <span>@T["AdminSidebarAccommodations"]</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="House"
+                       asp-action="FeaturedHouseList"
+                       class="sb-link"
+                       title="@T["AdminSidebarFeaturedManagement"]"
+                       aria-current="@(IsCurrentPage("House", "FeaturedHouseList", "UpdateFeaturedStatus", "UpdatePublishStatus") ? "page" : null)">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" />
+                        </svg>
+
+                        <span>@T["AdminSidebarFeaturedManagement"]</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Category"
+                       asp-action="CategoryList"
+                       class="sb-link"
+                       title="@T["AdminSidebarCategories"]"
+                       aria-current="@(IsCurrentPage("Category", "CategoryList", "CreateCategory", "UpdateCategory", "DeleteCategory") ? "page" : null)">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+                            <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+                            <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+                            <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+                        </svg>
+
+                        <span>@T["AdminSidebarCategories"]</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="City"
+                       asp-action="CityList"
+                       class="sb-link"
+                       title="@T["AdminSidebarCities"]"
+                       aria-current="@(IsCurrentPage("City", "CityList", "CreateCity", "UpdateCity", "DeleteCity") ? "page" : null)">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 20h18M5 20V8l6-4v16M11 20V11l8-3v12" />
+                            <path d="M7.5 10.5h.01M7.5 14h.01M14.5 12.5h.01M17 11.5h.01M14.5 16h.01M17 15h.01" />
+                        </svg>
+
+                        <span>@T["AdminSidebarCities"]</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="District"
+                       asp-action="DistrictList"
+                       class="sb-link"
+                       title="@T["AdminSidebarDistricts"]"
+                       aria-current="@(IsCurrentPage("District", "DistrictList", "CreateDistrict", "UpdateDistrict", "DeleteDistrict", "ToggleDistrictStatus") ? "page" : null)">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 21s-6.5-5.8-6.5-11A6.5 6.5 0 0112 3.5 6.5 6.5 0 0118.5 10c0 5.2-6.5 11-6.5 11z" />
+                            <circle cx="12" cy="10" r="2.3" />
+                        </svg>
+
+                        <span>@T["AdminSidebarDistricts"]</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="District"
+                       asp-action="DistrictReport"
+                       class="sb-link"
+                       title="@T["AdminSidebarRegionalPerformance"]"
+                       aria-current="@(IsCurrentPage("District", "DistrictReport") ? "page" : null)">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+                        </svg>
+
+                        <span>@T["AdminSidebarRegionalPerformance"]</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Amenity"
+                       asp-action="AmenityList"
+                       class="sb-link"
+                       title="@T["AdminSidebarAmenities"]"
+                       aria-current="@(IsCurrentPage("Amenity", "AmenityList", "CreateAmenity", "UpdateAmenity", "DeleteAmenity") ? "page" : null)">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 12h16M12 4v16M6.5 6.5l11 11M17.5 6.5l-11 11" />
+                            <circle cx="12" cy="12" r="9" />
+                        </svg>
+
+                        <span>@T["AdminSidebarAmenities"]</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+        <!-- MÜŞTERİ VE DEĞERLENDİRME YÖNETİMİ -->
+        <div class="sb-group">
+
+            <span class="sb-label">@T["AdminSidebarCustomerManagement"]</span>
+
+            <ul class="sb-list">
+
+                <li>
+                    <a asp-controller="AppUser"
+                       asp-action="AppUserList"
+                       class="sb-link"
+                       title="@T["AdminSidebarCustomers"]"
+                       aria-current="@(IsCurrentPage("AppUser", "AppUserList", "CreateAppUser", "UpdateCustomerStatus") ? "page" : null)">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="8" r="3.3" />
+                            <path d="M3 19.5c.9-3.1 3.2-4.8 6-4.8s5.1 1.7 6 4.8M16 4.9a3.2 3.2 0 010 6.2M18.3 14.8c1.5.7 2.4 2.2 2.8 4.7" />
+                        </svg>
+
+                        <span>@T["AdminSidebarCustomers"]</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Review"
+                       asp-action="ReviewList"
+                       class="sb-link"
+                       title="@T["AdminSidebarReviewList"]"
+                       aria-current="@(IsCurrentPage("Review", "ReviewList", "CreateReview", "DeleteReview", "UpdateReviewStatus") ? "page" : null)">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M8 5h12M8 10h12M8 15h12M8 20h12" />
+                            <circle cx="4" cy="5" r=".8" fill="currentColor" />
+                            <circle cx="4" cy="10" r=".8" fill="currentColor" />
+                            <circle cx="4" cy="15" r=".8" fill="currentColor" />
+                            <circle cx="4" cy="20" r=".8" fill="currentColor" />
+                        </svg>
+
+                        <span>@T["AdminSidebarReviewList"]</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+        <!-- SİSTEM -->
+        <div class="sb-group">
+
+            <span class="sb-label">@T["AdminSidebarSystem"]</span>
+
+            <ul class="sb-list">
+
+                <li>
+                    <a href="#"
+                       class="sb-link"
+                       data-soon
+                       title="@T["AdminSidebarSettings"]">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3" />
+                            <path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" />
+                        </svg>
+
+                        <span>@T["AdminSidebarSettings"]</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="sb-link"
+                       title="@T["AdminSidebarViewSite"]">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z" />
+                        </svg>
+
+                        <span>@T["AdminSidebarViewSite"]</span>
+                    </a>
+                </li>
+
+                <li>
+                    <form asp-controller="AdminAuth"
+                          asp-action="Logout"
+                          method="post"
+                          class="sb-logout-form">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="sb-link is-danger"
+                                id="logoutBtn"
+                                title="@T["AdminSidebarLogout"]">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14.5 4H18a2 2 0 012 2v12a2 2 0 01-2 2h-3.5M10 16.5L5.5 12 10 7.5M5.5 12H15" />
+                            </svg>
+
+                            <span>@T["AdminSidebarLogout"]</span>
+                        </button>
+
+                    </form>
+                </li>
+
+            </ul>
+        </div>
+
+    </nav>
+
+    <!-- YÖNETİCİ PROFİLİ -->
+    <div class="sb-foot">
+
+        <div class="sb-profile" title="@displayAdminName">
+
+            <span class="avatar" aria-hidden="true">
+                @adminInitial
+            </span>
+
+            <div class="sb-profile-text">
+                <b>@displayAdminName</b>
+                <span>@T["AdminSidebarSystemAdministrator"]</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>

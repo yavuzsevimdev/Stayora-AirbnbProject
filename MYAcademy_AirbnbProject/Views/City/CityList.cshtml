@@ -1,0 +1,447 @@
+﻿@using MYAcademy_AirbnbProject.Dtos.CityDtos
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+@model List<ResultCityDto>
+
+@{
+    ViewData["Title"] = T["AdminCityListPageTitle"];
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    // Model null gelirse sayfa patlamasın
+    var cities = Model ?? new List<ResultCityDto>();
+    var activeCount = cities.Count(x => x.IsActive);
+    var countryCount = cities
+        .Where(x => !string.IsNullOrWhiteSpace(x.CountryName))
+        .Select(x => x.CountryName.Trim())
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .Count();
+
+    var rowNo = 0;
+}
+
+
+
+<style>
+    /* =====================================================================
+               [CSS] CityList — sadece bu sayfaya ait stiller
+               (Genel .card, .btn, .table, .badge vb. layout CSS'inden gelir)
+               ===================================================================== */
+    .ct-table {
+        min-width: 780px
+    }
+
+        .ct-table .c-no {
+            width: 64px;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums
+        }
+
+        .ct-table .c-act {
+            width: 1%;
+            white-space: nowrap
+        }
+
+    .ct-city {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0
+    }
+
+    /* Şehir görseli küçük resmi */
+    .ct-thumb {
+        position: relative;
+        width: 56px;
+        height: 42px;
+        border-radius: 8px;
+        overflow: hidden;
+        flex: none;
+        background: #F1F3F6;
+        color: #A0A7B2;
+        display: grid;
+        place-items: center
+    }
+
+        .ct-thumb img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .ct-thumb svg {
+            width: 20px;
+            height: 20px
+        }
+
+    .ct-city b {
+        display: block;
+        font-weight: 600
+    }
+
+    .ct-country {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 12.5px;
+        color: var(--muted)
+    }
+
+        .ct-country svg {
+            width: 13px;
+            height: 13px;
+            flex: none
+        }
+
+    .ct-desc {
+        color: #4B5563;
+        max-width: 420px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden
+    }
+
+    .ct-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px
+    }
+
+    .ct-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 34px;
+        padding: 0 12px;
+        border-radius: var(--radius-s);
+        border: 1px solid var(--line);
+        background: #fff;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text);
+        white-space: nowrap;
+        transition: background .15s,border-color .15s,color .15s
+    }
+
+        .ct-btn svg {
+            width: 16px;
+            height: 16px
+        }
+
+        .ct-btn:hover {
+            border-color: #C9CED6;
+            background: #FAFBFC
+        }
+
+        .ct-btn.is-danger {
+            color: var(--danger-tx);
+            border-color: #F2C4C2
+        }
+
+            .ct-btn.is-danger:hover {
+                background: var(--danger-bg);
+                border-color: var(--danger)
+            }
+
+    /* Arama kutusu */
+    .ct-tools {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--line)
+    }
+
+    .ct-search {
+        position: relative;
+        flex: 1;
+        max-width: 320px
+    }
+
+        .ct-search svg {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 17px;
+            height: 17px;
+            color: var(--muted);
+            pointer-events: none
+        }
+
+        .ct-search input {
+            width: 100%;
+            height: 38px;
+            padding: 0 12px 0 36px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-s);
+            background: #fff;
+            font: inherit;
+            font-size: 14px;
+            color: var(--text)
+        }
+
+            .ct-search input:focus {
+                outline: none;
+                border-color: var(--accent-dark);
+                box-shadow: 0 0 0 3px var(--accent-soft)
+            }
+
+    .ct-stats {
+        margin-left: auto;
+        font-size: 13px;
+        color: var(--muted);
+        white-space: nowrap
+    }
+
+        .ct-stats b {
+            color: var(--text);
+            font-weight: 600
+        }
+
+    .ct-empty {
+        padding: 40px 20px !important;
+        text-align: center;
+        color: var(--muted)
+    }
+
+        .ct-empty a {
+            color: var(--accent-dark);
+            font-weight: 600
+        }
+
+    .ct-foot {
+        padding: 14px 20px;
+        border-top: 1px solid var(--line);
+        font-size: 13.5px;
+        color: var(--muted)
+    }
+
+        .ct-foot b {
+            color: var(--text);
+            font-weight: 600
+        }
+
+    @@media (max-width:760px) {
+        .ct-table {
+            min-width: 0
+        }
+
+            .ct-table tbody tr {
+                grid-template-columns: 1fr auto
+            }
+
+            .ct-table td.c-no {
+                display: none
+            }
+
+            .ct-table td.c-city {
+                grid-column: 1
+            }
+
+            .ct-table td.c-status {
+                grid-column: 2;
+                grid-row: 1;
+                align-self: center
+            }
+
+            .ct-table td.c-desc, .ct-table td.c-act, .ct-table td.ct-empty {
+                grid-column: 1/-1;
+                grid-row: auto
+            }
+
+        .ct-tools {
+            flex-wrap: wrap;
+            padding: 12px 14px
+        }
+
+        .ct-search {
+            max-width: none;
+            flex-basis: 100%
+        }
+
+        .ct-stats {
+            margin-left: 0
+        }
+
+        .ct-actions {
+            justify-content: stretch
+        }
+
+        .ct-btn {
+            flex: 1;
+            justify-content: center
+        }
+
+        .ct-foot {
+            padding: 12px 14px
+        }
+    }
+</style>
+
+<!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
+<section class="page-head">
+    <div>
+        <h1>@T["AdminCityListHeading"]</h1>
+        <p>@T["AdminCityListDescription"]</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn btn-accent" asp-action="CreateCity">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+            @T["AdminCityListCreate"]
+        </a>
+    </div>
+</section>
+
+<!-- ▼▼▼ Şehir tablosu ▼▼▼ -->
+<section class="card" aria-labelledby="cityTableTitle">
+    <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
+        <h2 id="cityTableTitle">
+            @T["AdminCityListAllCities"] <span class="count-chip">@cities.Count</span>
+        </h2>
+        <span class="meta">@T["AdminCityListSortByRegistration"]</span>
+    </div>
+
+    @if (cities.Any())
+    {
+        <div class="ct-tools">
+            <label class="ct-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
+                <input type="search" id="citySearch"
+                       placeholder="@T["AdminCityListSearchPlaceholder"]"
+                       aria-label="@T["AdminCityListSearchAriaLabel"]"
+                       autocomplete="off" />
+            </label>
+            <span class="ct-stats">
+                <b>@activeCount</b> @T["AdminCityListActive"] ·
+                <b>@countryCount</b> @T["AdminCityListCountry"]
+            </span>
+        </div>
+    }
+
+    <div class="table-wrap">
+        <table class="table ct-table">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">@T["AdminCityListCity"]</th>
+                    <th scope="col">@T["AdminCityListDescriptionColumn"]</th>
+                    <th scope="col">@T["AdminCityListStatus"]</th>
+                    <th scope="col" class="t-right">@T["AdminCityListActions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!cities.Any())
+                {
+                    <tr>
+                        <td class="ct-empty" colspan="5">
+                            @T["AdminCityListEmptyMessage"]
+                            <a asp-action="CreateCity">@T["AdminCityListCreateFirst"]</a>.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in cities)
+                    {
+                        rowNo++;
+                        var hasImg = !string.IsNullOrWhiteSpace(item.ImageUrl);
+                        <tr data-search="@($"{item.CityName} {item.CountryName}")">
+                            <td class="c-no">@rowNo</td>
+                            <td class="c-city" data-label="@T["AdminCityListCity"]">
+                                <div class="ct-city">
+                                    <span class="ct-thumb">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M20.5 15.5l-4.5-4.5-8 8.5" /></svg>
+                                        @if (hasImg)
+                                        {
+                                            <img src="@item.ImageUrl" alt="@item.CityName" loading="lazy" onerror="this.remove()" />
+                                        }
+                                    </span>
+                                    <div>
+                                        <b>@item.CityName</b>
+                                        <span class="ct-country">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></svg>
+                                            @(string.IsNullOrWhiteSpace(item.CountryName) ? "—" : item.CountryName)
+                                        </span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="c-desc" data-label="@T["AdminCityListDescriptionColumn"]">
+                                <div class="ct-desc" title="@item.Description">
+                                    @(string.IsNullOrWhiteSpace(item.Description) ? "—" : item.Description)
+                                </div>
+                            </td>
+                            <td class="c-status" data-label="@T["AdminCityListStatus"]">
+                                @if (item.IsActive)
+                                {
+                                    <span class="badge b-ok">@T["AdminCityListActive"]</span>
+                                }
+                                else
+                                {
+                                    <span class="badge b-done">@T["AdminCityListInactive"]</span>
+                                }
+                            </td>
+                            <td class="c-act">
+                                <div class="ct-actions">
+                                    <a class="ct-btn" asp-action="UpdateCity" asp-route-id="@item.CityId">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.8 2.8 0 00-4-4L4 16v4zM13.5 6.5l4 4" /></svg>
+                                        @T["AdminCityListEdit"]
+                                    </a>
+                                    <a class="ct-btn is-danger" asp-action="DeleteCity" asp-route-id="@item.CityId" data-confirm="@item.CityName">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" /></svg>
+                                        @T["AdminCityListDelete"]
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    <tr id="noMatchRow" hidden>
+                        <td class="ct-empty" colspan="5">@T["AdminCityListNoSearchResults"]</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="ct-foot">
+        @T["AdminCityListTotal"] <b>@cities.Count</b> @T["AdminCityListCity"]
+    </div>
+</section>
+
+<script>
+    // Sil butonları: silmeden önce onay iste
+    document.querySelectorAll("[data-confirm]").forEach(function (a) {
+        a.addEventListener("click", function (e) {
+            var name = a.getAttribute("data-confirm");
+            if (!confirm(
+                '"' + name + ' ' + @Html.Raw(Json.Serialize(T["AdminCityListDeleteConfirm"].Value))
+            )) e.preventDefault();
+        });
+    });
+
+    // Arama: şehir adı veya ülkeye göre satırları filtrele
+    (function () {
+        var input = document.getElementById("citySearch");
+        if (!input) return;
+
+        var rows = document.querySelectorAll("tr[data-search]");
+        var noMatch = document.getElementById("noMatchRow");
+        var norm = function (s) {
+            return (s || "").toLocaleLowerCase("tr-TR").trim();
+        };
+
+        input.addEventListener("input", function () {
+            var q = norm(input.value), visible = 0;
+
+            rows.forEach(function (tr) {
+                var show = !q || norm(tr.getAttribute("data-search")).indexOf(q) !== -1;
+                tr.hidden = !show;
+                if (show) visible++;
+            });
+
+            noMatch.hidden = visible !== 0;
+        });
+    })();
+</script>

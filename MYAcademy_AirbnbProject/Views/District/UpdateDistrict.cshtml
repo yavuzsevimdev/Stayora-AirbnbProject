@@ -1,0 +1,190 @@
+﻿@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@model UpdateDistrictDto
+
+@{
+    ViewData["Title"] = T["AdminDistrictUpdatePageTitle"];
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="page-head">
+    <div>
+        <h1>@T["AdminDistrictUpdateHeading"]</h1>
+        <p>@Model.DistrictName - @T["AdminDistrictUpdateDescription"]</p>
+    </div>
+
+    <div class="page-actions">
+        <a asp-action="DistrictList" class="btn btn-ghost">
+            @T["AdminDistrictUpdateDistrictList"]
+        </a>
+    </div>
+</section>
+
+<form asp-action="UpdateDistrict" method="post" class="card">
+
+    <input type="hidden" asp-for="DistrictId" />
+
+    <div class="card-head">
+        <h2>@T["AdminDistrictUpdateInformation"]</h2>
+    </div>
+
+    <div style="padding:22px;display:grid;gap:18px">
+
+        <div asp-validation-summary="ModelOnly"
+             style="color:var(--danger)">
+        </div>
+
+        <div style="display:grid;gap:7px">
+            <label asp-for="CityId">@T["AdminDistrictUpdateCity"]</label>
+
+            <select asp-for="CityId"
+                    asp-items="ViewBag.Cities"
+                    class="select">
+
+                <option value="">@T["AdminDistrictUpdateSelectCity"]</option>
+
+            </select>
+
+            <span asp-validation-for="CityId"
+                  style="color:var(--danger)">
+            </span>
+        </div>
+
+        <div style="display:grid;gap:7px">
+            <h3>@T["AdminDistrictUpdateNameTranslations"]</h3>
+            <span style="font-size:13px;color:var(--muted)">
+                @T["AdminDistrictUpdateNameTranslationsDescription"]
+            </span>
+        </div>
+
+        <div style="display:grid;gap:7px">
+            <label asp-for="DistrictName">@T["AdminDistrictUpdateDistrictNameTr"]</label>
+            <input asp-for="DistrictName" class="input" />
+            <span asp-validation-for="DistrictName"
+                  style="color:var(--danger)">
+            </span>
+        </div>
+
+        <div style="display:grid;gap:7px">
+            <label asp-for="DistrictNameEn">@T["AdminDistrictUpdateDistrictNameEn"]</label>
+            <input asp-for="DistrictNameEn" class="input" />
+            <span asp-validation-for="DistrictNameEn"
+                  style="color:var(--danger)">
+            </span>
+        </div>
+
+        <div style="display:grid;gap:7px">
+            <label asp-for="DistrictNameDe">@T["AdminDistrictUpdateDistrictNameDe"]</label>
+            <input asp-for="DistrictNameDe" class="input" />
+            <span asp-validation-for="DistrictNameDe"
+                  style="color:var(--danger)">
+            </span>
+        </div>
+
+        <div style="display:grid;gap:7px">
+            <h3>@T["AdminDistrictUpdateDescriptionTranslations"]</h3>
+            <span style="font-size:13px;color:var(--muted)">
+                @T["AdminDistrictUpdateDescriptionTranslationsDescription"]
+            </span>
+        </div>
+
+        <div style="display:grid;gap:7px">
+            <label asp-for="Description">@T["AdminDistrictUpdateDescriptionTr"]</label>
+            <textarea asp-for="Description"
+                      class="input"
+                      style="height:100px;padding:10px">
+            </textarea>
+        </div>
+
+        <div style="display:grid;gap:7px">
+            <label asp-for="DescriptionEn">@T["AdminDistrictUpdateDescriptionEn"]</label>
+            <textarea asp-for="DescriptionEn"
+                      class="input"
+                      style="height:100px;padding:10px">
+            </textarea>
+        </div>
+
+        <div style="display:grid;gap:7px">
+            <label asp-for="DescriptionDe">@T["AdminDistrictUpdateDescriptionDe"]</label>
+            <textarea asp-for="DescriptionDe"
+                      class="input"
+                      style="height:100px;padding:10px">
+            </textarea>
+        </div>
+
+        <div style="display:grid;gap:7px">
+            <label asp-for="ImageUrl">@T["AdminDistrictUpdateImageUrl"]</label>
+            <input asp-for="ImageUrl" class="input" />
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+
+            <div style="display:grid;gap:7px">
+                <label asp-for="Latitude">
+                    @T["AdminDistrictUpdateLatitude"]
+                    <span style="font-weight:400;color:var(--muted)">
+                        (@T["AdminDistrictUpdateOptional"])
+                    </span>
+                </label>
+
+                <input asp-for="Latitude"
+                       type="text"
+                       inputmode="decimal"
+                       class="input"
+                       value="@(Model?.Latitude?.ToString(System.Globalization.CultureInfo.InvariantCulture))"
+                       placeholder="48.2082" />
+
+                <span asp-validation-for="Latitude"
+                      style="color:var(--danger)">
+                </span>
+            </div>
+
+            <div style="display:grid;gap:7px">
+                <label asp-for="Longitude">
+                    @T["AdminDistrictUpdateLongitude"]
+                    <span style="font-weight:400;color:var(--muted)">
+                        (@T["AdminDistrictUpdateOptional"])
+                    </span>
+                </label>
+
+                <input asp-for="Longitude"
+                       type="text"
+                       inputmode="decimal"
+                       class="input"
+                       value="@(Model?.Longitude?.ToString(System.Globalization.CultureInfo.InvariantCulture))"
+                       placeholder="16.3738" />
+
+                <span asp-validation-for="Longitude"
+                      style="color:var(--danger)">
+                </span>
+            </div>
+
+        </div>
+
+        <span style="font-size:12.5px;color:var(--muted);margin-top:-8px">
+            @T["AdminDistrictUpdateCoordinateHint"]
+        </span>
+
+        <div>
+            <label>
+                <input asp-for="IsActive" />
+                @T["AdminDistrictUpdateActiveDistrict"]
+            </label>
+        </div>
+
+    </div>
+
+    <div style="padding:16px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px">
+
+        <a asp-action="DistrictList" class="btn btn-ghost">
+            @T["AdminDistrictUpdateCancel"]
+        </a>
+
+        <button type="submit" class="btn btn-accent">
+            @T["AdminDistrictUpdateSave"]
+        </button>
+
+    </div>
+
+</form>

@@ -1,0 +1,355 @@
+﻿@using Microsoft.AspNetCore.Html
+@using Microsoft.Extensions.Localization
+@using MYAcademy_AirbnbProject.Dtos.CategoryDtos
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@model List<ResultCategoryDto>
+@{
+    ViewData["Title"] = T["AdminCategoryListPageTitle"].Value;
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+    ViewData["Breadcrumb"] = T["AdminCategoryListBreadcrumb"].Value;
+
+    var categories = Model ?? new List<ResultCategoryDto>();
+
+    // İkon anahtarı → SVG (CreateCategory sayfasındaki liste ile aynı anahtarlar)
+    var iconSvgs = new Dictionary<string, string>
+    {
+        ["home"] = "<path d='M3.5 11L12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5h4v5'/>",
+        ["beach"] = "<path d='M4 11a8 8 0 0116 0H4z'/><path d='M12 11v8.5M3 20.5c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0'/>",
+        ["mountain"] = "<path d='M2.5 19.5L9 8l4 7 2.5-4 6 8.5z'/><path d='M7.2 11.2L9 12.5l1.6-1.3'/>",
+        ["city"] = "<path d='M4 20.5V8h6v12.5M10 20.5V4h7v16.5M17 20.5V11h3.5v9.5M2.5 20.5h19M6.5 11h1M6.5 14h1M6.5 17h1M12.5 7h2M12.5 10h2M12.5 13h2M12.5 16h2'/>",
+        ["pool"] = "<path d='M8 15V5.5a2 2 0 014 0M16 15V5.5a2 2 0 00-4 0M8 9h8M8 12.5h8M3 18c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0'/>",
+        ["lake"] = "<path d='M3 9c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0M3 13.5c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0M3 18c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0'/>",
+        ["forest"] = "<path d='M12 3l5 7h-3l4 6H6l4-6H7l5-7zM12 16v5'/>",
+        ["historic"] = "<path d='M3 9.5L12 4l9 5.5M4.5 9.5h15M6 9.5v8M10 9.5v8M14 9.5v8M18 9.5v8M4.5 17.5h15M3.5 20.5h17'/>",
+        ["luxury"] = "<path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5z'/>",
+        ["family"] = "<circle cx='9' cy='8' r='3.3'/><path d='M3 19.5c.9-3.1 3.2-4.8 6-4.8s5.1 1.7 6 4.8M16 4.9a3.2 3.2 0 010 6.2M18.3 14.8c1.5.7 2.4 2.2 2.8 4.7'/>",
+        ["ski"] = "<path d='M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5L12 17.5l2.5 2'/>",
+        ["cabin"] = "<path d='M3 20.5L12 4l9 16.5zM9 20.5l3-5.5 3 5.5'/>"
+    };
+    // Kullanım: @Icon("beach") — bilinmeyen anahtar gelirse boş daire gösterilir
+    Func<string, IHtmlContent> Icon = key => Html.Raw(
+        "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>"
+        + (key != null && iconSvgs.ContainsKey(key) ? iconSvgs[key] : "<circle cx='12' cy='12' r='8' stroke-dasharray='2 3'/>")
+        + "</svg>");
+
+    var rowNo = 0;
+}
+
+<style>
+    /* =====================================================================
+               [CSS] CategoryList — sadece bu sayfaya ait stiller
+               (Genel .card, .btn, .table, .badge vb. layout CSS'inden gelir)
+               ===================================================================== */
+    .cl-table {
+        min-width: 760px
+    }
+
+        .cl-table .c-no {
+            width: 64px;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums
+        }
+
+        .cl-table .c-act {
+            width: 1%;
+            white-space: nowrap
+        }
+
+    .cl-cat {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0
+    }
+
+    .cl-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        flex: none
+    }
+
+        .cl-icon svg {
+            width: 20px;
+            height: 20px
+        }
+
+    .cl-cat b {
+        display: block;
+        font-weight: 600
+    }
+
+    .cl-cat small {
+        display: block;
+        font-size: 12.5px;
+        color: var(--muted);
+        font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace
+    }
+
+    .cl-desc {
+        color: #4B5563;
+        max-width: 420px
+    }
+
+    .cl-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px
+    }
+
+    .cl-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 34px;
+        padding: 0 12px;
+        border-radius: var(--radius-s);
+        border: 1px solid var(--line);
+        background: #fff;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text);
+        white-space: nowrap;
+        transition: background .15s,border-color .15s,color .15s
+    }
+
+        .cl-btn svg {
+            width: 16px;
+            height: 16px
+        }
+
+        .cl-btn:hover {
+            border-color: #C9CED6;
+            background: #FAFBFC
+        }
+
+        .cl-btn.is-danger {
+            color: var(--danger-tx);
+            border-color: #F2C4C2
+        }
+
+            .cl-btn.is-danger:hover {
+                background: var(--danger-bg);
+                border-color: var(--danger)
+            }
+
+    .cl-empty {
+        padding: 40px 20px !important;
+        text-align: center;
+        color: var(--muted)
+    }
+
+        .cl-empty a {
+            color: var(--accent-dark);
+            font-weight: 600
+        }
+
+    .cl-foot {
+        padding: 14px 20px;
+        border-top: 1px solid var(--line);
+        font-size: 13.5px;
+        color: var(--muted)
+    }
+
+        .cl-foot b {
+            color: var(--text);
+            font-weight: 600
+        }
+
+    @@media (max-width:760px) {
+        .cl-table {
+            min-width: 0
+        }
+
+            .cl-table tbody tr {
+                grid-template-columns: 1fr auto
+            }
+
+            .cl-table td.c-no {
+                display: none
+            }
+
+            .cl-table td.c-cat {
+                grid-column: 1
+            }
+
+            .cl-table td.c-status {
+                grid-column: 2;
+                grid-row: 1;
+                align-self: center
+            }
+
+            .cl-table td.c-desc, .cl-table td.c-act, .cl-table td.cl-empty {
+                grid-column: 1/-1;
+                grid-row: auto
+            }
+
+        .cl-actions {
+            justify-content: stretch
+        }
+
+        .cl-btn {
+            flex: 1;
+            justify-content: center
+        }
+
+        .cl-foot {
+            padding: 12px 14px
+        }
+    }
+</style>
+
+<!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
+<section class="page-head">
+    <div>
+        <h1>@T["AdminCategoryListHeading"]</h1>
+        <p>@T["AdminCategoryListDescription"]</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn btn-accent" asp-action="CreateCategory">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+            @T["AdminCategoryListCreate"]
+        </a>
+    </div>
+</section>
+
+<!-- ▼▼▼ Kategori tablosu ▼▼▼ -->
+<section class="card" aria-labelledby="categoryTableTitle">
+    <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
+        <h2 id="categoryTableTitle">
+            @T["AdminCategoryListAll"]
+            <span class="count-chip">@categories.Count</span>
+        </h2>
+        <span class="meta">@T["AdminCategoryListSortMeta"]</span>
+    </div>
+
+    <div class="table-wrap">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="card" style="padding:14px;color:var(--success)">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="card" style="padding:14px;color:var(--danger)">
+                @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <table class="table cl-table">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">@T["AdminCategoryListCategory"]</th>
+                    <th scope="col">@T["AdminCategoryListAccommodation"]</th>
+                    <th scope="col">@T["AdminCategoryListDescriptionColumn"]</th>
+                    <th scope="col">@T["AdminCategoryListStatus"]</th>
+                    <th scope="col" class="t-right">@T["AdminCategoryListActions"]</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (!categories.Any())
+                {
+                    <tr>
+                        <td class="cl-empty" colspan="5">
+                            @T["AdminCategoryListEmptyMessage"]
+                            <a asp-action="CreateCategory">@T["AdminCategoryListCreateFirst"]</a>.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in categories)
+                    {
+                        rowNo++;
+
+                        <tr>
+                            <td class="c-no">@rowNo</td>
+
+                            <td class="c-cat" data-label="@T["AdminCategoryListCategory"]">
+                                <div class="cl-cat">
+                                    <span class="cl-icon">@Icon(item.Icon)</span>
+                                    <div>
+                                        <b>@item.CategoryName</b>
+                                        <small>@(string.IsNullOrWhiteSpace(item.Icon) ? "—" : item.Icon)</small>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <strong>@item.HouseCount</strong>
+                                <small style="display:block;color:var(--muted)">
+                                    @T["AdminCategoryListPublishedCount", item.PublishedHouseCount]
+                                </small>
+                            </td>
+
+                            <td class="c-desc" data-label="@T["AdminCategoryListDescriptionColumn"]">
+                                <div class="cl-desc">
+                                    @(string.IsNullOrWhiteSpace(item.Description) ? "—" : item.Description)
+                                </div>
+                            </td>
+
+                            <td class="c-status" data-label="@T["AdminCategoryListStatus"]">
+                                @if (item.IsActive)
+                                {
+                                    <span class="badge b-ok">@T["AdminCategoryListActive"]</span>
+                                }
+                                else
+                                {
+                                    <span class="badge b-done">@T["AdminCategoryListInactive"]</span>
+                                }
+                            </td>
+
+                            <td class="c-act">
+                                <div class="cl-actions">
+                                    <a class="cl-btn"
+                                       asp-action="UpdateCategory"
+                                       asp-route-id="@item.CategoryId">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.8 2.8 0 00-4-4L4 16v4zM13.5 6.5l4 4" /></svg>
+                                        @T["AdminCategoryListEdit"]
+                                    </a>
+
+                                    <form asp-action="DeleteCategory"
+                                          method="post"
+                                          onsubmit="return confirm(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(T["AdminCategoryListDeleteConfirm"].Value)))">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.CategoryId" />
+
+                                        <button type="submit" class="cl-btn is-danger">
+                                            @T["AdminCategoryListDelete"]
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="cl-foot">
+        @T["AdminCategoryListTotalCategories", categories.Count]
+    </div>
+</section>
+
+<script>
+    // Sil butonları: silmeden önce onay iste
+    document.querySelectorAll("[data-confirm]").forEach(function (a) {
+        a.addEventListener("click", function (e) {
+            var name = a.getAttribute("data-confirm");
+            if (!confirm('"' + name + '" kategorisi silinecek. Bu işlem geri alınamaz. Devam edilsin mi?')) e.preventDefault();
+        });
+    });
+</script>
+

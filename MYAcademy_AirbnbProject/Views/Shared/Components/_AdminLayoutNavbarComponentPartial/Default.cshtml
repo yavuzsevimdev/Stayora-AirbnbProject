@@ -1,0 +1,234 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@{
+    var currentCulture = CultureInfo.CurrentUICulture.Name;
+
+    var currentLanguageCode =
+        currentCulture.StartsWith("de", StringComparison.OrdinalIgnoreCase) ? "DE" :
+        currentCulture.StartsWith("en", StringComparison.OrdinalIgnoreCase) ? "EN" : "TR";
+
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+
+    var languages = new[]
+    {
+        new { Culture = "tr-TR", Label = "🇹🇷 Türkçe" },
+        new { Culture = "en-US", Label = "🇬🇧 English" },
+        new { Culture = "de-DE", Label = "🇩🇪 Deutsch" }
+    };
+
+    var breadcrumbSectionKey = ViewData["BreadcrumbSection"]?.ToString();
+
+    var breadcrumbKey = ViewData["Breadcrumb"]?.ToString();
+
+    var breadcrumbTitle = !string.IsNullOrWhiteSpace(breadcrumbKey)
+        ? T[breadcrumbKey].Value
+        : ViewData["Title"]?.ToString() ?? T["AdminPanel"].Value;
+
+    var userName = User.Identity?.Name ?? T["Administrator"].Value;
+
+    var avatarLetter = !string.IsNullOrWhiteSpace(User.Identity?.Name)
+        ? User.Identity.Name.Substring(0, 1).ToUpper(CultureInfo.CurrentCulture)
+        : "Y";
+
+    var pendingReservationCount =
+        ViewData["PendingReservationCount"] is int count ? count : 5;
+}
+
+<header class="topbar">
+
+    <div class="tb-left">
+
+        <button type="button"
+                class="icon-btn"
+                id="sbToggle"
+                aria-label="@T["CollapseMenu"]"
+                aria-controls="sidebar"
+                aria-expanded="true">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round">
+
+                <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+                <path d="M9.5 4.5v15" />
+
+            </svg>
+
+        </button>
+
+        <nav class="breadcrumb" aria-label="@T["PageLocation"]">
+
+            <ol>
+
+                <li>
+                    <span>
+                        @T["AdminPanel"]
+                    </span>
+                </li>
+
+                @if (!string.IsNullOrWhiteSpace(breadcrumbSectionKey))
+                {
+                    <li>
+                        <span>
+                            @T[breadcrumbSectionKey]
+                        </span>
+                    </li>
+                }
+
+                <li>
+                    <span aria-current="page">
+                        @breadcrumbTitle
+                    </span>
+                </li>
+
+            </ol>
+
+        </nav>
+
+    </div>
+
+    <div class="tb-right">
+
+        <!-- Quick Search -->
+
+        <label class="tb-search">
+
+            <span class="sr-only">
+                @T["SearchReservations"]
+            </span>
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round">
+
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="M20 20l-4.2-4.2" />
+
+            </svg>
+
+            <input type="search"
+                   class="input"
+                   id="topSearch"
+                   placeholder="@T["QuickSearch"]"
+                   autocomplete="off">
+
+            <kbd>/</kbd>
+
+        </label>
+
+        <!-- Notifications -->
+
+        <button type="button"
+                class="icon-btn"
+                id="notifBtn"
+                aria-label="@T["PendingReservationsNotification", pendingReservationCount]">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M6 9.5a6 6 0 1112 0c0 4.5 1.8 6 1.8 6H4.2S6 14 6 9.5zM10 19a2.2 2.2 0 004 0" />
+
+            </svg>
+
+            @if (pendingReservationCount > 0)
+            {
+                <span class="dot" id="notifDot">
+                    @pendingReservationCount
+                </span>
+            }
+
+        </button>
+
+        <span class="tb-sep" aria-hidden="true"></span>
+
+        <!-- Language Selector -->
+
+        <details class="tb-language">
+
+            <summary aria-label="@T["LanguageSelection"]">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18" />
+
+                </svg>
+
+                <span>@currentLanguageCode</span>
+
+            </summary>
+
+            <div class="tb-language-menu">
+
+                @foreach (var language in languages)
+                {
+                    <form asp-controller="Language"
+                          asp-action="SetLanguage"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="culture"
+                               value="@language.Culture" />
+
+                        <input type="hidden"
+                               name="returnUrl"
+                               value="@returnUrl" />
+
+                        <button type="submit"
+                                aria-current="@(currentCulture.Equals(language.Culture, StringComparison.OrdinalIgnoreCase) ? "true" : "false")">
+
+                            @language.Label
+
+                            @(currentCulture.Equals(language.Culture, StringComparison.OrdinalIgnoreCase) ? "✓" : "")
+
+                        </button>
+
+                    </form>
+                }
+
+            </div>
+
+        </details>
+
+        <!-- Administrator -->
+
+        <button type="button"
+                class="tb-user"
+                data-soon
+                aria-label="@userName">
+
+            <span class="avatar" aria-hidden="true">
+                @avatarLetter
+            </span>
+
+            <span class="tb-user-text">
+
+                <b>@userName</b>
+
+                <small>@T["SystemAdministrator"]</small>
+
+            </span>
+
+        </button>
+
+    </div>
+
+</header>

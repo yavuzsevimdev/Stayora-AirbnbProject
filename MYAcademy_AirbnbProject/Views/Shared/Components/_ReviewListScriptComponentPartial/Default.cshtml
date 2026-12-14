@@ -1,0 +1,208 @@
+﻿@using System.Text.Json
+@using MYAcademy_AirbnbProject.Localization
+@using Microsoft.Extensions.Localization
+
+@inject IStringLocalizer<SharedResource> T
+
+<script>
+    // JavaScript metinleri: Localization
+    const reviewMessages = {
+        deleteConfirmation: @Html.Raw(JsonSerializer.Serialize(T["AdminReviewListDeleteConfirmation"].Value)),
+        showLess: @Html.Raw(JsonSerializer.Serialize(T["AdminReviewListShowLess"].Value)),
+        readMore: @Html.Raw(JsonSerializer.Serialize(T["AdminReviewListReadMore"].Value)),
+
+        newest: @Html.Raw(JsonSerializer.Serialize(T["AdminReviewListSortNewest"].Value)),
+        oldest: @Html.Raw(JsonSerializer.Serialize(T["AdminReviewListSortOldest"].Value)),
+        highest: @Html.Raw(JsonSerializer.Serialize(T["AdminReviewListSortHighestRating"].Value)),
+        lowest: @Html.Raw(JsonSerializer.Serialize(T["AdminReviewListSortLowestRating"].Value)),
+
+        visibleReviews: @Html.Raw(JsonSerializer.Serialize(T["AdminReviewListVisibleReviews"].Value))
+        };
+
+// Silme formları: silmeden önce onay iste
+document.querySelectorAll("form[data-confirm]").forEach(function (form) {
+      form.addEventListener("submit", function (e) {
+        if (!confirm(reviewMessages.deleteConfirmation)) {
+                e.preventDefault();
+            }
+        });
+    });
+
+    // Devamını oku: uzun yorumları aç/kapat
+    document.querySelectorAll("[data-more]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+            var text = btn.previousElementSibling;
+
+            if (!text) return;
+
+            var isOpen = !text.classList.toggle("is-clamped");
+
+            btn.textContent = isOpen
+                ? reviewMessages.showLess
+                : reviewMessages.readMore;
+
+            btn.setAttribute("aria-expanded", isOpen.toString());
+        });
+    });
+
+    // Sekme + arama + puan filtresi + sıralama
+    (function() {
+
+        var list = document.getElementById("reviewList");
+        var tabs = document.querySelectorAll(".rl-tab");
+
+        if (!list) return;
+
+        var search = document.getElementById("reviewSearch");
+        var ratingSel = document.getElementById("ratingFilter");
+        var sortSel = document.getElementById("sortSelect");
+        var noMatch = document.getElementById("noMatch");
+        var meta = document.getElementById("visibleMeta");
+        var sortMeta = document.getElementById("sortMeta");
+
+        var items = Array.prototype.slice.call(
+            list.querySelectorAll(".rl-item")
+        );
+
+        var activeTab = "all";
+
+        var norm = function(s) {
+            return (s || "").toLocaleLowerCase("tr-TR").trim();
+        };
+
+        var sortLabels = {
+            newest: reviewMessages.newest,
+            oldest: reviewMessages.oldest,
+            high: reviewMessages.highest,
+            low: reviewMessages.lowest
+        };
+
+        function apply() {
+
+            var q = norm(search ? search.value : "");
+            var r = ratingSel ? ratingSel.value : "";
+            var visible = 0;
+
+            items.forEach(function(li) {
+
+                var show =
+                    (activeTab === "all" || li.getAttribute("data-tab") === activeTab)
+                    && (!r || li.getAttribute("data-rating") === r)
+                    && (!q || norm(li.getAttribute("data-search")).indexOf(q) !== -1);
+
+                li.hidden = !show;
+
+                if (show) visible++;
+            });
+
+            if (noMatch) {
+                noMatch.hidden = visible !== 0;
+            }
+
+            if (meta) {
+                meta.textContent = reviewMessages.visibleReviews.replace(
+                    "{0}",
+                    visible
+                );
+            }
+        }
+
+        function sort() {
+
+            if (!sortSel) return;
+
+            var mode = sortSel.value;
+
+            items.sort(function(a, b) {
+
+                var da = a.getAttribute("data-date") || "";
+                var db = b.getAttribute("data-date") || "";
+
+                var ra = Number(a.getAttribute("data-rating")) || 0;
+                var rb = Number(b.getAttribute("data-rating")) || 0;
+
+                if (mode === "oldest") {
+                    return da.localeCompare(db);
+                }
+
+                if (mode === "high") {
+                    return rb - ra || db.localeCompare(da);
+                }
+
+                if (mode === "low") {
+                    return ra - rb || db.localeCompare(da);
+                }
+
+                return db.localeCompare(da);
+            });
+
+            items.forEach(function(li) {
+                list.appendChild(li);
+            });
+
+            if (sortMeta) {
+                sortMeta.textContent = sortLabels[mode] || "";
+            }
+
+            apply();
+        }
+
+        function setTab(name) {
+
+            activeTab = name;
+
+            tabs.forEach(function(t) {
+                t.setAttribute(
+                    "aria-selected",
+                    (t.getAttribute("data-tab") === name).toString()
+                );
+            });
+
+            apply();
+        }
+
+        // Sekmeler
+        tabs.forEach(function(t) {
+            t.addEventListener("click", function() {
+                setTab(t.getAttribute("data-tab"));
+            });
+        });
+
+        // Diğer alanlardan sekmeye geçiş
+        document.querySelectorAll("[data-go-tab]").forEach(function(b) {
+
+            b.addEventListener("click", function() {
+
+                setTab(b.getAttribute("data-go-tab"));
+
+                var title = document.getElementById("reviewListTitle");
+
+                if (title) {
+                    title.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                }
+            });
+        });
+
+        // Arama
+        if (search) {
+            search.addEventListener("input", apply);
+        }
+
+        // Puan filtresi
+        if (ratingSel) {
+            ratingSel.addEventListener("change", apply);
+        }
+
+        // Sıralama
+        if (sortSel) {
+            sortSel.addEventListener("change", sort);
+        }
+
+        // İlk yükleme
+        apply();
+
+    })();
+</script>

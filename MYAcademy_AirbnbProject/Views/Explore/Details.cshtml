@@ -1,0 +1,1282 @@
+﻿@model HouseDetailViewModel
+@using System.Globalization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewData["Title"] = $"{Model.House.Title} - Stayora";
+
+    var house = Model.House;
+    var culture = CultureInfo.GetCultureInfo("de-AT");
+
+    var galleryImages = house.Images?
+        .Where(x => !string.IsNullOrWhiteSpace(x))
+        .Distinct()
+        .ToList() ?? new List<string>();
+
+    if (!string.IsNullOrWhiteSpace(house.ImageUrl) &&
+        !galleryImages.Contains(house.ImageUrl))
+    {
+        galleryImages.Insert(0, house.ImageUrl);
+    }
+
+    var reviews = house.Reviews ?? new();
+    var amenities = house.Amenities ?? new();
+}
+@functions {
+    public string ResolveAmenityIcon(string? icon)
+    {
+        var normalizedIcon = icon?
+            .Trim()
+            .Replace("\uFE0F", "");
+
+        return normalizedIcon switch
+        {
+            "📶" => "a-wifi",
+            "🍳" => "a-kitchen",
+            "❄" => "a-ac",
+            "🌡" => "a-heat",
+            "🧺" => "a-washer",
+            "🍽" => "a-dishwasher",
+            "🚗" => "a-parking",
+            "🌿" => "a-balcony",
+            "🛗" => "a-elevator",
+            "💻" => "a-desk",
+            "📺" => "a-tv",
+            "🐾" => "a-pet",
+
+            _ when normalizedIcon?.StartsWith(
+                "a-", StringComparison.Ordinal) == true => normalizedIcon,
+
+            _ => "i-check"
+        };
+    }
+}
+
+<main class="container" id="detailPage" data-culture="@CultureInfo.CurrentCulture.Name" data-house-id="@house.HouseId" data-capacity="@house.GuestCapacity" data-unavailable-url="@Url.Action("GetUnavailableDates", "Explore")" data-price-url="@Url.Action("CalculatePrice", "Explore")" data-create-url="@Url.Action("CreateVisitorReservation", "Explore")" data-nightly-price="@house.PricePerNight.ToString(CultureInfo.InvariantCulture)">
+
+    <!-- BREADCRUMB -->
+    <nav class="crumbs" aria-label="@T["PageLocation"]">
+
+        <a asp-controller="Explore" asp-action="Index">
+            @T["Stays"]
+        </a>
+
+        <span>›</span>
+
+        <span>@house.CountryName</span>
+
+        <span>›</span>
+
+        <span>@house.CityName</span>
+
+        <span>›</span>
+
+        <span>@house.DistrictName</span>
+
+        <span>›</span>
+
+        <span aria-current="page">@house.Title</span>
+
+    </nav>
+    <!-- BAŞLIK -->
+    <div class="title-row">
+
+        <div>
+            <h1 class="p-title">@house.Title</h1>
+
+            <div class="p-meta">
+
+                @if (house.ReviewCount > 0)
+                {
+                    <strong>
+                        <svg class="icon star-fill">
+                            <use href="#i-star"></use>
+                        </svg>
+
+                        @house.AverageRating.ToString(
+                            "0.00",
+                            CultureInfo.CurrentCulture)
+                    </strong>
+
+                    <span class="dot">·</span>
+
+                    <a href="#reviews">
+                        @string.Format(
+                            CultureInfo.CurrentCulture,
+                            T["ReviewCountFormat"].Value,
+                            house.ReviewCount)
+                    </a>
+                }
+                else
+                {
+                    <span>@T["DetailsNoReviewsYet"]</span>
+                }
+
+                <span class="dot">·</span>
+
+                <a href="#location">
+                    @house.DistrictName, @house.CityName
+                </a>
+
+            </div>
+        </div>
+
+        <div class="title-actions">
+
+            <button type="button"
+                    class="act-btn"
+                    id="shareBtn">
+
+                <svg class="icon icon-sm">
+                    <use href="#i-share"></use>
+                </svg>
+
+                @T["DetailsShare"]
+
+            </button>
+
+            <button type="button"
+                    class="act-btn"
+                    id="favBtn"
+                    data-fav="@house.HouseId"
+                    data-fav-add="@T["AddToFavorites"]"
+                    data-fav-remove="@T["RemoveFromFavorites"]"
+                    data-fav-active="@T["InFavorites"]"
+                    aria-label="@T["AddToFavorites"]"
+                    aria-pressed="false">
+
+                <svg class="icon icon-sm">
+                    <use href="#i-heart"></use>
+                </svg>
+
+                <span data-fav-label>
+                    @T["AddToFavorites"]
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+    <!-- FOTOĞRAF GALERİSİ -->
+    <div class="gallery-wrap">
+
+        @if (galleryImages.Any())
+        {
+            var visibleImages = galleryImages.Take(5).ToList();
+
+            <div class="gallery @(visibleImages.Count == 1 ? "g1" : visibleImages.Count < 5 ? "g3" : "")"
+                 id="gallery">
+
+                @for (int i = 0; i < visibleImages.Count; i++)
+                {
+                    <button type="button"
+                            class="g-item"
+                            data-lb="@i"
+                            aria-label="@T["DetailsGalleryEnlargePhoto"]">
+
+                        <img src="@visibleImages[i]"
+                             alt="@string.Format(
+                                 CultureInfo.CurrentCulture,
+                                 T["DetailsGalleryPhotoAltFormat"].Value,
+                                 house.Title,
+                                 i + 1)"
+                             loading="@(i == 0 ? "eager" : "lazy")"
+                             onload="imgLoaded(this)"
+                             onerror="imgFailed(this)">
+
+                        <span class="img-fallback">
+
+                            <svg class="icon">
+                                <use href="#i-image"></use>
+                            </svg>
+
+                            <span>
+                                @T["ImageLoadFailed"]
+                            </span>
+
+                        </span>
+
+                    </button>
+                }
+
+            </div>
+
+            <span class="g-counter" id="gCounter">
+                1 / @galleryImages.Count
+            </span>
+
+            @if (galleryImages.Count > 1)
+            {
+                <button type="button"
+                        class="show-all"
+                        data-lb="0">
+
+                    <svg class="icon icon-sm">
+                        <use href="#i-grid"></use>
+                    </svg>
+
+                    @T["DetailsGalleryShowAll"]
+
+                </button>
+            }
+        }
+        else
+        {
+            <div class="gallery-empty">
+
+                <svg class="icon">
+                    <use href="#i-image"></use>
+                </svg>
+
+                <span>
+                    @T["DetailsGalleryNoImages"]
+                </span>
+
+            </div>
+        }
+
+    </div>
+
+    <div id="galleryData" hidden>
+        @foreach (var image in galleryImages)
+        {
+            <span data-src="@image" data-alt="@house.Title"></span>
+        }
+    </div>  
+
+    <!-- DETAY İÇERİĞİ -->
+    <div class="detail-layout">
+
+        <div class="detail-main">
+
+            <!-- GENEL BİLGİLER -->
+            <section class="d-section overview">
+
+                <h2>
+                    @string.Format(
+                        CultureInfo.CurrentCulture,
+                        T["DetailsOverviewTitleFormat"].Value,
+                        house.DistrictName,
+                        house.CategoryName)
+                </h2>
+
+                <ul class="facts">
+
+                    <li class="fact">
+                        <svg class="icon">
+                            <use href="#i-users"></use>
+                        </svg>
+
+                        @string.Format(
+                            CultureInfo.CurrentCulture,
+                            T["GuestCapacityFormat"].Value,
+                            house.GuestCapacity)
+                    </li>
+
+                    <li class="fact">
+                        <svg class="icon">
+                            <use href="#i-door"></use>
+                        </svg>
+
+                        @string.Format(
+                            CultureInfo.CurrentCulture,
+                            T["BedroomCountFormat"].Value,
+                            house.BedroomCount)
+                    </li>
+
+                    <li class="fact">
+                        <svg class="icon">
+                            <use href="#i-bed"></use>
+                        </svg>
+
+                        @string.Format(
+                            CultureInfo.CurrentCulture,
+                            T["DetailsBedCountFormat"].Value,
+                            house.BedCount)
+                    </li>
+
+                    <li class="fact">
+                        <svg class="icon">
+                            <use href="#i-bath"></use>
+                        </svg>
+
+                        @string.Format(
+                            CultureInfo.CurrentCulture,
+                            T["BathroomCountFormat"].Value,
+                            house.BathroomCount)
+                    </li>
+
+                    @if (house.SquareMeters > 0)
+                    {
+                        <li class="fact">
+                            <svg class="icon">
+                                <use href="#i-grid"></use>
+                            </svg>
+
+                            @house.SquareMeters.ToString("N0", CultureInfo.CurrentCulture) m²
+                        </li>
+                    }
+
+                </ul>
+
+            </section>
+
+            <!-- AÇIKLAMA -->
+            <section class="d-section">
+
+                <h2 class="d-title d-head">
+                    @T["DetailsDescriptionTitle"]
+                </h2>
+
+                <div class="desc" id="desc">
+                    <p>@house.Description</p>
+                </div>
+
+                <button type="button"
+                        class="btn btn-ghost desc-toggle"
+                        id="descToggle"
+                        aria-expanded="false"
+                        aria-label="@T["DetailsDescriptionShowMore"]"
+                        data-more-label="@T["DetailsDescriptionShowMore"]"
+                        data-less-label="@T["DetailsDescriptionShowLess"]"
+                        hidden>
+
+                    <span>@T["DetailsDescriptionShowMore"]</span>
+
+                    <svg class="icon icon-sm">
+                        <use href="#i-down"></use>
+                    </svg>
+
+                </button>
+
+            </section>
+
+            <!-- OLANAKLAR -->
+            <section class="d-section">
+
+                <h2 class="d-title d-head">
+                    @T["DetailsAmenitiesTitle"]
+                </h2>
+
+                @if (amenities.Any())
+                {
+                    <ul class="amen-grid">
+
+                        @foreach (var amenity in amenities.Take(6))
+                        {
+                            var amenityIconHref = $"#{ResolveAmenityIcon(amenity.Icon)}";
+
+                            <li class="amen">
+
+                                <svg class="icon" aria-hidden="true">
+                                    <use href="@amenityIconHref"></use>
+                                </svg>
+
+                                <span>
+                                    @amenity.AmenityName
+
+                                    @if (!string.IsNullOrWhiteSpace(amenity.Description))
+                                    {
+                                        <small>@amenity.Description</small>
+                                    }
+                                </span>
+
+                            </li>
+                        }
+
+                    </ul>
+
+                    @if (amenities.Count > 6)
+                    {
+                        <button type="button"
+                                class="btn btn-line amen-more"
+                                id="amenMore">
+
+                            @string.Format(
+                                CultureInfo.CurrentCulture,
+                                T["DetailsAmenitiesShowAllFormat"].Value,
+                                amenities.Count)
+
+                        </button>
+                    }
+                }
+                else
+                {
+                    <p class="d-sub">
+                        @T["DetailsAmenitiesEmpty"]
+                    </p>
+                }
+
+            </section>
+
+            <!-- YORUMLAR -->
+            <section class="d-section"
+                     id="reviews"
+                     aria-labelledby="revTitle">
+
+                <h2 class="d-title" id="revTitle">
+                    @T["DetailsReviewsTitle"]
+                </h2>
+
+                @if (reviews.Any())
+                {
+                    <p class="rev-head" style="margin-top:14px">
+
+                        <svg class="icon star-fill">
+                            <use href="#i-star"></use>
+                        </svg>
+
+                        @house.AverageRating.ToString(
+                            "0.00",
+                            CultureInfo.CurrentCulture)
+
+                        — @string.Format(
+                                        CultureInfo.CurrentCulture,
+                                        T["ReviewCountFormat"].Value,
+                                        house.ReviewCount)
+
+                    </p>
+
+                    <div class="rev-grid" id="reviewList">
+
+                        @foreach (var review in reviews.Take(6))
+                        {
+                            var reviewerName = string.IsNullOrWhiteSpace(review.ReviewerName)
+                                ? T["ReviewGuestFallback"].Value
+                                : review.ReviewerName;
+
+                            <article class="review">
+
+                                <header>
+
+                                    @if (!string.IsNullOrWhiteSpace(review.ProfileImageUrl))
+                                    {
+                                        <img class="avatar"
+                                             src="@review.ProfileImageUrl"
+                                             alt="@reviewerName"
+                                             loading="lazy">
+                                    }
+                                    else
+                                    {
+                                        <span class="avatar">
+                                            @reviewerName.Substring(0, 1)
+                                            .ToUpper(CultureInfo.CurrentCulture)
+                                        </span>
+                                    }
+
+                                    <div>
+
+                                        <h4>@reviewerName</h4>
+
+                                        <p>
+                                            @review.CreatedDate.ToString(
+                                                "MMMM yyyy",
+                                                CultureInfo.CurrentCulture)
+                                        </p>
+
+                                    </div>
+
+                                </header>
+
+                                <div class="mini-stars"
+                                     aria-label="@string.Format(
+                                         CultureInfo.CurrentCulture,
+                                         T["DetailsReviewsRatingAriaFormat"].Value,
+                                         review.Rating)">
+
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <svg class="icon @(i <= review.Rating ? "" : "off")">
+                                            <use href="#i-star"></use>
+                                        </svg>
+                                    }
+
+                                </div>
+
+                                <blockquote>
+                                    @review.Comment
+                                </blockquote>
+
+                            </article>
+                        }
+
+                    </div>
+
+                    @if (reviews.Count > 6)
+                    {
+                        <button type="button"
+                                class="btn btn-line rev-more"
+                                id="revMore">
+
+                            @T["DetailsReviewsShowAll"]
+
+                        </button>
+                    }
+                }
+                else
+                {
+                    <p class="d-sub">
+                        @T["DetailsReviewsEmpty"]
+                    </p>
+                }
+
+            </section>
+
+            <!-- KONUM -->
+            <section class="d-section"
+                     id="location"
+                     aria-labelledby="locTitle">
+
+                <h2 class="d-title d-head" id="locTitle">
+                    @T["DetailsLocationTitle"]
+                </h2>
+
+                @if (house.HasApproximateLocation)
+                {
+                    <div class="map"
+                         id="map"
+                         data-lat="@house.Latitude?.ToString(CultureInfo.InvariantCulture)"
+                         data-lng="@house.Longitude?.ToString(CultureInfo.InvariantCulture)"
+                         data-district="@house.DistrictName">
+
+                        <div class="map-fallback" id="mapFallback">
+                            @T["DetailsMapLoading"]
+                        </div>
+
+                    </div>
+
+                    <p class="map-note">
+
+                        <svg class="icon icon-sm">
+                            <use href="#i-info"></use>
+                        </svg>
+
+                        @T["DetailsMapApproximateNote"]
+
+                    </p>
+                }
+                else
+                {
+                    <div class="map">
+
+                        <div class="map-fallback">
+
+                            <svg class="icon">
+                                <use href="#i-pin"></use>
+                            </svg>
+
+                            <span>
+                                @T["DetailsMapCoordinatesUnavailable"]
+                            </span>
+
+                        </div>
+
+                    </div>
+                }
+
+                <p class="loc-text">
+
+                    <strong>
+                        @house.DistrictName, @house.CityName, @house.CountryName
+                    </strong>
+
+                    @house.Address
+
+                </p>
+
+            </section>
+
+        </div>
+
+        <!-- REZERVASYON KARTI -->
+        <aside class="booking-col"
+               id="booking"
+               aria-label="@T["DetailsBookingAria"]">
+
+            <div class="booking"
+                 id="bookingCard"
+                 data-night-unit="@T["DetailsBookingNightUnit"]"
+                 data-night-count-format="@T["DetailsBookingNightCountFormat"]"
+                 data-total-label="@T["DetailsBookingTotalLabel"]"
+                 data-price-hint="@T["DetailsBookingTotalPriceHint"]"
+                 data-price-calculating="@T["DetailsBookingPriceCalculating"]"
+                 data-price-unavailable="@T["DetailsBookingPriceUnavailable"]">
+
+                <div class="b-top">
+
+                    <p class="b-price">
+
+                        <strong>
+                            €@house.PricePerNight.ToString(
+                                                    "N0",
+                                                    CultureInfo.CurrentCulture)
+                        </strong>
+
+                        / @T["DetailsBookingNightUnit"]
+
+                    </p>
+
+                    <span class="b-rating">
+
+                        @if (house.ReviewCount > 0)
+                        {
+                            <svg class="icon star-fill">
+                                <use href="#i-star"></use>
+                            </svg>
+
+                            @house.AverageRating.ToString(
+                                "0.00",
+                                CultureInfo.CurrentCulture)
+                        }
+
+                    </span>
+
+                </div>
+
+                <div class="b-fields">
+
+                    <div class="b-dates">
+
+                        <div class="b-field" id="bfIn">
+
+                            <label for="bIn">
+                                @T["DetailsBookingCheckIn"]
+                            </label>
+
+                            <input type="date"
+                                   id="bIn"
+                                   value="@Model.CheckInDate?.ToString("yyyy-MM-dd")">
+
+                        </div>
+
+                        <div class="b-field" id="bfOut">
+
+                            <label for="bOut">
+                                @T["DetailsBookingCheckOut"]
+                            </label>
+
+                            <input type="date"
+                                   id="bOut"
+                                   value="@Model.CheckOutDate?.ToString("yyyy-MM-dd")">
+
+                        </div>
+
+                    </div>
+
+                    <div class="b-guests">
+
+                        <div>
+
+                            <span class="lbl">
+                                @T["DetailsBookingGuestCount"]
+                            </span>
+
+                            <small>
+                                @string.Format(
+                                    CultureInfo.CurrentCulture,
+                                    T["DetailsBookingMaxGuestsFormat"].Value,
+                                    house.GuestCapacity)
+                            </small>
+
+                        </div>
+
+                        <div class="stepper">
+
+                            <button type="button"
+                                    id="gMinus"
+                                    aria-label="@T["DetailsBookingDecreaseGuest"]">
+
+                                <svg class="icon icon-sm">
+                                    <use href="#i-minus"></use>
+                                </svg>
+
+                            </button>
+
+                            <output id="gOut">
+                                @(Model.GuestCount > 0 ? Model.GuestCount : 1)
+                            </output>
+
+                            <button type="button"
+                                    id="gPlus"
+                                    aria-label="@T["DetailsBookingIncreaseGuest"]">
+
+                                <svg class="icon icon-sm">
+                                    <use href="#i-plus"></use>
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="b-msg" id="bMsg" aria-live="polite"></p>
+
+                <button type="button"
+                        class="btn btn-accent b-cta"
+                        id="bCta">
+
+                    @T["DetailsBookingContinue"]
+
+                </button>
+
+                <div class="b-sum" id="bSum">
+
+                    <p class="b-hint">
+                        @T["DetailsBookingTotalPriceHint"]
+                    </p>
+
+                </div>
+
+                <p class="b-note">
+                    @T["DetailsBookingNotice"]
+                </p>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- TAKVİM -->
+    <section class="d-section"
+             id="availability"
+             aria-labelledby="calTitle"
+             data-loading-text="@T["DetailsCalendarLoading"]"
+             data-load-error="@T["DetailsCalendarLoadError"]"
+             data-select-checkin="@T["DetailsCalendarSelectCheckIn"]"
+             data-select-checkout-format="@T["DetailsCalendarSelectCheckOutFormat"]"
+             data-selected-dates-format="@T["DetailsCalendarSelectedDatesFormat"]">
+
+        <div class="cal-top">
+
+            <div>
+
+                <h2 class="d-title" id="calTitle">
+                    @T["DetailsCalendarTitle"]
+                </h2>
+
+                <p class="d-sub">
+                    @T["DetailsCalendarDescription"]
+                </p>
+
+            </div>
+
+            <div class="cal-nav">
+
+                <button type="button"
+                        id="calPrev"
+                        aria-label="@T["DetailsCalendarPreviousMonth"]">
+
+                    <svg class="icon icon-sm">
+                        <use href="#i-left"></use>
+                    </svg>
+
+                </button>
+
+                <button type="button"
+                        id="calNext"
+                        aria-label="@T["DetailsCalendarNextMonth"]">
+
+                    <svg class="icon icon-sm">
+                        <use href="#i-right"></use>
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="cal-months" id="calMonths"></div>
+
+        <p class="cal-msg" id="calMsg" aria-live="polite"></p>
+
+        <div class="cal-foot">
+
+            <div class="legend">
+
+                <span>
+                    <i class="lg-free"></i>
+                    @T["DetailsCalendarAvailable"]
+                </span>
+
+                <span>
+                    <i class="lg-booked"></i>
+                    @T["DetailsCalendarBooked"]
+                </span>
+
+                <span>
+                    <i class="lg-sel"></i>
+                    @T["DetailsCalendarCheckInOut"]
+                </span>
+
+                <span>
+                    <i class="lg-range"></i>
+                    @T["DetailsCalendarSelectedRange"]
+                </span>
+
+            </div>
+
+            <button type="button"
+                    class="btn btn-ghost"
+                    id="calClear"
+                    style="font-size:14px">
+
+                @T["DetailsCalendarClear"]
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- BENZER KONAKLAMALAR -->
+    @if (Model.SimilarHouses.Any())
+    {
+        <section class="similar">
+
+            <div class="similar-head">
+
+                <h2>
+                    @T["DetailsSimilarTitleFormat", house.CityName]
+                </h2>
+
+                <a class="link-arrow"
+                   asp-controller="Explore"
+                   asp-action="Index">
+
+                    @T["DetailsSimilarViewAll"]
+                    <svg class="icon icon-sm">
+                        <use href="#i-arrow"></use>
+                    </svg>
+
+                </a>
+
+            </div>
+
+            <div class="stay-grid">
+
+                @foreach (var similar in Model.SimilarHouses)
+                {
+                    <a class="stay-card"
+                       asp-controller="Explore"
+                       asp-action="Details"
+                       asp-route-id="@similar.HouseId">
+
+                        <div class="media">
+
+                            @if (!string.IsNullOrWhiteSpace(similar.ImageUrl))
+                            {
+                                <img src="@similar.ImageUrl"
+                                     alt="@similar.Title"
+                                     loading="lazy"
+                                     onload="imgLoaded(this)"
+                                     onerror="imgFailed(this)">
+                            }
+                            else
+                            {
+                                <div class="img-fallback" style="display:flex">
+                                    @T["ImageUnavailable"]
+                                </div>
+                            }
+
+                        </div>
+
+                        <div class="stay-body">
+
+                            <div class="stay-row">
+
+                                <p class="stay-loc">
+                                    @similar.DistrictName, @similar.CityName
+                                </p>
+
+                                @if (similar.ReviewCount > 0)
+                                {
+                                    <span class="stay-rating">
+
+                                        <svg class="icon">
+                                            <use href="#i-star"></use>
+                                        </svg>
+
+                                        @similar.AverageRating.ToString("0.0", culture)
+
+                                    </span>
+                                }
+
+                            </div>
+
+                            <h3 class="stay-title">
+                                @similar.Title
+                            </h3>
+                            <p class="stay-price">
+                                <strong>
+                                    €@similar.PricePerNight.ToString("N0", culture)
+                                </strong>
+                                <span>/ @T["DetailsSimilarPerNight"]</span>
+                            </p>
+
+                        </div>
+
+                    </a>
+                }
+
+            </div>
+
+        </section>
+    }
+
+
+    <div id="amenityData" hidden>
+
+        @foreach (var amenity in amenities)
+        {
+            <span data-name="@amenity.AmenityName"
+                  data-description="@amenity.Description"
+                  data-icon="@ResolveAmenityIcon(amenity.Icon)">
+            </span>
+        }
+
+    </div>
+
+
+    <div id="reviewData" hidden>
+
+        @foreach (var review in reviews)
+        {
+            <article data-author="@review.ReviewerName"
+                     data-profile="@review.ProfileImageUrl"
+                     data-date="@review.CreatedDate.ToString("yyyy-MM-dd")"
+                     data-rating="@review.Rating">
+
+                <p>@review.Comment</p>
+
+            </article>
+        }
+
+    </div>
+
+    <!-- REZERVASYON FORMU MODALI -->
+    <div class="modal"
+         id="reservationModal"
+         role="dialog"
+         aria-modal="true"
+         aria-hidden="true"
+         data-submit-text="@T["DetailsReservationSubmit"]"
+         data-sending-text="@T["DetailsReservationSending"]"
+         data-token-error="@T["DetailsReservationTokenMissing"]"
+         data-create-error="@T["DetailsReservationCreateFailed"]"
+         data-success-text="@T["DetailsReservationSuccess"]"
+         data-success-with-id-format="@T["DetailsReservationSuccessWithIdFormat"]">
+
+        <div class="modal-box">
+
+            <div class="modal-head">
+
+                <h2>
+                    @T["DetailsReservationModalTitle"]
+                </h2>
+
+                <button type="button"
+                        class="icon-btn"
+                        data-close
+                        aria-label="@T["DetailsModalClose"]">
+
+                    <svg class="icon">
+                        <use href="#i-close"></use>
+                    </svg>
+
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form id="visitorReservationForm">
+
+                    <input type="hidden"
+                           name="CheckInDate"
+                           id="formCheckIn">
+
+                    <input type="hidden"
+                           name="CheckOutDate"
+                           id="formCheckOut">
+
+                    <input type="hidden"
+                           name="GuestCount"
+                           id="formGuestCount">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="HouseId"
+                           value="@house.HouseId">
+
+                    <div class="field">
+
+                        <label for="FirstName">
+                            @T["DetailsReservationFirstName"]
+                        </label>
+
+                        <input class="input"
+                               type="text"
+                               id="FirstName"
+                               name="FirstName"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="LastName">
+                            @T["DetailsReservationLastName"]
+                        </label>
+
+                        <input class="input"
+                               type="text"
+                               id="LastName"
+                               name="LastName"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="Email">
+                            @T["DetailsReservationEmail"]
+                        </label>
+
+                        <input class="input"
+                               type="email"
+                               id="Email"
+                               name="Email"
+                               maxlength="254"
+                               required>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="PhoneNumber">
+                            @T["DetailsReservationPhone"]
+                        </label>
+
+                        <input class="input"
+                               type="tel"
+                               id="PhoneNumber"
+                               name="PhoneNumber"
+                               maxlength="30">
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="Country">
+                            @T["DetailsReservationCountry"]
+                        </label>
+
+                        <input class="input"
+                               type="text"
+                               id="Country"
+                               name="Country"
+                               maxlength="100">
+
+                    </div>
+
+                    <p id="reservationMessage"
+                       aria-live="polite">
+                    </p>
+
+                    <button type="submit"
+                            class="btn btn-accent b-cta"
+                            id="reservationSubmit">
+
+                        @T["DetailsReservationSubmit"]
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TAM EKRAN GALERİ -->
+    <div class="lightbox"
+         id="lightbox"
+         role="dialog"
+         aria-modal="true"
+         aria-hidden="true"
+         data-photo-aria-format="@T["DetailsGalleryPhotoAriaFormat"]"
+         data-image-error="@T["DetailsGalleryImageLoadFailed"]">
+
+        <div class="lb-head">
+
+            <button type="button"
+                    class="icon-btn"
+                    data-close
+                    aria-label="@T["DetailsGalleryClose"]">
+
+                <svg class="icon">
+                    <use href="#i-close"></use>
+                </svg>
+
+            </button>
+
+            <span class="lb-count"
+                  id="lbCount">
+            </span>
+
+        </div>
+
+        <div class="lb-stage">
+
+            <button type="button"
+                    class="lb-nav lb-prev"
+                    id="lbPrev"
+                    aria-label="@T["DetailsGalleryPrevious"]">
+
+                <svg class="icon">
+                    <use href="#i-left"></use>
+                </svg>
+
+            </button>
+
+            <figure class="lb-figure">
+
+                <div class="lb-img-wrap"
+                     id="lbImgWrap">
+                </div>
+
+                <figcaption class="lb-caption"
+                            id="lbCaption">
+                </figcaption>
+
+            </figure>
+
+            <button type="button"
+                    class="lb-nav lb-next"
+                    id="lbNext"
+                    aria-label="@T["DetailsGalleryNext"]">
+
+                <svg class="icon">
+                    <use href="#i-right"></use>
+                </svg>
+
+            </button>
+
+        </div>
+
+        <div class="lb-thumbs"
+             id="lbThumbs">
+        </div>
+
+    </div>
+
+
+    <!-- OLANAKLAR MODALI -->
+    <div class="modal"
+         id="amenModal"
+         role="dialog"
+         aria-modal="true"
+         aria-hidden="true"
+         data-empty-text="@T["DetailsAmenitiesEmpty"]">
+
+        <div class="modal-box">
+
+            <div class="modal-head">
+
+                <h2>
+                    @T["DetailsAmenitiesModalTitle"]
+                </h2>
+
+                <button type="button"
+                        class="icon-btn"
+                        data-close
+                        aria-label="@T["DetailsModalClose"]">
+
+                    <svg class="icon">
+                        <use href="#i-close"></use>
+                    </svg>
+
+                </button>
+
+            </div>
+
+            <div class="modal-body"
+                 id="amenModalBody">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TÜM YORUMLAR MODALI -->
+    <div class="modal"
+         id="revModal"
+         role="dialog"
+         aria-modal="true"
+         aria-hidden="true"
+         data-guest-fallback="@T["DetailsReviewGuestFallback"]"
+         data-empty-text="@T["DetailsReviewsEmpty"]">
+
+        <div class="modal-box">
+
+            <div class="modal-head">
+
+                <h2>
+                    @T["DetailsReviewsModalTitle"]
+                </h2>
+
+                <button type="button"
+                        class="icon-btn"
+                        data-close
+                        aria-label="@T["DetailsModalClose"]">
+
+                    <svg class="icon">
+                        <use href="#i-close"></use>
+                    </svg>
+
+                </button>
+
+            </div>
+
+            <div class="modal-body"
+                 id="revModalBody">
+            </div>
+
+        </div>
+
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="m-bar" id="mBar" hidden></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+
+    <script src="~/js/property-detail.js" asp-append-version="true" defer></script>
+
+    <script>
+        function imgLoaded(element) {
+            element.classList.add("is-loaded");
+        }
+
+        function imgFailed(element) {
+            if (element.parentElement) {
+                element.parentElement.classList.add("is-broken");
+            }
+        }
+    </script>
+</main>

@@ -1,0 +1,166 @@
+﻿@using Microsoft.Extensions.Localization
+@using System.Globalization
+@model UpdateAmenityDto
+
+@inject IStringLocalizer<MYAcademy_AirbnbProject.Localization.SharedResource> T
+
+@{
+    ViewData["Title"] = T["AdminAmenityUpdatePageTitle"];
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="page-head">
+    <div>
+        <h1>@T["AdminAmenityUpdatePageTitle"]</h1>
+        <p>@T["AdminAmenityUpdateDescription"]</p>
+    </div>
+
+    <div class="page-actions">
+        <a asp-action="AmenityList" class="btn btn-ghost">
+            @T["AdminAmenityUpdateBackToList"]
+        </a>
+    </div>
+</section>
+
+<form asp-action="UpdateAmenity" method="post" class="card">
+
+    <input type="hidden" asp-for="AmenityId" />
+
+    <div class="card-head">
+        <h2>@T["AdminAmenityUpdateFormTitle"]</h2>
+    </div>
+
+    <div style="padding:22px;display:grid;gap:22px">
+
+        <div asp-validation-summary="ModelOnly"
+             style="color:var(--danger)">
+        </div>
+
+        <!-- AMENITY NAME TRANSLATIONS -->
+        <div style="display:grid;gap:16px">
+
+            <h3>@T["AdminAmenityUpdateNameLabel"]</h3>
+
+            <div style="display:grid;gap:7px">
+                <label asp-for="AmenityNameTranslations.Tr">
+                    @T["AdminAmenityUpdateNameTrLabel"]
+                </label>
+
+                <input asp-for="AmenityNameTranslations.Tr" class="input" />
+
+                <span asp-validation-for="AmenityNameTranslations.Tr"
+                      style="color:var(--danger)">
+                </span>
+            </div>
+
+            <div style="display:grid;gap:7px">
+                <label asp-for="AmenityNameTranslations.En">
+                    @T["AdminAmenityUpdateNameEnLabel"]
+                </label>
+
+                <input asp-for="AmenityNameTranslations.En" class="input" />
+
+                <span asp-validation-for="AmenityNameTranslations.En"
+                      style="color:var(--danger)">
+                </span>
+            </div>
+
+            <div style="display:grid;gap:7px">
+                <label asp-for="AmenityNameTranslations.De">
+                    @T["AdminAmenityUpdateNameDeLabel"]
+                </label>
+
+                <input asp-for="AmenityNameTranslations.De" class="input" />
+
+                <span asp-validation-for="AmenityNameTranslations.De"
+                      style="color:var(--danger)">
+                </span>
+            </div>
+
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--line)" />
+
+        <!-- DESCRIPTION TRANSLATIONS -->
+        <div style="display:grid;gap:16px">
+
+            <h3>@T["AdminAmenityUpdateDescriptionLabel"]</h3>
+
+            <div style="display:grid;gap:7px">
+                <label asp-for="DescriptionTranslations.Tr">
+                    @T["AdminAmenityUpdateDescriptionTrLabel"]
+                </label>
+
+                <textarea asp-for="DescriptionTranslations.Tr"
+                          class="input"
+                          style="height:100px;padding:10px"></textarea>
+
+                <span asp-validation-for="DescriptionTranslations.Tr"
+                      style="color:var(--danger)">
+                </span>
+            </div>
+
+            <div style="display:grid;gap:7px">
+                <label asp-for="DescriptionTranslations.En">
+                    @T["AdminAmenityUpdateDescriptionEnLabel"]
+                </label>
+
+                <textarea asp-for="DescriptionTranslations.En"
+                          class="input"
+                          style="height:100px;padding:10px"></textarea>
+
+                <span asp-validation-for="DescriptionTranslations.En"
+                      style="color:var(--danger)">
+                </span>
+            </div>
+
+            <div style="display:grid;gap:7px">
+                <label asp-for="DescriptionTranslations.De">
+                    @T["AdminAmenityUpdateDescriptionDeLabel"]
+                </label>
+
+                <textarea asp-for="DescriptionTranslations.De"
+                          class="input"
+                          style="height:100px;padding:10px"></textarea>
+
+                <span asp-validation-for="DescriptionTranslations.De"
+                      style="color:var(--danger)">
+                </span>
+            </div>
+
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--line)" />
+
+        <!-- ICON -->
+        <div style="display:grid;gap:7px">
+            <label asp-for="Icon">
+                @T["AdminAmenityUpdateIconLabel"]
+            </label>
+
+            <input asp-for="Icon" class="input" />
+        </div>
+
+        <!-- STATUS -->
+        <div>
+            <label>
+                <input asp-for="IsActive" />
+                @T["AdminAmenityUpdateActiveStatus"]
+            </label>
+        </div>
+
+    </div>
+
+    <div style="padding:16px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px">
+
+        <a asp-action="AmenityList" class="btn btn-ghost">
+            @T["AdminAmenityUpdateCancel"]
+        </a>
+
+        <button type="submit" class="btn btn-accent">
+            @T["AdminAmenityUpdateSubmit"]
+        </button>
+
+    </div>
+
+</form>
